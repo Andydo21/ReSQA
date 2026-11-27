@@ -1,0 +1,277 @@
+[
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_01_booking_code_generated_and_unique",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_02_create_hotel_booking_via_api",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_03_rejected_booking_leaves_no_orphan_row",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_05_refund_without_policy_is_full_amount",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_06_partial_refund_percentage",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_07_cancel_paid_booking_full_refund",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_08_cancel_twice_rejected",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_09_cancel_with_no_refund_policy",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings.py::test_ut_bkg_10_cancel_restores_room_inventory",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_many_codes_unique[UT-BKG-11]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_defaults[UT-BKG-12]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_defaults[UT-BKG-13]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_multi_room[UT-BKG-14]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-15]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-16]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-17]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-18]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-19]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-20]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_create_validation[UT-BKG-21]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_client_price_ignored[UT-BKG-22]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_list_filters[UT-BKG-23]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_list_filters[UT-BKG-24]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_list_filters[UT-BKG-25]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_patch_booking[UT-BKG-26]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_patch_booking[UT-BKG-27]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-28]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-29]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-30]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-31]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-32]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-33]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-34]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_table[UT-BKG-35]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_state_table[UT-BKG-36]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_state_table[UT-BKG-37]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_state_table[UT-BKG-38]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_state_table[UT-BKG-39]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_state_table[UT-BKG-40]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_unknown[UT-BKG-41]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_unpaid_no_refund[UT-BKG-42]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_stripe_refund_amount[UT-BKG-43]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_stripe_refund_error[UT-BKG-44]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_activity_restores_slots[UT-BKG-45]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_cancel_activity_restores_slots[UT-BKG-46]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_policy_api[UT-BKG-47]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_policy_api[UT-BKG-48]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_policy_api[UT-BKG-49]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_ext.py::test_refund_policy_requires_login[UT-BKG-50]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_coverage.py::test_ut_bkg_51_model_str_methods",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_coverage.py::test_ut_bkg_52_hotel_booking_serializer_and_update",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_coverage.py::test_ut_bkg_53_hotel_refund_helpers_and_edge_branches",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_coverage.py::test_ut_bkg_54_hotel_rebook_and_guard",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_bookings_coverage.py::test_ut_bkg_55_hotel_refund_policy_crud_and_list",
+    "rollback_ok": true,
+    "changed_tables": []
+  }
+]
