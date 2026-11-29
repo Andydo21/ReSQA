@@ -1,242 +1,242 @@
 {
-  "UT-BKG-11": {
-    "objective": "Booking codes stay unique over many bookings",
-    "input": "20 bookings",
-    "expected": "20 distinct codes",
-    "technique": "Uniqueness"
-  },
-  "UT-BKG-12": {
-    "objective": "New booking status default",
-    "input": "Booking created without status",
-    "expected": "status = PENDING (1)",
-    "technique": "Default value"
-  },
-  "UT-BKG-13": {
-    "objective": "New booking payment status default",
-    "input": "Booking created without payment_status",
-    "expected": "payment_status = PENDING (1)",
-    "technique": "Default value"
-  },
-  "UT-BKG-14": {
-    "objective": "Book two room types in one booking",
-    "input": "room_details = list of 2 rooms",
-    "expected": "HTTP 201; 2 detail rows; service_ref_ids has 2 ids; total = sum",
-    "technique": "Use case (multi-room)"
-  },
-  "UT-BKG-15": {
-    "objective": "Guest e-mail with invalid format",
-    "input": "guest_info.email = 'abc'",
-    "expected": "HTTP 400; no booking",
+  "UT-AUT-11": {
+    "objective": "Register with an invalid e-mail format",
+    "input": "email='abc'",
+    "expected": "HTTP 400; no user row",
     "technique": "EP (invalid e-mail)"
   },
-  "UT-BKG-16": {
-    "objective": "Guest phone longer than 20 characters",
-    "input": "phone = 21 digits",
-    "expected": "HTTP 400; no booking",
-    "technique": "BVA (max length + 1)"
+  "UT-AUT-12": {
+    "objective": "Register with an empty password",
+    "input": "password=''",
+    "expected": "HTTP 400; no user row",
+    "technique": "Appendix F - mandatory field"
   },
-  "UT-BKG-17": {
-    "objective": "Unknown service type",
-    "input": "service_type = 9",
-    "expected": "HTTP 400; no booking",
+  "UT-AUT-13": {
+    "objective": "Self-registration cannot create an admin",
+    "input": "role='admin'",
+    "expected": "HTTP 400 (or role forced to customer); no admin row",
+    "technique": "Security (privilege escalation)"
+  },
+  "UT-AUT-14": {
+    "objective": "Register with a gender outside the choices",
+    "input": "gender='x'",
+    "expected": "HTTP 400; no user row",
     "technique": "EP (invalid choice)"
   },
-  "UT-BKG-18": {
-    "objective": "Hotel booking without room_details",
-    "input": "service_type 1, no room_details",
-    "expected": "HTTP 400; no booking",
-    "technique": "Negative (mandatory)"
+  "UT-AUT-15": {
+    "objective": "Register with a valid birthday",
+    "input": "birthday='2000-05-20'",
+    "expected": "HTTP 200; birthday stored",
+    "technique": "EP (valid optional field)"
   },
-  "UT-BKG-19": {
-    "objective": "Guests above room capacity",
-    "input": "num_guests 9, capacity 3",
-    "expected": "HTTP 400; no detail row",
-    "technique": "BVA (capacity)"
+  "UT-AUT-16": {
+    "objective": "Register with a 16-digit phone number (max 15)",
+    "input": "phone_number = 16 digits",
+    "expected": "HTTP 400; no user row",
+    "technique": "BVA (max length + 1)"
   },
-  "UT-BKG-20": {
-    "objective": "Check-in in the past",
-    "input": "check-in 2 days ago",
-    "expected": "HTTP 400; no detail row",
-    "technique": "EP (past date)"
+  "UT-AUT-17": {
+    "objective": "Register with a 15-digit phone number (max)",
+    "input": "phone_number = 15 digits",
+    "expected": "HTTP 200; user created",
+    "technique": "BVA (max length)"
   },
-  "UT-BKG-21": {
-    "objective": "Check-out equal to check-in",
-    "input": "0 nights",
-    "expected": "HTTP 400; no detail row",
-    "technique": "BVA (0 nights)"
+  "UT-AUT-18": {
+    "objective": "Register with spaces in the username",
+    "input": "username='new user'",
+    "expected": "HTTP 400; no user row",
+    "technique": "EP (invalid username characters)"
   },
-  "UT-BKG-22": {
-    "objective": "Client cannot set the price itself",
-    "input": "final_price = 1 in request, room 1,000,000 x 2 nights",
-    "expected": "stored final_price = 2,000,000 (server computes)",
-    "technique": "Security (tampering)"
+  "UT-AUT-19": {
+    "objective": "Register without gender (optional field)",
+    "input": "gender omitted",
+    "expected": "HTTP 200; gender NULL",
+    "technique": "EP (optional field omitted)"
   },
-  "UT-BKG-23": {
-    "objective": "Filter bookings by e-mail",
-    "input": "?email=customer@ut.local",
-    "expected": "the customer's 2 bookings",
+  "UT-AUT-20": {
+    "objective": "Register without role (model default 'customer')",
+    "input": "role omitted",
+    "expected": "HTTP 200; role = customer",
+    "technique": "EP (default value)"
+  },
+  "UT-AUT-21": {
+    "objective": "Register with a 1-character password",
+    "input": "password='1'",
+    "expected": "HTTP 400 (password policy); no user row",
+    "technique": "BVA (min password length)"
+  },
+  "UT-AUT-22": {
+    "objective": "Register without username",
+    "input": "username omitted",
+    "expected": "HTTP 400; no user row",
+    "technique": "Appendix F - mandatory field"
+  },
+  "UT-AUT-23": {
+    "objective": "Register with an e-mail that already exists",
+    "input": "email = existing customer's e-mail",
+    "expected": "HTTP 400; still 1 user with that e-mail",
+    "technique": "EP (duplicate)"
+  },
+  "UT-AUT-24": {
+    "objective": "Login of an admin account",
+    "input": "admin_ut / Pass@123",
+    "expected": "HTTP 200; tokens of admin_ut",
+    "technique": "EP (valid role admin)"
+  },
+  "UT-AUT-25": {
+    "objective": "Login with an unknown username",
+    "input": "ghost / Pass@123",
+    "expected": "HTTP 401; no token",
+    "technique": "EP (invalid username)"
+  },
+  "UT-AUT-26": {
+    "objective": "Login with an empty username",
+    "input": "'' / Pass@123",
+    "expected": "HTTP 400/401; no token",
+    "technique": "Appendix F - mandatory field"
+  },
+  "UT-AUT-27": {
+    "objective": "Login with an empty body",
+    "input": "{}",
+    "expected": "HTTP 400/401; no token",
+    "technique": "Appendix F - mandatory field"
+  },
+  "UT-AUT-28": {
+    "objective": "Login with the username in another letter case",
+    "input": "ADMIN_UT / Pass@123",
+    "expected": "HTTP 401; no token",
+    "technique": "EP (case sensitivity)"
+  },
+  "UT-AUT-29": {
+    "objective": "Login with a password that has a trailing space",
+    "input": "admin_ut / 'Pass@123 '",
+    "expected": "HTTP 401; no token",
+    "technique": "BVA (password + 1 char)"
+  },
+  "UT-AUT-30": {
+    "objective": "Login of a soft-deleted (inactive) user",
+    "input": "is_active = False",
+    "expected": "HTTP 401; no token",
+    "technique": "State (inactive account)"
+  },
+  "UT-AUT-31": {
+    "objective": "Refresh without a token",
+    "input": "{}",
+    "expected": "HTTP 400 'Refresh token is required'",
+    "technique": "Appendix F - mandatory field"
+  },
+  "UT-AUT-32": {
+    "objective": "Refresh with a malformed token",
+    "input": "refresh='abc.def.ghi'",
+    "expected": "HTTP 400 'Invalid refresh token'",
+    "technique": "EP (invalid token)"
+  },
+  "UT-AUT-33": {
+    "objective": "Refresh with an ACCESS token instead of a refresh token",
+    "input": "refresh = access JWT",
+    "expected": "HTTP 400 (wrong token type)",
+    "technique": "EP (wrong token type)"
+  },
+  "UT-AUT-34": {
+    "objective": "Logout without a token",
+    "input": "{}",
+    "expected": "HTTP 400 'Refresh token is required'",
+    "technique": "Appendix F - mandatory field"
+  },
+  "UT-AUT-35": {
+    "objective": "Logout with a malformed token",
+    "input": "refresh='abc.def.ghi'",
+    "expected": "HTTP 400 'Invalid refresh token'",
+    "technique": "EP (invalid token)"
+  },
+  "UT-AUT-36": {
+    "objective": "Logout twice with the same refresh token",
+    "input": "same refresh token posted twice",
+    "expected": "1st HTTP 200, 2nd HTTP 400; 1 blacklist row",
+    "technique": "State (already logged out)"
+  },
+  "UT-AUT-37": {
+    "objective": "Admin lists users (pagination meta)",
+    "input": "GET /users/?current=1&pageSize=10",
+    "expected": "HTTP 200; totalItems = users in DB",
+    "technique": "Use Case + CheckDB"
+  },
+  "UT-AUT-38": {
+    "objective": "Admin filters users by exact username",
+    "input": "GET /users/?username=customer_ut",
+    "expected": "HTTP 200; exactly 1 user",
     "technique": "EP (filter)"
   },
-  "UT-BKG-24": {
-    "objective": "Filter bookings by service type",
-    "input": "?service_type=2",
-    "expected": "only the car booking",
-    "technique": "EP (filter)"
+  "UT-AUT-39": {
+    "objective": "Admin sorts users by username ascending",
+    "input": "GET /users/?sort=username-asc",
+    "expected": "HTTP 200; usernames in ascending order",
+    "technique": "Decision Table (sort)"
   },
-  "UT-BKG-25": {
-    "objective": "Combined e-mail + service type",
-    "input": "?email=owner@ut.local&service_type=1",
-    "expected": "only the owner's hotel booking",
-    "technique": "Decision (AND)"
+  "UT-AUT-40": {
+    "objective": "Unknown query parameter is ignored",
+    "input": "GET /users/?foo=bar",
+    "expected": "HTTP 200 (parameter ignored), not 500",
+    "technique": "Appendix F - invalid input"
   },
-  "UT-BKG-26": {
-    "objective": "PATCH adds guest information",
-    "input": "guest_info {Nguyễn Văn A}",
-    "expected": "GuestInfo row created",
-    "technique": "Positive + CheckDB"
+  "UT-AUT-41": {
+    "objective": "Sort by a field that does not exist",
+    "input": "GET /users/?sort=nofield-asc",
+    "expected": "HTTP 200 (sort ignored) or 400, not 500",
+    "technique": "Appendix F - invalid input"
   },
-  "UT-BKG-27": {
-    "objective": "PATCH cannot change the status",
-    "input": "status = 4 (COMPLETED)",
-    "expected": "status stays PENDING (read-only)",
-    "technique": "Security (read-only field)"
+  "UT-AUT-42": {
+    "objective": "User list requires authentication",
+    "input": "GET /users/ without JWT",
+    "expected": "HTTP 401",
+    "technique": "Security (authentication)"
   },
-  "UT-BKG-28": {
-    "objective": "Refund with FULL_REFUND policy",
-    "input": "FULL_REFUND; final 2,000,000",
-    "expected": "2,000,000",
-    "technique": "Decision table R1"
+  "UT-AUT-43": {
+    "objective": "Admin reads a user detail",
+    "input": "GET /users/<customer id>/",
+    "expected": "HTTP 200; data of that user",
+    "technique": "Use Case (read)"
   },
-  "UT-BKG-29": {
-    "objective": "Refund with 50 % policy",
-    "input": "PARTIAL 50 %",
-    "expected": "1,000,000",
-    "technique": "Decision table R2"
-  },
-  "UT-BKG-30": {
-    "objective": "Refund with fixed amount",
-    "input": "PARTIAL amount 300,000",
-    "expected": "300,000",
-    "technique": "Decision table R3"
-  },
-  "UT-BKG-31": {
-    "objective": "Fixed refund above the price is capped",
-    "input": "PARTIAL amount 5,000,000",
-    "expected": "2,000,000",
-    "technique": "BVA (cap)"
-  },
-  "UT-BKG-32": {
-    "objective": "Partial policy without amount/percent",
-    "input": "PARTIAL (no values)",
-    "expected": "1,000,000 (default 50 %)",
-    "technique": "Decision table R4"
-  },
-  "UT-BKG-33": {
-    "objective": "Refund with NO_REFUND policy",
-    "input": "NO_REFUND",
-    "expected": "0",
-    "technique": "Decision table R5"
-  },
-  "UT-BKG-34": {
-    "objective": "Inactive policy is ignored",
-    "input": "NO_REFUND but is_active False",
-    "expected": "2,000,000",
-    "technique": "State (inactive)"
-  },
-  "UT-BKG-35": {
-    "objective": "Policy of another service is ignored",
-    "input": "NO_REFUND for CAR, booking is HOTEL",
-    "expected": "2,000,000",
-    "technique": "EP (other service)"
-  },
-  "UT-BKG-36": {
-    "objective": "Cancel a PENDING booking",
-    "input": "status PENDING",
-    "expected": "HTTP 200",
-    "technique": "State transition (valid)"
-  },
-  "UT-BKG-37": {
-    "objective": "Cancel a CONFIRMED booking",
-    "input": "status CONFIRMED",
-    "expected": "HTTP 200",
-    "technique": "State transition (valid)"
-  },
-  "UT-BKG-38": {
-    "objective": "Cancel a COMPLETED booking",
-    "input": "status COMPLETED",
-    "expected": "HTTP 400; unchanged",
-    "technique": "State transition (invalid)"
-  },
-  "UT-BKG-39": {
-    "objective": "Cancel a REBOOKED booking that is paid",
-    "input": "status REBOOKED, PAID",
-    "expected": "HTTP 400; unchanged",
-    "technique": "State transition (invalid)"
-  },
-  "UT-BKG-40": {
-    "objective": "Cancel a REBOOKED booking that is unpaid",
-    "input": "status REBOOKED, UNPAID",
-    "expected": "HTTP 200",
-    "technique": "State transition (valid by exception)"
-  },
-  "UT-BKG-41": {
-    "objective": "Cancel a non-existing booking",
-    "input": "id 999999",
+  "UT-AUT-44": {
+    "objective": "Read a user that does not exist",
+    "input": "GET /users/999999/",
     "expected": "HTTP 404",
-    "technique": "Negative (invalid id)"
+    "technique": "EP (invalid id)"
   },
-  "UT-BKG-42": {
-    "objective": "Cancel an unpaid booking",
-    "input": "PENDING, nothing paid",
-    "expected": "payment_status CANCELLED, refund_amount 0 (nothing to refund)",
-    "technique": "Decision (paid?)"
+  "UT-AUT-45": {
+    "objective": "Admin creates a hotel-staff account",
+    "input": "POST /users/create/ as admin",
+    "expected": "HTTP 200; password hashed",
+    "technique": "Use Case (create) + CheckDB"
   },
-  "UT-BKG-43": {
-    "objective": "Stripe refund amount for a VND payment",
-    "input": "paid online 1,440,000 VND; cancel",
-    "expected": "stripe.Refund.create(amount=1440000) - VND has no minor unit",
-    "technique": "Integration (mock)"
+  "UT-AUT-46": {
+    "objective": "Customer cannot create accounts",
+    "input": "POST /users/create/ as customer",
+    "expected": "HTTP 403; no new user",
+    "technique": "Security (RBAC)"
   },
-  "UT-BKG-44": {
-    "objective": "Stripe refund error does not block cancellation",
-    "input": "Stripe raises an error",
-    "expected": "HTTP 200; booking CANCELLED",
-    "technique": "Error handling (mock)"
+  "UT-AUT-47": {
+    "objective": "User changes own password",
+    "input": "PATCH /users/<self>/update/ password='New@456'",
+    "expected": "HTTP 200; new password works",
+    "technique": "Use Case (update) + CheckDB"
   },
-  "UT-BKG-45": {
-    "objective": "Cancel an activity booking with children",
-    "input": "2 adults + 1 child",
-    "expected": "participants_available back to 10",
-    "technique": "State transition side effect"
+  "UT-AUT-48": {
+    "objective": "Customer cannot edit another user's account",
+    "input": "PATCH /users/<admin>/update/ first_name='Hacked'",
+    "expected": "HTTP 403; admin unchanged",
+    "technique": "Security (BOLA)"
   },
-  "UT-BKG-46": {
-    "objective": "Cancel an activity booking without children",
-    "input": "2 adults + 0 children",
-    "expected": "participants_available back to 10",
-    "technique": "BVA (children 0)"
+  "UT-AUT-49": {
+    "objective": "Admin soft-deletes a user",
+    "input": "DELETE /users/<customer>/delete/ as admin",
+    "expected": "HTTP 200; row kept with is_active = False",
+    "technique": "Use Case (soft delete) + CheckDB"
   },
-  "UT-BKG-47": {
-    "objective": "Create a refund policy",
-    "input": "service HOTEL, PARTIAL 30 %",
-    "expected": "HTTP 201; row stored",
-    "technique": "Positive + CheckDB"
-  },
-  "UT-BKG-48": {
-    "objective": "Refund percentage above 100",
-    "input": "refund_percentage 150",
-    "expected": "HTTP 400; no row",
-    "technique": "BVA (> 100)"
-  },
-  "UT-BKG-49": {
-    "objective": "Negative refund amount",
-    "input": "refund_amount -1",
-    "expected": "HTTP 400; no row",
-    "technique": "BVA (< 0)"
-  },
-  "UT-BKG-50": {
-    "objective": "Refund policies cannot be created anonymously",
-    "input": "POST refund-policies without token",
-    "expected": "HTTP 401; no row",
-    "technique": "Negative (security)"
+  "UT-AUT-50": {
+    "objective": "Customer cannot deactivate another account",
+    "input": "DELETE /users/<admin>/delete/ as customer",
+    "expected": "HTTP 403; admin still active",
+    "technique": "Security (RBAC)"
   }
 }

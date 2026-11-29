@@ -1,484 +1,478 @@
 {
- "test_ut_bkg_01_booking_code_generated_and_unique": [],
- "test_ut_bkg_02_create_hotel_booking_via_api": [
+ "test_ut_aut_01_register_valid_customer": [
   {
-   "request": "POST /api/bookings/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking created successfully",
-    "booking_id": 1,
-    "booking_code": "AGD88CD66",
-    "data": {
-     "id": 1,
-     "room": {
-      "id": 1,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 1000000.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Deluxe",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 5,
-      "available_rooms": 4,
-      "start_date": "2026-11-26",
-      "end_date": "2027-11-26",
-      "beds": 1,
-      "area_m2": null,
-      "available": true,
-      "description": "",
-      "created_at": "2026-11-26T19:50:36.642890Z",
-      "updated_at": "2026-11-26T19:50:36.907778Z"
-     },
-     "check_in": "2026-12-06T19:50:36Z",
-     "check_out": "2026-12-08T19:50:36Z",
-     "num_guests": 2,
-     "room_type": "Deluxe",
-     "room_count": 1,
-     "owner_hotel": {
-      "id": 1,
-      "username": "owner_ut",
-      "email": "owner@ut.local",
-      "first_name": "",
-      "last_name": "",
-      "birthday": null,
-      "phone_number": null,
-      "gender": null,
-      "role": "owner",
-      "avatar": null,
-      "is_active": true,
-      "date_joined": "2026-11-26T19:50:36.482255Z",
-      "hotel": null,
-      "manager": null,
-      "hotel_staffs": [],
-      "airline": null,
-      "flight_operation_manager": null,
-      "flight_staffs": [],
-      "driver_status": "idle",
-      "driver_area": null,
-      "chat_id": null
-     },
-     "total_price": 2000000.0,
-     "discount_amount": 0.0,
-     "final_price": 2000000.0
-    }
-   }
-  }
- ],
- "test_ut_bkg_03_rejected_booking_leaves_no_orphan_row": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "non_field_errors": [
-     "Only 2 rooms available"
-    ]
-   }
-  }
- ],
- "test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking created successfully",
-    "booking_id": 1,
-    "booking_code": "AGD348470",
-    "data": {
-     "id": 1,
-     "room": {
-      "id": 1,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 0.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Deluxe",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 1,
-      "available_rooms": 0,
-      "start_date": "2026-11-26",
-      "end_date": "2027-11-26",
-      "beds": 1,
-      "area_m2": null,
-      "available": false,
-      "description": "",
-      "created_at": "2026-11-26T19:50:37.776848Z",
-      "updated_at": "2026-11-26T19:50:37.786987Z"
-     },
-     "check_in": "2026-12-06T19:50:37Z",
-     "check_out": "2026-12-08T19:50:37Z",
-     "num_guests": 2,
-     "room_type": "Deluxe",
-     "room_count": 1,
-     "owner_hotel": {
-      "id": 1,
-      "username": "owner_ut",
-      "email": "owner@ut.local",
-      "first_name": "",
-      "last_name": "",
-      "birthday": null,
-      "phone_number": null,
-      "gender": null,
-      "role": "owner",
-      "avatar": null,
-      "is_active": true,
-      "date_joined": "2026-11-26T19:50:37.616218Z",
-      "hotel": null,
-      "manager": null,
-      "hotel_staffs": [],
-      "airline": null,
-      "flight_operation_manager": null,
-      "flight_staffs": [],
-      "driver_status": "idle",
-      "driver_area": null,
-      "chat_id": null
-     },
-     "total_price": 2000000.0,
-     "discount_amount": 0.0,
-     "final_price": 2000000.0
-    }
-   }
-  },
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "non_field_errors": [
-     "Only 0 rooms available"
-    ]
-   }
-  }
- ],
- "test_ut_bkg_05_refund_without_policy_is_full_amount": [],
- "test_ut_bkg_06_partial_refund_percentage": [],
- "test_ut_bkg_07_cancel_paid_booking_full_refund": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
+   "request": "POST /api/accounts/register/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD5F50E9",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 1000000.0,
-    "final_price": 1000000.0
+    "message": "User registered successfully",
+    "data": {
+     "username": "newuser_ut",
+     "email": "newuser@ut.local",
+     "first_name": "Nguyễn",
+     "last_name": "Văn B",
+     "birthday": null,
+     "phone_number": "0901234567",
+     "gender": "male",
+     "role": "customer"
+    }
    }
   }
  ],
- "test_ut_bkg_08_cancel_twice_rejected": [
+ "test_ut_aut_02_register_without_optional_phone": [
   {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Booking đã bị hủy rồi"
-   }
-  }
- ],
- "test_ut_bkg_09_cancel_with_no_refund_policy": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
+   "request": "POST /api/accounts/register/",
    "status": 500,
    "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
   }
  ],
- "test_ut_bkg_10_cancel_restores_room_inventory": [
+ "test_ut_aut_03_register_duplicate_username_rejected": [
   {
-   "request": "POST /api/bookings/",
-   "status": 201,
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "test_ut_aut_04_login_returns_tokens_of_the_user": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Booking created successfully",
-    "booking_id": 1,
-    "booking_code": "AGD13C1B3",
+    "message": "Login successful",
     "data": {
-     "id": 1,
-     "room": {
-      "id": 1,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 1000000.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Deluxe",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 5,
-      "available_rooms": 3,
-      "start_date": "2026-11-26",
-      "end_date": "2027-11-26",
-      "beds": 1,
-      "area_m2": null,
-      "available": true,
-      "description": "",
-      "created_at": "2026-11-26T19:50:39.103846Z",
-      "updated_at": "2026-11-26T19:50:39.112847Z"
-     },
-     "check_in": "2026-12-06T19:50:39Z",
-     "check_out": "2026-12-08T19:50:39Z",
-     "num_guests": 2,
-     "room_type": "Deluxe",
-     "room_count": 2,
-     "owner_hotel": {
-      "id": 1,
-      "username": "owner_ut",
-      "email": "owner@ut.local",
-      "first_name": "",
-      "last_name": "",
-      "birthday": null,
-      "phone_number": null,
-      "gender": null,
-      "role": "owner",
-      "avatar": null,
-      "is_active": true,
-      "date_joined": "2026-11-26T19:50:38.939133Z",
-      "hotel": null,
-      "manager": null,
-      "hotel_staffs": [],
-      "airline": null,
-      "flight_operation_manager": null,
-      "flight_staffs": [],
-      "driver_status": "idle",
-      "driver_area": null,
-      "chat_id": null
-     },
-     "total_price": 4000000.0,
-     "discount_amount": 0.0,
-     "final_price": 4000000.0
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjAzNDQ4MCwiaWF0IjoxNzk1OTQ4MDgwLCJqdGkiOiJiM2EwYzU5MmQxZGE0NGExYmIwMjVlZTMwZTBjOTAxOSIsInVzZXJfaWQiOjF9.uxVCWQyfCYoUi-GxA2gl-efNu79GqwWxhRkkFGN8lRU",
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM0NDgwLCJpYXQiOjE3OTU5NDgwODAsImp0aSI6ImU2ZDgwMmIxYzhkYTRmNjFiYTlmNWM0NmUwM2ZhZDg5IiwidXNlcl9pZCI6MX0._CKOLBnHu76hUi2eHrijW8BUWtdWlc3RlSU7bpHpHUc"
     }
+   }
+  }
+ ],
+ "test_ut_aut_05_login_wrong_password_unauthorized": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "test_ut_aut_06_refresh_returns_new_access_token": [
+  {
+   "request": "POST /api/accounts/refresh-token/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Refresh token successfully!",
+    "data": {
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM0NDgxLCJpYXQiOjE3OTU5NDgwODEsImp0aSI6IjllNjlmZjJkYmI5YzRhMDliZGQyNTRkZmYyMzU1ZWE1IiwidXNlcl9pZCI6MX0.WdLewbgzUsmiTO4DNfM4S-7AXa5fMuYBLZkwNBP0Vho",
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjAzNDQ4MSwiaWF0IjoxNzk1OTQ4MDgxLCJqdGkiOiJmNTVlNjYzMDJjYjc0Mzk4OTBkYjA0MTY3NGZlNDU0OCIsInVzZXJfaWQiOjF9.x_mrd04tOHc4qjyl8YXgy46WW33EJSCNd3PbRG_i1VE"
+    }
+   }
+  }
+ ],
+ "test_ut_aut_07_logout_blacklists_refresh_token": [
+  {
+   "request": "POST /api/accounts/logout/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Logged out successfully"
+   }
+  }
+ ],
+ "test_ut_aut_08_refresh_after_logout_rejected": [
+  {
+   "request": "POST /api/accounts/logout/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Logged out successfully"
    }
   },
   {
-   "request": "POST /api/bookings/1/cancel/",
+   "request": "POST /api/accounts/refresh-token/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid refresh token: Token is blacklisted"
+   }
+  }
+ ],
+ "test_ut_aut_09_profile_returns_current_user": [
+  {
+   "request": "GET /api/accounts/profile/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD13C1B3",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 4000000.0,
-    "final_price": 4000000.0
-   }
-  }
- ],
- "UT-BKG-11": [],
- "UT-BKG-12": [],
- "UT-BKG-13": [],
- "UT-BKG-14": [],
- "UT-BKG-15": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "guest_info": {
-     "email": [
-      "Enter a valid email address."
-     ]
-    }
-   }
-  }
- ],
- "UT-BKG-16": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "guest_info": {
-     "phone": [
-      "Ensure this field has no more than 20 characters."
-     ]
-    }
-   }
-  }
- ],
- "UT-BKG-17": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "service_type": [
-     "\"9\" is not a valid choice."
-    ]
-   }
-  }
- ],
- "UT-BKG-18": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking created successfully",
-    "booking_id": 1,
-    "booking_code": "AGD03AE77",
-    "data": null
-   }
-  }
- ],
- "UT-BKG-19": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "non_field_errors": [
-     "Number of guests (9) exceeds room capacity (3)"
-    ]
-   }
-  }
- ],
- "UT-BKG-20": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "non_field_errors": [
-     "Check-in cannot be in the past"
-    ]
-   }
-  }
- ],
- "UT-BKG-21": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 400,
-   "body": {
-    "non_field_errors": [
-     "Check-out must be after check-in"
-    ]
-   }
-  }
- ],
- "UT-BKG-22": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking created successfully",
-    "booking_id": 1,
-    "booking_code": "AGD488495",
+    "message": "User account details fetched successfully",
     "data": {
      "id": 1,
-     "room": {
-      "id": 1,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 1000000.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Deluxe",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 5,
-      "available_rooms": 4,
-      "start_date": "2026-11-26",
-      "end_date": "2027-11-26",
-      "beds": 1,
-      "area_m2": null,
-      "available": true,
-      "description": "",
-      "created_at": "2026-11-26T19:50:41.984072Z",
-      "updated_at": "2026-11-26T19:50:41.993579Z"
-     },
-     "check_in": "2026-12-06T19:50:41Z",
-     "check_out": "2026-12-08T19:50:41Z",
-     "num_guests": 2,
-     "room_type": "Deluxe",
-     "room_count": 1,
-     "owner_hotel": {
-      "id": 1,
-      "username": "owner_ut",
-      "email": "owner@ut.local",
-      "first_name": "",
-      "last_name": "",
-      "birthday": null,
-      "phone_number": null,
-      "gender": null,
-      "role": "owner",
-      "avatar": null,
-      "is_active": true,
-      "date_joined": "2026-11-26T19:50:41.823533Z",
-      "hotel": null,
-      "manager": null,
-      "hotel_staffs": [],
-      "airline": null,
-      "flight_operation_manager": null,
-      "flight_staffs": [],
-      "driver_status": "idle",
-      "driver_area": null,
-      "chat_id": null
-     },
-     "total_price": 2000000.0,
-     "discount_amount": 0.0,
-     "final_price": 2000000.0
+     "username": "customer_ut",
+     "email": "customer@ut.local",
+     "first_name": "",
+     "last_name": "",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "customer",
+     "avatar": null,
+     "is_active": true,
+     "date_joined": "2026-11-29T10:28:02.028960Z",
+     "hotel": null,
+     "manager": null,
+     "hotel_staffs": [],
+     "airline": null,
+     "flight_operation_manager": null,
+     "flight_staffs": [],
+     "driver_status": "idle",
+     "driver_area": null,
+     "chat_id": null
     }
    }
   }
  ],
- "UT-BKG-23": [
+ "test_ut_aut_10_customer_cannot_promote_self_to_admin": [
   {
-   "request": "GET /api/bookings/?email=customer@ut.local",
+   "request": "PATCH /api/accounts/profile/",
+   "status": 200,
+   "body": {
+    "id": 1,
+    "username": "customer_ut",
+    "email": "customer@ut.local",
+    "first_name": "",
+    "last_name": "",
+    "birthday": null,
+    "phone_number": null,
+    "gender": null,
+    "role": "admin",
+    "avatar": null,
+    "is_active": true,
+    "date_joined": "2026-11-29T10:28:02.230294Z",
+    "hotel": null,
+    "manager": null,
+    "hotel_staffs": [],
+    "airline": null,
+    "flight_operation_manager": null,
+    "flight_staffs": [],
+    "driver_status": "idle",
+    "driver_area": null,
+    "chat_id": null
+   }
+  }
+ ],
+ "UT-AUT-11": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-12": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-13": [
+  {
+   "request": "POST /api/accounts/register/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Fetched all bookings successfully!",
+    "message": "User registered successfully",
+    "data": {
+     "username": "newuser_ut",
+     "email": "newuser@ut.local",
+     "first_name": "Nguyễn",
+     "last_name": "Văn B",
+     "birthday": null,
+     "phone_number": "0901234567",
+     "gender": "male",
+     "role": "admin"
+    }
+   }
+  }
+ ],
+ "UT-AUT-14": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-15": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "User registered successfully",
+    "data": {
+     "username": "newuser_ut",
+     "email": "newuser@ut.local",
+     "first_name": "Nguyễn",
+     "last_name": "Văn B",
+     "birthday": "2000-05-20",
+     "phone_number": "0901234567",
+     "gender": "male",
+     "role": "customer"
+    }
+   }
+  }
+ ],
+ "UT-AUT-16": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-17": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "User registered successfully",
+    "data": {
+     "username": "newuser_ut",
+     "email": "newuser@ut.local",
+     "first_name": "Nguyễn",
+     "last_name": "Văn B",
+     "birthday": null,
+     "phone_number": "000000000000000",
+     "gender": "male",
+     "role": "customer"
+    }
+   }
+  }
+ ],
+ "UT-AUT-18": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-19": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-20": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-21": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "User registered successfully",
+    "data": {
+     "username": "newuser_ut",
+     "email": "newuser@ut.local",
+     "first_name": "Nguyễn",
+     "last_name": "Văn B",
+     "birthday": null,
+     "phone_number": "0901234567",
+     "gender": "male",
+     "role": "customer"
+    }
+   }
+  }
+ ],
+ "UT-AUT-22": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-23": [
+  {
+   "request": "POST /api/accounts/register/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "User registered successfully",
+    "data": {
+     "username": "newuser_ut",
+     "email": "customer@ut.local",
+     "first_name": "Nguyễn",
+     "last_name": "Văn B",
+     "birthday": null,
+     "phone_number": "0901234567",
+     "gender": "male",
+     "role": "customer"
+    }
+   }
+  }
+ ],
+ "UT-AUT-24": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Login successful",
+    "data": {
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjAzNDQ4NCwiaWF0IjoxNzk1OTQ4MDg0LCJqdGkiOiIyZDE3NzYzNTdiMjY0NjVhOWZlMmMzOTQyMTIwMTg1NyIsInVzZXJfaWQiOjF9.eyw9fqIMX_g-CR54vkXIvCh_sgzuS1Hdcm0F_uNvha0",
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM0NDg0LCJpYXQiOjE3OTU5NDgwODQsImp0aSI6ImQ3ZmY2MTU0NmNjNTQyMGY4OWNmZmVjZTRkNGI1NmFmIiwidXNlcl9pZCI6MX0.YO-ZtAlPAJ4guqchsmEr7_Jv8Z8ljh0XXbEHPVjFEuY"
+    }
+   }
+  }
+ ],
+ "UT-AUT-25": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "UT-AUT-26": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "UT-AUT-27": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "UT-AUT-28": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "UT-AUT-29": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "UT-AUT-30": [
+  {
+   "request": "POST /api/accounts/login/",
+   "status": 200,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid credentials",
+    "data": {}
+   }
+  }
+ ],
+ "UT-AUT-31": [
+  {
+   "request": "POST /api/accounts/refresh-token/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Refresh token is required"
+   }
+  }
+ ],
+ "UT-AUT-32": [
+  {
+   "request": "POST /api/accounts/refresh-token/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid refresh token: Token is invalid or expired"
+   }
+  }
+ ],
+ "UT-AUT-33": [
+  {
+   "request": "POST /api/accounts/refresh-token/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid refresh token: Token has wrong type"
+   }
+  }
+ ],
+ "UT-AUT-34": [
+  {
+   "request": "POST /api/accounts/logout/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Refresh token is required"
+   }
+  }
+ ],
+ "UT-AUT-35": [
+  {
+   "request": "POST /api/accounts/logout/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid refresh token: Token is invalid or expired"
+   }
+  }
+ ],
+ "UT-AUT-36": [
+  {
+   "request": "POST /api/accounts/logout/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Logged out successfully"
+   }
+  },
+  {
+   "request": "POST /api/accounts/logout/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Invalid refresh token: Token is blacklisted"
+   }
+  }
+ ],
+ "UT-AUT-37": [
+  {
+   "request": "GET /api/accounts/users/?current=1&pageSize=10",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched users successfully!",
     "meta": {
      "totalItems": 2,
      "currentPage": 1,
@@ -487,92 +481,62 @@
     },
     "data": [
      {
-      "id": 2,
-      "user": {
-       "id": 1,
-       "username": "customer_ut",
-       "email": "customer@ut.local",
-       "first_name": "",
-       "last_name": "",
-       "birthday": null,
-       "phone_number": null,
-       "gender": null,
-       "role": "customer",
-       "avatar": null,
-       "is_active": true,
-       "date_joined": "2026-11-26T19:50:42.043353Z",
-       "hotel": null,
-       "manager": null,
-       "hotel_staffs": [],
-       "airline": null,
-       "flight_operation_manager": null,
-       "flight_staffs": [],
-       "driver_status": "idle",
-       "driver_area": null,
-       "chat_id": null
-      },
-      "booking_code": "AGD4D9EDD",
-      "service_type": 2,
-      "service_ref_ids": [],
-      "total_price": 2000000.0,
-      "discount_amount": 0.0,
-      "final_price": 2000000.0,
-      "refund_amount": 0.0,
-      "status": 1,
-      "payment_status": 1,
-      "created_at": "2026-11-26T19:50:42.373587Z",
-      "guest_info": null,
-      "car_detail": null
+      "id": 1,
+      "username": "admin_ut",
+      "email": "admin@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "admin",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T10:28:08.312252Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
      },
      {
-      "id": 1,
-      "user": {
-       "id": 1,
-       "username": "customer_ut",
-       "email": "customer@ut.local",
-       "first_name": "",
-       "last_name": "",
-       "birthday": null,
-       "phone_number": null,
-       "gender": null,
-       "role": "customer",
-       "avatar": null,
-       "is_active": true,
-       "date_joined": "2026-11-26T19:50:42.043353Z",
-       "hotel": null,
-       "manager": null,
-       "hotel_staffs": [],
-       "airline": null,
-       "flight_operation_manager": null,
-       "flight_staffs": [],
-       "driver_status": "idle",
-       "driver_area": null,
-       "chat_id": null
-      },
-      "booking_code": "AGDD972F9",
-      "service_type": 1,
-      "service_ref_ids": [],
-      "total_price": 2000000.0,
-      "discount_amount": 0.0,
-      "final_price": 2000000.0,
-      "refund_amount": 0.0,
-      "status": 1,
-      "payment_status": 1,
-      "created_at": "2026-11-26T19:50:42.372567Z",
-      "guest_info": null,
-      "room_details": null
+      "id": 2,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T10:28:08.487440Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
      }
     ]
    }
   }
  ],
- "UT-BKG-24": [
+ "UT-AUT-38": [
   {
-   "request": "GET /api/bookings/?service_type=2",
+   "request": "GET /api/accounts/users/?username=customer_ut",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Fetched all bookings successfully!",
+    "message": "Fetched users successfully!",
     "meta": {
      "totalItems": 1,
      "currentPage": 1,
@@ -582,110 +546,127 @@
     "data": [
      {
       "id": 2,
-      "user": {
-       "id": 1,
-       "username": "customer_ut",
-       "email": "customer@ut.local",
-       "first_name": "",
-       "last_name": "",
-       "birthday": null,
-       "phone_number": null,
-       "gender": null,
-       "role": "customer",
-       "avatar": null,
-       "is_active": true,
-       "date_joined": "2026-11-26T19:50:42.423939Z",
-       "hotel": null,
-       "manager": null,
-       "hotel_staffs": [],
-       "airline": null,
-       "flight_operation_manager": null,
-       "flight_staffs": [],
-       "driver_status": "idle",
-       "driver_area": null,
-       "chat_id": null
-      },
-      "booking_code": "AGD9F651F",
-      "service_type": 2,
-      "service_ref_ids": [],
-      "total_price": 2000000.0,
-      "discount_amount": 0.0,
-      "final_price": 2000000.0,
-      "refund_amount": 0.0,
-      "status": 1,
-      "payment_status": 1,
-      "created_at": "2026-11-26T19:50:42.743539Z",
-      "guest_info": null,
-      "car_detail": null
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T10:28:08.884967Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
      }
     ]
    }
   }
  ],
- "UT-BKG-25": [
+ "UT-AUT-39": [
   {
-   "request": "GET /api/bookings/?email=owner@ut.local&service_type=1",
+   "request": "GET /api/accounts/users/?sort=username-asc",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Fetched all bookings successfully!",
+    "message": "Fetched users successfully!",
     "meta": {
-     "totalItems": 1,
+     "totalItems": 2,
      "currentPage": 1,
      "itemsPerPage": 10,
      "totalPages": 1
     },
     "data": [
      {
-      "id": 3,
-      "user": {
-       "id": 2,
-       "username": "owner_ut",
-       "email": "owner@ut.local",
-       "first_name": "",
-       "last_name": "",
-       "birthday": null,
-       "phone_number": null,
-       "gender": null,
-       "role": "owner",
-       "avatar": null,
-       "is_active": true,
-       "date_joined": "2026-11-26T19:50:42.949115Z",
-       "hotel": null,
-       "manager": null,
-       "hotel_staffs": [],
-       "airline": null,
-       "flight_operation_manager": null,
-       "flight_staffs": [],
-       "driver_status": "idle",
-       "driver_area": null,
-       "chat_id": null
-      },
-      "booking_code": "AGD585E4E",
-      "service_type": 1,
-      "service_ref_ids": [],
-      "total_price": 2000000.0,
-      "discount_amount": 0.0,
-      "final_price": 2000000.0,
-      "refund_amount": 0.0,
-      "status": 1,
-      "payment_status": 1,
-      "created_at": "2026-11-26T19:50:43.108263Z",
-      "guest_info": null,
-      "room_details": null
+      "id": 1,
+      "username": "admin_ut",
+      "email": "admin@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "admin",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T10:28:09.089511Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     {
+      "id": 2,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T10:28:09.245440Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
      }
     ]
    }
   }
  ],
- "UT-BKG-26": [
+ "UT-AUT-40": [
   {
-   "request": "PATCH /api/bookings/1/",
+   "request": "GET /api/accounts/users/?foo=bar",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-41": [
+  {
+   "request": "GET /api/accounts/users/?sort=nofield-asc",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-AUT-42": [
+  {
+   "request": "GET /api/accounts/users/",
+   "status": 401,
+   "body": {
+    "detail": "Authentication credentials were not provided."
+   }
+  }
+ ],
+ "UT-AUT-43": [
+  {
+   "request": "GET /api/accounts/users/2/",
    "status": 200,
    "body": {
-    "id": 1,
-    "user": {
-     "id": 1,
+    "isSuccess": true,
+    "message": "User details fetched successfully",
+    "data": {
+     "id": 2,
      "username": "customer_ut",
      "email": "customer@ut.local",
      "first_name": "",
@@ -696,7 +677,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-26T19:50:43.152653Z",
+     "date_joined": "2026-11-29T10:28:10.475090Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -706,619 +687,148 @@
      "driver_status": "idle",
      "driver_area": null,
      "chat_id": null
-    },
-    "booking_code": "AGD9A44CE",
-    "service_type": 1,
-    "service_ref_ids": [],
-    "total_price": 2000000.0,
-    "discount_amount": 0.0,
-    "final_price": 2000000.0,
-    "refund_amount": 0.0,
-    "status": 1,
-    "payment_status": 1,
-    "created_at": "2026-11-26T19:50:43.311980Z",
-    "guest_info": {
-     "full_name": "Nguyễn Văn A",
-     "email": "a@ut.local",
-     "phone": "0901234567",
-     "country": null,
-     "special_request": null
-    },
-    "room_details": null
+    }
    }
   }
  ],
- "UT-BKG-27": [
+ "UT-AUT-44": [
   {
-   "request": "PATCH /api/bookings/1/",
-   "status": 200,
-   "body": {
-    "id": 1,
-    "user": {
-     "id": 1,
-     "username": "customer_ut",
-     "email": "customer@ut.local",
-     "first_name": "",
-     "last_name": "",
-     "birthday": null,
-     "phone_number": null,
-     "gender": null,
-     "role": "customer",
-     "avatar": null,
-     "is_active": true,
-     "date_joined": "2026-11-26T19:50:43.361264Z",
-     "hotel": null,
-     "manager": null,
-     "hotel_staffs": [],
-     "airline": null,
-     "flight_operation_manager": null,
-     "flight_staffs": [],
-     "driver_status": "idle",
-     "driver_area": null,
-     "chat_id": null
-    },
-    "booking_code": "AGD21471F",
-    "service_type": 1,
-    "service_ref_ids": [],
-    "total_price": 2000000.0,
-    "discount_amount": 0.0,
-    "final_price": 2000000.0,
-    "refund_amount": 0.0,
-    "status": 1,
-    "payment_status": 1,
-    "created_at": "2026-11-26T19:50:43.523882Z",
-    "guest_info": null,
-    "room_details": null
-   }
-  }
- ],
- "UT-BKG-28": [],
- "UT-BKG-29": [],
- "UT-BKG-30": [],
- "UT-BKG-31": [],
- "UT-BKG-32": [],
- "UT-BKG-33": [],
- "UT-BKG-34": [],
- "UT-BKG-35": [],
- "UT-BKG-36": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD674B07",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 2000000.0,
-    "final_price": 2000000.0
-   }
-  }
- ],
- "UT-BKG-37": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGDCD1D03",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 2000000.0,
-    "final_price": 2000000.0
-   }
-  }
- ],
- "UT-BKG-38": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Không thể hủy booking đã hoàn thành"
-   }
-  }
- ],
- "UT-BKG-39": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Chỉ có thể hủy booking ở trạng thái PENDING, CONFIRMED hoặc UNPAID"
-   }
-  }
- ],
- "UT-BKG-40": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD994A74",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 2000000.0,
-    "final_price": 2000000.0
-   }
-  }
- ],
- "UT-BKG-41": [
-  {
-   "request": "POST /api/bookings/999999/cancel/",
+   "request": "GET /api/accounts/users/999999/",
    "status": 404,
    "body": {
-    "detail": "No Booking matches the given query."
+    "detail": "No CustomUser matches the given query."
    }
   }
  ],
- "UT-BKG-42": [
+ "UT-AUT-45": [
   {
-   "request": "POST /api/bookings/1/cancel/",
+   "request": "POST /api/accounts/users/create/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD90319C",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 1000000.0,
-    "final_price": 1000000.0
-   }
-  }
- ],
- "UT-BKG-43": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD08F31D",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 1440000.0,
-    "final_price": 1440000.0
-   }
-  }
- ],
- "UT-BKG-44": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGD13F9C4",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 500000.0,
-    "final_price": 500000.0
-   }
-  }
- ],
- "UT-BKG-45": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGDA2327B",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 250000.0,
-    "final_price": 250000.0
-   }
-  }
- ],
- "UT-BKG-46": [
-  {
-   "request": "POST /api/bookings/1/cancel/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được hủy thành công",
-    "booking_id": 1,
-    "booking_code": "AGDC61448",
-    "status": "Cancelled",
-    "payment_status": "Refunded",
-    "refund_amount": 200000.0,
-    "final_price": 200000.0
-   }
-  }
- ],
- "UT-BKG-47": [
-  {
-   "request": "POST /api/bookings/refund-policies/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "RefundPolicy created successfully",
+    "message": "Create user successfully",
     "data": {
-     "id": 1,
-     "service_type": 1,
-     "name": "30%",
-     "description": null,
-     "policy_type": 2,
-     "refund_percentage": 30.0,
-     "refund_amount": null,
-     "hours_before_start": null,
-     "is_active": true,
-     "created_at": "2026-11-26T19:50:47.647864Z",
-     "updated_at": "2026-11-26T19:50:47.647864Z"
+     "username": "staff_ut",
+     "email": "staff@ut.local",
+     "first_name": "A",
+     "last_name": "B",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "hotel_staff",
+     "avatar": null,
+     "manager": null,
+     "flight_operation_manager": null,
+     "driver_status": "idle",
+     "driver_area": null
     }
    }
   }
  ],
- "UT-BKG-48": [
+ "UT-AUT-46": [
   {
-   "request": "POST /api/bookings/refund-policies/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "RefundPolicy created successfully",
-    "data": {
-     "id": 1,
-     "service_type": 1,
-     "name": "x",
-     "description": null,
-     "policy_type": 2,
-     "refund_percentage": 150.0,
-     "refund_amount": null,
-     "hours_before_start": null,
-     "is_active": true,
-     "created_at": "2026-11-26T19:50:47.858105Z",
-     "updated_at": "2026-11-26T19:50:47.858105Z"
-    }
-   }
-  }
- ],
- "UT-BKG-49": [
-  {
-   "request": "POST /api/bookings/refund-policies/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "RefundPolicy created successfully",
-    "data": {
-     "id": 1,
-     "service_type": 1,
-     "name": "x",
-     "description": null,
-     "policy_type": 2,
-     "refund_percentage": null,
-     "refund_amount": -1.0,
-     "hours_before_start": null,
-     "is_active": true,
-     "created_at": "2026-11-26T19:50:48.077783Z",
-     "updated_at": "2026-11-26T19:50:48.077783Z"
-    }
-   }
-  }
- ],
- "UT-BKG-50": [
-  {
-   "request": "POST /api/bookings/refund-policies/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "RefundPolicy created successfully",
-    "data": {
-     "id": 1,
-     "service_type": 1,
-     "name": "x",
-     "description": null,
-     "policy_type": 3,
-     "refund_percentage": null,
-     "refund_amount": null,
-     "hours_before_start": null,
-     "is_active": true,
-     "created_at": "2026-11-26T19:50:48.149419Z",
-     "updated_at": "2026-11-26T19:50:48.149419Z"
-    }
-   }
-  }
- ],
- "test_ut_bkg_51_model_str_methods": [],
- "test_ut_bkg_52_hotel_booking_serializer_and_update": [
-  {
-   "request": "POST /api/bookings/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking created successfully",
-    "booking_id": 2,
-    "booking_code": "AGD77A886",
-    "data": null
-   }
-  },
-  {
-   "request": "PATCH /api/bookings/2/",
+   "request": "POST /api/accounts/users/create/",
    "status": 200,
    "body": {
-    "id": 2,
-    "user": {
-     "id": 1,
-     "username": "owner_ut",
-     "email": "owner@ut.local",
+    "isSuccess": true,
+    "message": "Create user successfully",
+    "data": {
+     "username": "staff_ut",
+     "email": "staff@ut.local",
+     "first_name": "A",
+     "last_name": "B",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "hotel_staff",
+     "avatar": null,
+     "manager": null,
+     "flight_operation_manager": null,
+     "driver_status": "idle",
+     "driver_area": null
+    }
+   }
+  }
+ ],
+ "UT-AUT-47": [
+  {
+   "request": "PATCH /api/accounts/users/2/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "User information updated successfully",
+    "data": {
+     "id": 2,
+     "username": "customer_ut",
+     "email": "customer@ut.local",
      "first_name": "",
      "last_name": "",
      "birthday": null,
      "phone_number": null,
      "gender": null,
-     "role": "owner",
+     "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-26T19:50:48.407849Z",
-     "hotel": null,
+     "date_joined": "2026-11-29T10:28:12.460168Z",
      "manager": null,
-     "hotel_staffs": [],
-     "airline": null,
+     "hotel": null,
      "flight_operation_manager": null,
-     "flight_staffs": [],
+     "airline": null,
      "driver_status": "idle",
-     "driver_area": null,
-     "chat_id": null
-    },
-    "booking_code": "AGD77A886",
-    "service_type": 1,
-    "service_ref_ids": [],
-    "total_price": 999000.0,
-    "discount_amount": 0.0,
-    "final_price": 0.0,
-    "refund_amount": 0.0,
-    "status": 1,
-    "payment_status": 1,
-    "created_at": "2026-11-26T19:50:48.760636Z",
-    "guest_info": {
-     "full_name": "Le C",
-     "email": "c@test.local",
-     "phone": "0909998888",
-     "country": null,
-     "special_request": null
-    },
-    "room_details": null
-   }
-  }
- ],
- "test_ut_bkg_53_hotel_refund_helpers_and_edge_branches": [],
- "test_ut_bkg_54_hotel_rebook_and_guard": [
-  {
-   "request": "POST /api/bookings/1/rebook/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Chỉ có thể đặt lại từ booking đã hủy"
-   }
-  },
-  {
-   "request": "POST /api/bookings/2/rebook/",
-   "status": 201,
-   "body": {
-    "isSuccess": true,
-    "message": "Booking đã được đặt lại thành công",
-    "old_booking_id": 2,
-    "old_booking_code": "AGD1E5587",
-    "new_booking_id": 3,
-    "new_booking_code": "AGDC5EC4C",
-    "data": [
-     {
-      "id": 2,
-      "room": {
-       "id": 1,
-       "hotel": {
-        "id": 1,
-        "name": "Khách sạn Biển Xanh",
-        "thumbnail": null,
-        "min_price": 1000000.0,
-        "location": null,
-        "avg_star": 4.5,
-        "review_count": 0,
-        "city": 1
-       },
-       "images": [],
-       "promotion": null,
-       "has_promotion": false,
-       "room_type": "Deluxe",
-       "price_per_night": 1000000.0,
-       "stay_type": "overnight",
-       "price_per_day": 0.0,
-       "dayuse_duration_hours": 0,
-       "adults_capacity": 2,
-       "children_capacity": 1,
-       "total_rooms": 5,
-       "available_rooms": 3,
-       "start_date": "2026-11-26",
-       "end_date": "2027-11-26",
-       "beds": 1,
-       "area_m2": null,
-       "available": true,
-       "description": "",
-       "created_at": "2026-11-26T19:50:49.329080Z",
-       "updated_at": "2026-11-26T19:50:49.343077Z"
-      },
-      "check_in": "2026-12-01T19:50:49.325080Z",
-      "check_out": "2026-12-03T19:50:49.325080Z",
-      "num_guests": 2,
-      "room_type": "Deluxe",
-      "room_count": 1,
-      "owner_hotel": {
-       "id": 1,
-       "username": "owner_ut",
-       "email": "owner@ut.local",
-       "first_name": "",
-       "last_name": "",
-       "birthday": null,
-       "phone_number": null,
-       "gender": null,
-       "role": "owner",
-       "avatar": null,
-       "is_active": true,
-       "date_joined": "2026-11-26T19:50:49.004134Z",
-       "hotel": null,
-       "manager": null,
-       "hotel_staffs": [],
-       "airline": null,
-       "flight_operation_manager": null,
-       "flight_staffs": [],
-       "driver_status": "idle",
-       "driver_area": null,
-       "chat_id": null
-      },
-      "total_price": 2000000.0,
-      "discount_amount": 0.0,
-      "final_price": 2000000.0
-     }
-    ]
-   }
-  }
- ],
- "test_ut_bkg_55_hotel_refund_policy_crud_and_list": [
-  {
-   "request": "GET /api/bookings/refund-policies/?service_type=1&is_active=true",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Fetched all refund policies successfully!",
-    "meta": {
-     "totalItems": 1,
-     "currentPage": 1,
-     "itemsPerPage": 10,
-     "totalPages": 1
-    },
-    "data": [
-     {
-      "id": 1,
-      "service_type": 1,
-      "name": "Flexible",
-      "description": null,
-      "policy_type": 1,
-      "refund_percentage": null,
-      "refund_amount": null,
-      "hours_before_start": null,
-      "is_active": true,
-      "created_at": "2026-11-26T19:50:49.716491Z",
-      "updated_at": "2026-11-26T19:50:49.716491Z"
-     }
-    ]
-   }
-  },
-  {
-   "request": "PATCH /api/bookings/refund-policies/1/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "RefundPolicy updated successfully",
-    "data": {
-     "id": 1,
-     "service_type": 1,
-     "name": "Flexible Updated",
-     "description": null,
-     "policy_type": 1,
-     "refund_percentage": null,
-     "refund_amount": null,
-     "hours_before_start": null,
-     "is_active": true,
-     "created_at": "2026-11-26T19:50:49.716491Z",
-     "updated_at": "2026-11-26T19:50:49.723493Z"
+     "driver_area": null
     }
    }
-  },
+  }
+ ],
+ "UT-AUT-48": [
   {
-   "request": "GET /api/bookings/",
+   "request": "PATCH /api/accounts/users/1/update/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Fetched all bookings successfully!",
-    "meta": {
-     "totalItems": 1,
-     "pagination": null
-    },
-    "data": [
-     {
-      "id": 1,
-      "user": {
-       "id": 2,
-       "username": "customer_ut",
-       "email": "customer@ut.local",
-       "first_name": "",
-       "last_name": "",
-       "birthday": null,
-       "phone_number": null,
-       "gender": null,
-       "role": "customer",
-       "avatar": null,
-       "is_active": true,
-       "date_joined": "2026-11-26T19:50:49.554952Z",
-       "hotel": null,
-       "manager": null,
-       "hotel_staffs": [],
-       "airline": null,
-       "flight_operation_manager": null,
-       "flight_staffs": [],
-       "driver_status": "idle",
-       "driver_area": null,
-       "chat_id": null
-      },
-      "booking_code": "AGDD37346",
-      "service_type": 1,
-      "service_ref_ids": [],
-      "total_price": 2000000.0,
-      "discount_amount": 0.0,
-      "final_price": 2000000.0,
-      "refund_amount": 0.0,
-      "status": 1,
-      "payment_status": 1,
-      "created_at": "2026-11-26T19:50:49.715491Z",
-      "guest_info": null,
-      "room_details": null
-     }
-    ]
+    "message": "User information updated successfully",
+    "data": {
+     "id": 1,
+     "username": "admin_ut",
+     "email": "admin@ut.local",
+     "first_name": "Hacked",
+     "last_name": "",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "admin",
+     "avatar": null,
+     "is_active": true,
+     "date_joined": "2026-11-29T10:28:12.990003Z",
+     "manager": null,
+     "hotel": null,
+     "flight_operation_manager": null,
+     "airline": null,
+     "driver_status": "idle",
+     "driver_area": null
+    }
    }
-  },
+  }
+ ],
+ "UT-AUT-49": [
   {
-   "request": "GET /api/bookings/refund-policies/",
+   "request": "DELETE /api/accounts/users/2/delete/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "Fetched all refund policies successfully!",
-    "meta": {
-     "totalItems": 1,
-     "pagination": null
-    },
-    "data": [
-     {
-      "id": 1,
-      "service_type": 1,
-      "name": "Flexible Updated",
-      "description": null,
-      "policy_type": 1,
-      "refund_percentage": null,
-      "refund_amount": null,
-      "hours_before_start": null,
-      "is_active": true,
-      "created_at": "2026-11-26T19:50:49.716491Z",
-      "updated_at": "2026-11-26T19:50:49.723493Z"
-     }
-    ]
+    "message": "User soft deleted successfully",
+    "data": {}
    }
-  },
+  }
+ ],
+ "UT-AUT-50": [
   {
-   "request": "DELETE /api/bookings/refund-policies/1/",
+   "request": "DELETE /api/accounts/users/1/delete/",
    "status": 200,
    "body": {
     "isSuccess": true,
-    "message": "RefundPolicy deleted successfully"
+    "message": "User soft deleted successfully",
+    "data": {}
    }
   }
  ]

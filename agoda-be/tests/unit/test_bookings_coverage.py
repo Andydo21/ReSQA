@@ -161,3 +161,39 @@ def test_ut_bkg_55_hotel_refund_policy_crud_and_list(auth_api, make_booking):
 
     assert auth_api.delete(f"/api/bookings/refund-policies/{p.id}/").status_code == 200
     assert not RefundPolicy.objects.filter(pk=p.id).exists()  # CheckDB
+
+
+def test_ut_bkg_56_hotel_create_with_room_details_list(auth_api, make_room):
+    # Test Case ID: UT-BKG-56
+    # Objective: Verify a Hotel booking whose room_details is a LIST (1 element) is created (views.py list branch).
+    from .conftest import stay_dates
+
+    room = make_room(total=5)
+    check_in, check_out = stay_dates(10, 2)
+    res = auth_api.post("/api/bookings/", {
+        "service_type": ServiceType.HOTEL,
+        "guest_info": {"full_name": "Nguyen Van A", "email": "a@ut.local", "phone": "0901234567"},
+        "room_details": [{"room": room.id, "check_in": check_in.isoformat(), "check_out": check_out.isoformat(),
+                          "num_guests": 2, "room_count": 1}],
+    }, format="json")
+    assert res.status_code == 201
+    booking = Booking.objects.get(pk=res.data["booking_id"])
+    assert RoomBookingDetail.objects.filter(booking=booking).count() == 1  # CheckDB
+    assert len(booking.service_ref_ids) == 1  # CheckDB
+
+
+def test_ut_bkg_57_hotel_cancel_without_refund_cancels_payment(auth_api, make_booking):
+    # Test Case ID: UT-BKG-57
+    # Objective: Verify cancelling a Hotel booking with refund amount 0 sets booking/payment status to CANCELLED.
+    booking = make_booking(service_type=ServiceType.HOTEL, status=BookingStatus.CONFIRMED)
+    payment = Payment.objects.create(
+        booking=booking, amount=booking.final_price, method=PaymentMethod.CASH, status=PaymentStatus.PENDING
+    )
+    with patch.object(BookingViewSet, "calculate_refund_amount", return_value=0):
+        res = auth_api.post(f"/api/bookings/{booking.id}/cancel/")
+    assert res.status_code == 200
+    booking.refresh_from_db()
+    payment.refresh_from_db()
+    assert booking.status == BookingStatus.CANCELLED  # CheckDB
+    assert booking.payment_status == PaymentStatus.CANCELLED  # CheckDB
+    assert payment.status == PaymentStatus.CANCELLED  # CheckDB

@@ -9,6 +9,7 @@ Only SELECT statements are accepted on /query (read-only connection).
 """
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -86,5 +87,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"db_helper on http://localhost:8765 for {DB_PATH}", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+    port = int(os.environ.get("HELPER_PORT", 8765))
+    print(f"db_helper on http://localhost:{port} for {DB_PATH}", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()

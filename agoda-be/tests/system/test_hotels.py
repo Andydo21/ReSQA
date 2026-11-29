@@ -22,7 +22,7 @@ def card_prices(page):
     return [parse_vnd(t) for t in texts if parse_vnd(t)]
 
 
-@case("SYS-HTL-12", "Search without choosing a destination", "Appendix F - mandatory field",
+@case("SYS-HTL-01", "Search without choosing a destination", "Appendix F - mandatory field",
       "1. Open Home\n2. Leave 'Tìm kiếm thành phố hoặc khách sạn' empty\n3. Click 'Tìm'",
       "Destination = (empty)",
       "Message 'Vui lòng chọn địa điểm từ gợi ý...' is shown; user stays on Home")
@@ -35,7 +35,7 @@ def test_search_blank_destination(page, actual):
     assert page.url.rstrip("/") == FE and any("Vui lòng chọn địa điểm" in d for d in page.dialogs)
 
 
-@case("SYS-HTL-13", "Destination suggestion for a city typed with Vietnamese accents",
+@case("SYS-HTL-02", "Destination suggestion for a city typed with Vietnamese accents",
       "Equivalence Partitioning (valid class: Unicode input)",
       "1. Open Home\n2. Type 'Hà Nội' in the destination box\n3. Read the suggestion list",
       "Destination = 'Hà Nội'",
@@ -51,7 +51,7 @@ def test_search_suggestion(page, actual):
     assert any("Hà Nội" in o for o in options)
 
 
-@case("SYS-HTL-33", "Result caption names the searched city", "Use Case (main flow)",
+@case("SYS-HTL-03", "Result caption names the searched city", "Use Case (main flow)",
       "1. Open /search for the city Hà Nội, 10/12 -> 12/12/2026, 2 adults\n2. Read the caption above the list",
       "cityId = Hà Nội; 2026-12-10 -> 2026-12-12; 2 adults, 1 room",
       "Caption 'Tìm thấy 3 khách sạn tại Hà Nội'")
@@ -62,7 +62,7 @@ def test_search_caption_city(page, data, actual):
     assert caption.strip() == f"Tìm thấy 3 khách sạn tại {data['hotel']['city']}"
 
 
-@case("SYS-HTL-34", "Results only contain hotels of the searched city", "Use Case (main flow) + CheckDB",
+@case("SYS-HTL-04", "Results only contain hotels of the searched city", "Use Case (main flow) + CheckDB",
       "1. Open /search for Hà Nội\n2. Compare the hotel names listed with hotels_hotel of that city",
       "cityId = Hà Nội",
       "The listed hotel names are exactly the Hà Nội hotels stored in the database")
@@ -75,7 +75,7 @@ def test_search_results_match_db(page, data, actual):
     assert shown == expected
 
 
-@case("SYS-HTL-35", "Sort results by 'Giá thấp nhất'", "Decision Table (sort rule)",
+@case("SYS-HTL-05", "Sort results by 'Giá thấp nhất'", "Decision Table (sort rule)",
       "1. Open /search for Hà Nội\n2. Click 'Giá cao nhất', then 'Giá thấp nhất'\n3. Read card prices top to bottom",
       "Sort = Giá thấp nhất",
       "Card prices are in ascending order")
@@ -90,7 +90,7 @@ def test_sort_price_ascending(page, data, actual):
     assert prices and prices == sorted(prices)
 
 
-@case("SYS-HTL-36", "Sort results by 'Giá cao nhất'", "Decision Table (sort rule)",
+@case("SYS-HTL-06", "Sort results by 'Giá cao nhất'", "Decision Table (sort rule)",
       "1. Open /search for Hà Nội\n2. Click 'Giá cao nhất'\n3. Read card prices top to bottom",
       "Sort = Giá cao nhất",
       "Card prices are in descending order")
@@ -103,7 +103,7 @@ def test_sort_price_descending(page, data, actual):
     assert prices and prices == sorted(prices, reverse=True)
 
 
-@case("SYS-HTL-01", "Currency format of prices on the result cards", "Appendix D - GUI (consistent formats)",
+@case("SYS-HTL-07", "Currency format of prices on the result cards", "Appendix D - GUI (consistent formats)",
       "1. Open /search for Hà Nội\n2. Read the price on every card",
       "Prices on /search",
       "Whole VND amounts with '.' thousand separators and no decimals (e.g. '800.000 VND')")
@@ -114,7 +114,7 @@ def test_price_format(page, data, actual):
     assert texts and all(re.fullmatch(r"\d{1,3}(\.\d{3})* VND", t.strip()) for t in texts)
 
 
-@case("SYS-HTL-37", "'Giá từ' on the hotel page equals the cheapest room", "Use Case + CheckDB (McCall Correctness)",
+@case("SYS-HTL-08", "'Giá từ' on the hotel page equals the cheapest room", "Use Case + CheckDB (McCall Correctness)",
       "1. Open the detail page of the first Hà Nội hotel\n2. Read the price next to 'Xem giá'\n3. Compare with the cheapest room in the room list / DB",
       "Hotel: first Hà Nội hotel; rooms 800.000 / 1.400.000 / 2.200.000",
       "Header price = cheapest room price (800.000 VND)")
@@ -127,7 +127,7 @@ def test_from_price_is_cheapest_room(page, data, actual):
     assert header_price == cheapest
 
 
-@case("SYS-HTL-14", "Open a hotel link that does not exist", "Appendix F - invalid navigation",
+@case("SYS-HTL-09", "Open a hotel link that does not exist", "Appendix F - invalid navigation",
       "1. Open /hotel/khong-ton-tai-999999",
       "URL slug with id 999999",
       "A Vietnamese 'not found' message with a way back to Home; no blank page or crash")
@@ -139,7 +139,7 @@ def test_hotel_not_found(page, actual):
     assert "Không tìm thấy" in body
 
 
-@case("SYS-HTL-02", "Header navigation layout at 1366 px", "Appendix D - GUI (layout / alignment)",
+@case("SYS-HTL-10", "Header navigation layout at 1366 px", "Appendix D - GUI (layout / alignment)",
       "1. Open Home at 1366x900\n2. Measure the height of each header menu label",
       "Viewport 1366 x 900",
       "Every header label ('Chỗ ở', 'Đăng nhập', 'Đăng ký', ...) is on a single line")

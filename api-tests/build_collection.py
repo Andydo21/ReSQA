@@ -11,8 +11,9 @@ from pathlib import Path
 
 from cases import CASES as BASE
 from cases_ext import EXT
+from cases_auth import AUTH
 
-CASES = sorted(BASE + EXT, key=lambda c: (c['module'], c['id']))
+CASES = sorted(BASE + EXT + AUTH, key=lambda c: (c['module'], c['id']))
 
 PARSE = "const res = (() => { try { return pm.response.json(); } catch (e) { return {}; } })();\n"
 
@@ -93,7 +94,10 @@ def setup_folder():
                     "WHERE NOT EXISTS (SELECT 1 FROM promotions_roompromotion rp JOIN rooms_room r ON r.id=rp.room_id WHERE r.hotel_id=h.id) "
                     "ORDER BY h.id LIMIT 1",
                     {"hotel_id": "hotel_id", "city_id": "city_id", "owner_id": "owner_id"}),
-             lookup("Lookup customer", "SELECT id FROM accounts_customuser WHERE username='customer'", {"customer_id": "id"}),
+             lookup("Lookup customer / admin / staff", "SELECT (SELECT id FROM accounts_customuser WHERE username='customer') AS c, "
+                    "(SELECT id FROM accounts_customuser WHERE username='admin') AS a, "
+                    "(SELECT id FROM accounts_customuser WHERE username='staff') AS s",
+                    {"customer_id": "c", "admin_id": "a", "staff_id": "s"}),
              lookup("Lookup rooms", "SELECT MIN(id) AS r1, MAX(id) AS r2 FROM rooms_room WHERE hotel_id={{hotel_id}}",
                     {"room_id": "r1", "room_id2": "r2"}),
              lookup("Lookup promotion", "SELECT MIN(id) AS id FROM promotions_promotion", {"promotion_id": "id"}),

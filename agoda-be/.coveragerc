@@ -1,0 +1,9 @@
+# Coverage scope = the 4 modules under test (Authentication, Hotel, Booking, Promotion).
+# Blocks that only serve the excluded modules (Car, Flight, Activity) are not counted; see 4_unit_test.xlsx Coverage sheet.
+[report]
+exclude_also =
+    ^class (Car|Flight|Activity)\w*\(
+    def get_(car_detail|flight_detail|activity_date_detail|airline|driver_area)\(
+    if service_type == ServiceType\.(CAR|FLIGHT|ACTIVITY):
+    elif promotion_type == 3:  # ACTIVITY
+    elif promotion_type == "(flight|activity|car)":

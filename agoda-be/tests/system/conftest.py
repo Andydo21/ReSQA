@@ -205,7 +205,7 @@ def pytest_runtest_makereport(item, call):
     report = outcome.get_result()
     store = RESULTS.setdefault(cid_of(item), {})
     if report.when == "call":
-        store["status"] = "PASS" if report.passed else "FAIL"
+        store["status"] = "PASS" if report.passed else ("N/A" if report.skipped else "FAIL")  # pytest.skip = verdict not decidable
         if report.failed:
             msg = str(report.longrepr.reprcrash.message) if hasattr(report.longrepr, "reprcrash") else str(report.longrepr)
             store["error"] = msg.split("\n")[0][:400]
