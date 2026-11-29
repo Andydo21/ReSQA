@@ -41,8 +41,8 @@
     "isSuccess": true,
     "message": "Login successful",
     "data": {
-     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0ODM4NCwiaWF0IjoxNzk1OTYxOTg0LCJqdGkiOiJlNDk5MjcwNTViMjQ0N2ExODJmODA3ZjU0MmNkYzUzNyIsInVzZXJfaWQiOjF9.I5ZcSB05Pgv0fJ0yxs9rCBVYjl9z7WjdgXTCkASr_lo",
-     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDQ4Mzg0LCJpYXQiOjE3OTU5NjE5ODQsImp0aSI6ImYwNzY2NzRlZjRkNTQ4ZTdhZWUzODZjNDQxYjk2M2Y3IiwidXNlcl9pZCI6MX0.taWcmKqf0SGnrFoIxZVzRSBltO6xWFygjniegKxwUFA"
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA1MDg4NiwiaWF0IjoxNzk1OTY0NDg2LCJqdGkiOiI5NDQ5MTJmZDBhNjA0ODNmYjUzNjYxYmEzNGViYjgwZSIsInVzZXJfaWQiOjF9.KZ5YXPpjoRp3aqiwsGODLp4KHKsLPu200LQH26Actbs",
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDUwODg2LCJpYXQiOjE3OTU5NjQ0ODYsImp0aSI6Ijc5NTMzZGUzYWE0ZTRlOGZiYzNiMmIwOWVmNGMzODQ4IiwidXNlcl9pZCI6MX0.CTJEU9_jz-cFw4EW_NLn57RcGI2Y9tgkOI7P_6bDdm0"
     }
    }
   }
@@ -66,8 +66,8 @@
     "isSuccess": true,
     "message": "Refresh token successfully!",
     "data": {
-     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDQ4Mzg1LCJpYXQiOjE3OTU5NjE5ODUsImp0aSI6IjBmZTI3NjQwYjgzNjQzZTM4ZmE4MGU1YjI0Yjg1Y2IzIiwidXNlcl9pZCI6MX0.ZTXeI5ZGSLOKbXnRlhswrsDVJcLIwPBgk6G_dbQb8Gs",
-     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0ODM4NSwiaWF0IjoxNzk1OTYxOTg1LCJqdGkiOiIwZWI1MWY2NTFmNDc0MTc3OTBmMTEyODE5ZDFiZDk4YiIsInVzZXJfaWQiOjF9.6bpRPFn9uL5sXGI5vDx5y1Iw33sOFAhbAHc9Ae-_wfw"
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDUwODg3LCJpYXQiOjE3OTU5NjQ0ODcsImp0aSI6ImUzODU5YjExYzFmNTQ5ZWJhOWU1MTkwYjk0ZjYxMTExIiwidXNlcl9pZCI6MX0.LgnYBhVxcgshLGcpt_USGpU2r3DX6Y9_qAqdgLH2vPI",
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA1MDg4NywiaWF0IjoxNzk1OTY0NDg3LCJqdGkiOiJlNTdhOWNiM2MxMGU0OThlYjM2NWNkY2MyZTQ1MzYyOCIsInVzZXJfaWQiOjF9.b8ExitYuvmTfWGkMrvMgY0paaVFFDTi5GSU-ef1rEM0"
     }
    }
   }
@@ -119,7 +119,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:19:45.533876Z",
+     "date_joined": "2026-11-29T15:01:28.115251Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -149,7 +149,7 @@
     "role": "admin",
     "avatar": null,
     "is_active": true,
-    "date_joined": "2026-11-29T14:19:45.744322Z",
+    "date_joined": "2026-11-29T15:01:28.320086Z",
     "hotel": null,
     "manager": null,
     "hotel_staffs": [],
@@ -326,8 +326,8 @@
     "isSuccess": true,
     "message": "Login successful",
     "data": {
-     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0ODM4OCwiaWF0IjoxNzk1OTYxOTg4LCJqdGkiOiI5YjI4MmUyYjFkNDM0MjRjOTVhOTM3MGE3YTkxOWQyMSIsInVzZXJfaWQiOjF9.4C-9XSZ4iqQk8ELXJgUbbYHThjdRPKrqbpOlNmzBJI4",
-     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDQ4Mzg4LCJpYXQiOjE3OTU5NjE5ODgsImp0aSI6ImI5NmYyOGZlNjFmZjQyNTBiYjA0YjVmZGNlODM4ODJjIiwidXNlcl9pZCI6MX0.GPnxcKsmBag2ktRW18L5_pqFBlb9_uPvrkEWui51lhw"
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA1MDg5MCwiaWF0IjoxNzk1OTY0NDkwLCJqdGkiOiJkNTU2ZWU5ZWM0MTU0NDJlYTFlMTE2ZmIzYjdiMjMxMiIsInVzZXJfaWQiOjF9.4HpbdJ_maA7vjdnIxonUEXd69XfeiiyFid24dxS7QLk",
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDUwODkwLCJpYXQiOjE3OTU5NjQ0OTAsImp0aSI6IjQ0NmY1NTc5M2RlODQ3YmJhZDMyNTU2YzAzZDI3ZTkyIiwidXNlcl9pZCI6MX0.csQ6YT3ENUTc4TT7ynkcw0aLqth45lVo15WY2EGA-NY"
     }
    }
   }
@@ -492,7 +492,7 @@
       "role": "admin",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:51.724112Z",
+      "date_joined": "2026-11-29T15:01:34.296137Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -515,7 +515,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:51.884409Z",
+      "date_joined": "2026-11-29T15:01:34.454564Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -556,7 +556,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:52.256344Z",
+      "date_joined": "2026-11-29T15:01:34.825774Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -597,7 +597,7 @@
       "role": "admin",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:52.461271Z",
+      "date_joined": "2026-11-29T15:01:35.027067Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -620,7 +620,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:52.621023Z",
+      "date_joined": "2026-11-29T15:01:35.187098Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -677,7 +677,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:19:53.823102Z",
+     "date_joined": "2026-11-29T15:01:36.469657Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -769,7 +769,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:19:55.877666Z",
+     "date_joined": "2026-11-29T15:01:38.540117Z",
      "manager": null,
      "hotel": null,
      "flight_operation_manager": null,
@@ -799,7 +799,7 @@
      "role": "admin",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:19:56.417244Z",
+     "date_joined": "2026-11-29T15:01:39.085431Z",
      "manager": null,
      "hotel": null,
      "flight_operation_manager": null,
@@ -841,7 +841,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 1,
-    "booking_code": "AGD96F580",
+    "booking_code": "AGD605B07",
     "data": {
      "id": 1,
      "room": {
@@ -874,11 +874,11 @@
       "area_m2": null,
       "available": true,
       "description": "",
-      "created_at": "2026-11-29T14:19:57.886814Z",
-      "updated_at": "2026-11-29T14:19:57.898322Z"
+      "created_at": "2026-11-29T15:01:40.597433Z",
+      "updated_at": "2026-11-29T15:01:40.610452Z"
      },
-     "check_in": "2026-12-09T14:19:57Z",
-     "check_out": "2026-12-11T14:19:57Z",
+     "check_in": "2026-12-09T15:01:40Z",
+     "check_out": "2026-12-11T15:01:40Z",
      "num_guests": 2,
      "room_type": "Deluxe",
      "room_count": 1,
@@ -894,7 +894,7 @@
       "role": "owner",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:57.725021Z",
+      "date_joined": "2026-11-29T15:01:40.429471Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -931,7 +931,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 1,
-    "booking_code": "AGD74E70F",
+    "booking_code": "AGD410333",
     "data": {
      "id": 1,
      "room": {
@@ -964,11 +964,11 @@
       "area_m2": null,
       "available": false,
       "description": "",
-      "created_at": "2026-11-29T14:19:58.330158Z",
-      "updated_at": "2026-11-29T14:19:58.339156Z"
+      "created_at": "2026-11-29T15:01:41.045169Z",
+      "updated_at": "2026-11-29T15:01:41.056170Z"
      },
-     "check_in": "2026-12-09T14:19:58Z",
-     "check_out": "2026-12-11T14:19:58Z",
+     "check_in": "2026-12-09T15:01:41Z",
+     "check_out": "2026-12-11T15:01:41Z",
      "num_guests": 2,
      "room_type": "Deluxe",
      "room_count": 1,
@@ -984,7 +984,7 @@
       "role": "owner",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:58.167738Z",
+      "date_joined": "2026-11-29T15:01:40.872985Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -1021,7 +1021,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD664590",
+    "booking_code": "AGDE42C4A",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 1000000.0,
@@ -1054,7 +1054,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 1,
-    "booking_code": "AGD7F1F18",
+    "booking_code": "AGDCA8159",
     "data": {
      "id": 1,
      "room": {
@@ -1087,11 +1087,11 @@
       "area_m2": null,
       "available": true,
       "description": "",
-      "created_at": "2026-11-29T14:19:59.594727Z",
-      "updated_at": "2026-11-29T14:19:59.603238Z"
+      "created_at": "2026-11-29T15:01:42.307811Z",
+      "updated_at": "2026-11-29T15:01:42.318319Z"
      },
-     "check_in": "2026-12-09T14:19:59Z",
-     "check_out": "2026-12-11T14:19:59Z",
+     "check_in": "2026-12-09T15:01:42Z",
+     "check_out": "2026-12-11T15:01:42Z",
      "num_guests": 2,
      "room_type": "Deluxe",
      "room_count": 2,
@@ -1107,7 +1107,7 @@
       "role": "owner",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:19:59.433245Z",
+      "date_joined": "2026-11-29T15:01:42.148917Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -1131,7 +1131,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD7F1F18",
+    "booking_code": "AGDCA8159",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 4000000.0,
@@ -1148,7 +1148,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 2,
-    "booking_code": "AGDFEA13D",
+    "booking_code": "AGD8DA99B",
     "data": null
    }
   },
@@ -1169,7 +1169,7 @@
      "role": "owner",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:19:59.852356Z",
+     "date_joined": "2026-11-29T15:01:42.573277Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -1180,7 +1180,7 @@
      "driver_area": null,
      "chat_id": null
     },
-    "booking_code": "AGDFEA13D",
+    "booking_code": "AGD8DA99B",
     "service_type": 1,
     "service_ref_ids": [],
     "total_price": 999000.0,
@@ -1189,7 +1189,7 @@
     "refund_amount": 0.0,
     "status": 1,
     "payment_status": 1,
-    "created_at": "2026-11-29T14:20:00.201461Z",
+    "created_at": "2026-11-29T15:01:42.924035Z",
     "guest_info": {
      "full_name": "Le C",
      "email": "c@test.local",
@@ -1218,9 +1218,9 @@
     "isSuccess": true,
     "message": "Booking đã được đặt lại thành công",
     "old_booking_id": 2,
-    "old_booking_code": "AGDB0BDE2",
+    "old_booking_code": "AGDD79EE8",
     "new_booking_id": 3,
-    "new_booking_code": "AGD0801AB",
+    "new_booking_code": "AGD31CE3C",
     "data": [
      {
       "id": 2,
@@ -1254,11 +1254,11 @@
        "area_m2": null,
        "available": true,
        "description": "",
-       "created_at": "2026-11-29T14:20:00.788435Z",
-       "updated_at": "2026-11-29T14:20:00.801477Z"
+       "created_at": "2026-11-29T15:01:43.506227Z",
+       "updated_at": "2026-11-29T15:01:43.519254Z"
       },
-      "check_in": "2026-12-04T14:20:00.784429Z",
-      "check_out": "2026-12-06T14:20:00.784429Z",
+      "check_in": "2026-12-04T15:01:43.501219Z",
+      "check_out": "2026-12-06T15:01:43.501219Z",
       "num_guests": 2,
       "room_type": "Deluxe",
       "room_count": 1,
@@ -1274,7 +1274,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:00.455916Z",
+       "date_joined": "2026-11-29T15:01:43.174450Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1317,8 +1317,8 @@
       "refund_amount": null,
       "hours_before_start": null,
       "is_active": true,
-      "created_at": "2026-11-29T14:20:01.179715Z",
-      "updated_at": "2026-11-29T14:20:01.179715Z"
+      "created_at": "2026-11-29T15:01:43.897786Z",
+      "updated_at": "2026-11-29T15:01:43.897786Z"
      }
     ]
    }
@@ -1339,8 +1339,8 @@
      "refund_amount": null,
      "hours_before_start": null,
      "is_active": true,
-     "created_at": "2026-11-29T14:20:01.179715Z",
-     "updated_at": "2026-11-29T14:20:01.188721Z"
+     "created_at": "2026-11-29T15:01:43.897786Z",
+     "updated_at": "2026-11-29T15:01:43.905794Z"
     }
    }
   },
@@ -1369,7 +1369,7 @@
        "role": "customer",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:01.012169Z",
+       "date_joined": "2026-11-29T15:01:43.737852Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1380,7 +1380,7 @@
        "driver_area": null,
        "chat_id": null
       },
-      "booking_code": "AGDE41D02",
+      "booking_code": "AGDB7D942",
       "service_type": 1,
       "service_ref_ids": [],
       "total_price": 2000000.0,
@@ -1389,7 +1389,7 @@
       "refund_amount": 0.0,
       "status": 1,
       "payment_status": 1,
-      "created_at": "2026-11-29T14:20:01.179715Z",
+      "created_at": "2026-11-29T15:01:43.896786Z",
       "guest_info": null,
       "room_details": null
      }
@@ -1417,8 +1417,8 @@
       "refund_amount": null,
       "hours_before_start": null,
       "is_active": true,
-      "created_at": "2026-11-29T14:20:01.179715Z",
-      "updated_at": "2026-11-29T14:20:01.188721Z"
+      "created_at": "2026-11-29T15:01:43.897786Z",
+      "updated_at": "2026-11-29T15:01:43.905794Z"
      }
     ]
    }
@@ -1440,7 +1440,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 1,
-    "booking_code": "AGD191EC1",
+    "booking_code": "AGD29EC36",
     "data": [
      {
       "id": 1,
@@ -1474,11 +1474,11 @@
        "area_m2": null,
        "available": true,
        "description": "",
-       "created_at": "2026-11-29T14:20:01.409806Z",
-       "updated_at": "2026-11-29T14:20:01.419870Z"
+       "created_at": "2026-11-29T15:01:44.130394Z",
+       "updated_at": "2026-11-29T15:01:44.141226Z"
       },
-      "check_in": "2026-12-09T14:20:01Z",
-      "check_out": "2026-12-11T14:20:01Z",
+      "check_in": "2026-12-09T15:01:44Z",
+      "check_out": "2026-12-11T15:01:44Z",
       "num_guests": 2,
       "room_type": "Deluxe",
       "room_count": 1,
@@ -1494,7 +1494,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:01.244351Z",
+       "date_joined": "2026-11-29T15:01:43.966086Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1563,7 +1563,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 1,
-    "booking_code": "AGD88E5C6",
+    "booking_code": "AGD165AE2",
     "data": null
    }
   }
@@ -1609,7 +1609,7 @@
     "isSuccess": true,
     "message": "Booking created successfully",
     "booking_id": 1,
-    "booking_code": "AGD8603D8",
+    "booking_code": "AGD30BA5E",
     "data": {
      "id": 1,
      "room": {
@@ -1642,11 +1642,11 @@
       "area_m2": null,
       "available": true,
       "description": "",
-      "created_at": "2026-11-29T14:20:04.747676Z",
-      "updated_at": "2026-11-29T14:20:04.756675Z"
+      "created_at": "2026-11-29T15:01:47.500420Z",
+      "updated_at": "2026-11-29T15:01:47.510424Z"
      },
-     "check_in": "2026-12-09T14:20:04Z",
-     "check_out": "2026-12-11T14:20:04Z",
+     "check_in": "2026-12-09T15:01:47Z",
+     "check_out": "2026-12-11T15:01:47Z",
      "num_guests": 2,
      "room_type": "Deluxe",
      "room_count": 1,
@@ -1662,7 +1662,7 @@
       "role": "owner",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:04.582834Z",
+      "date_joined": "2026-11-29T15:01:47.326077Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -1708,7 +1708,7 @@
        "role": "customer",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:04.801678Z",
+       "date_joined": "2026-11-29T15:01:47.556102Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1719,7 +1719,7 @@
        "driver_area": null,
        "chat_id": null
       },
-      "booking_code": "AGD26AB17",
+      "booking_code": "AGD9B0B54",
       "service_type": 2,
       "service_ref_ids": [],
       "total_price": 2000000.0,
@@ -1728,7 +1728,7 @@
       "refund_amount": 0.0,
       "status": 1,
       "payment_status": 1,
-      "created_at": "2026-11-29T14:20:05.118086Z",
+      "created_at": "2026-11-29T15:01:47.872268Z",
       "guest_info": null,
       "car_detail": null
      },
@@ -1746,7 +1746,7 @@
        "role": "customer",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:04.801678Z",
+       "date_joined": "2026-11-29T15:01:47.556102Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1757,7 +1757,7 @@
        "driver_area": null,
        "chat_id": null
       },
-      "booking_code": "AGDE8015E",
+      "booking_code": "AGDDE4625",
       "service_type": 1,
       "service_ref_ids": [],
       "total_price": 2000000.0,
@@ -1766,7 +1766,7 @@
       "refund_amount": 0.0,
       "status": 1,
       "payment_status": 1,
-      "created_at": "2026-11-29T14:20:05.118086Z",
+      "created_at": "2026-11-29T15:01:47.872268Z",
       "guest_info": null,
       "room_details": null
      }
@@ -1802,7 +1802,7 @@
        "role": "customer",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:05.166932Z",
+       "date_joined": "2026-11-29T15:01:47.921783Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1813,7 +1813,7 @@
        "driver_area": null,
        "chat_id": null
       },
-      "booking_code": "AGD71A3AA",
+      "booking_code": "AGD35EB59",
       "service_type": 2,
       "service_ref_ids": [],
       "total_price": 2000000.0,
@@ -1822,7 +1822,7 @@
       "refund_amount": 0.0,
       "status": 1,
       "payment_status": 1,
-      "created_at": "2026-11-29T14:20:05.495569Z",
+      "created_at": "2026-11-29T15:01:48.244746Z",
       "guest_info": null,
       "car_detail": null
      }
@@ -1858,7 +1858,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:05.703869Z",
+       "date_joined": "2026-11-29T15:01:48.525369Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -1869,7 +1869,7 @@
        "driver_area": null,
        "chat_id": null
       },
-      "booking_code": "AGDAE390D",
+      "booking_code": "AGDB879B2",
       "service_type": 1,
       "service_ref_ids": [],
       "total_price": 2000000.0,
@@ -1878,7 +1878,7 @@
       "refund_amount": 0.0,
       "status": 1,
       "payment_status": 1,
-      "created_at": "2026-11-29T14:20:05.863694Z",
+      "created_at": "2026-11-29T15:01:48.689487Z",
       "guest_info": null,
       "room_details": null
      }
@@ -1904,7 +1904,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:20:05.985258Z",
+     "date_joined": "2026-11-29T15:01:48.738522Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -1915,7 +1915,7 @@
      "driver_area": null,
      "chat_id": null
     },
-    "booking_code": "AGD8DA12A",
+    "booking_code": "AGD76C515",
     "service_type": 1,
     "service_ref_ids": [],
     "total_price": 2000000.0,
@@ -1924,7 +1924,7 @@
     "refund_amount": 0.0,
     "status": 1,
     "payment_status": 1,
-    "created_at": "2026-11-29T14:20:06.163482Z",
+    "created_at": "2026-11-29T15:01:48.900825Z",
     "guest_info": {
      "full_name": "Nguyễn Văn A",
      "email": "a@ut.local",
@@ -1954,7 +1954,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T14:20:06.211994Z",
+     "date_joined": "2026-11-29T15:01:48.948949Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -1965,7 +1965,7 @@
      "driver_area": null,
      "chat_id": null
     },
-    "booking_code": "AGD2136A5",
+    "booking_code": "AGD9172F9",
     "service_type": 1,
     "service_ref_ids": [],
     "total_price": 2000000.0,
@@ -1974,7 +1974,7 @@
     "refund_amount": 0.0,
     "status": 1,
     "payment_status": 1,
-    "created_at": "2026-11-29T14:20:06.369551Z",
+    "created_at": "2026-11-29T15:01:49.108879Z",
     "guest_info": null,
     "room_details": null
    }
@@ -1996,7 +1996,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD5C043E",
+    "booking_code": "AGDD69F66",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 2000000.0,
@@ -2012,7 +2012,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGDB4C4AF",
+    "booking_code": "AGD2ABBCB",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 2000000.0,
@@ -2048,7 +2048,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGDEB3AB7",
+    "booking_code": "AGD6EA945",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 2000000.0,
@@ -2073,7 +2073,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD2130FD",
+    "booking_code": "AGD1CD583",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 1000000.0,
@@ -2089,7 +2089,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGDA9BB2C",
+    "booking_code": "AGD57B7BB",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 1440000.0,
@@ -2105,7 +2105,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD9213EE",
+    "booking_code": "AGD818C48",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 500000.0,
@@ -2121,7 +2121,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD1144C1",
+    "booking_code": "AGD3C01CA",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 250000.0,
@@ -2137,7 +2137,7 @@
     "isSuccess": true,
     "message": "Booking đã được hủy thành công",
     "booking_id": 1,
-    "booking_code": "AGD06CB91",
+    "booking_code": "AGDFF4AA2",
     "status": "Cancelled",
     "payment_status": "Refunded",
     "refund_amount": 200000.0,
@@ -2162,8 +2162,8 @@
      "refund_amount": null,
      "hours_before_start": null,
      "is_active": true,
-     "created_at": "2026-11-29T14:20:10.288689Z",
-     "updated_at": "2026-11-29T14:20:10.288689Z"
+     "created_at": "2026-11-29T15:01:52.941241Z",
+     "updated_at": "2026-11-29T15:01:52.941241Z"
     }
    }
   }
@@ -2185,8 +2185,8 @@
      "refund_amount": null,
      "hours_before_start": null,
      "is_active": true,
-     "created_at": "2026-11-29T14:20:10.491274Z",
-     "updated_at": "2026-11-29T14:20:10.491274Z"
+     "created_at": "2026-11-29T15:01:53.145494Z",
+     "updated_at": "2026-11-29T15:01:53.145494Z"
     }
    }
   }
@@ -2208,8 +2208,8 @@
      "refund_amount": -1.0,
      "hours_before_start": null,
      "is_active": true,
-     "created_at": "2026-11-29T14:20:10.708602Z",
-     "updated_at": "2026-11-29T14:20:10.708602Z"
+     "created_at": "2026-11-29T15:01:53.356193Z",
+     "updated_at": "2026-11-29T15:01:53.356193Z"
     }
    }
   }
@@ -2231,8 +2231,8 @@
      "refund_amount": null,
      "hours_before_start": null,
      "is_active": true,
-     "created_at": "2026-11-29T14:20:10.759817Z",
-     "updated_at": "2026-11-29T14:20:10.759817Z"
+     "created_at": "2026-11-29T15:01:53.405708Z",
+     "updated_at": "2026-11-29T15:01:53.405708Z"
     }
    }
   }
@@ -2265,8 +2265,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": 0.0,
-     "created_at": "2026-11-29T14:20:11.796368Z",
-     "updated_at": "2026-11-29T14:20:11.796368Z",
+     "created_at": "2026-11-29T15:01:54.446839Z",
+     "updated_at": "2026-11-29T15:01:54.446839Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -2318,7 +2318,7 @@
      "negative_count": 1,
      "neutral_count": 0,
      "weighted_score": 0.65783137373023,
-     "last_interacted": "2026-11-29T14:20:12.780888Z",
+     "last_interacted": "2026-11-29T15:01:55.398723Z",
      "user": 1
     }
    }
@@ -2370,8 +2370,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": 4.0,
-     "created_at": "2026-11-29T14:20:16.308190Z",
-     "updated_at": "2026-11-29T14:20:16.308190Z",
+     "created_at": "2026-11-29T15:01:58.843112Z",
+     "updated_at": "2026-11-29T15:01:58.843112Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -2437,8 +2437,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": 6.0,
-     "created_at": "2026-11-29T14:20:16.920850Z",
-     "updated_at": "2026-11-29T14:20:16.920850Z",
+     "created_at": "2026-11-29T15:01:59.448229Z",
+     "updated_at": "2026-11-29T15:01:59.448229Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -2474,8 +2474,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": -1.0,
-     "created_at": "2026-11-29T14:20:17.131443Z",
-     "updated_at": "2026-11-29T14:20:17.131443Z",
+     "created_at": "2026-11-29T15:01:59.663941Z",
+     "updated_at": "2026-11-29T15:01:59.663941Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -2511,8 +2511,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": 4.0,
-     "created_at": "2026-11-29T14:20:17.343288Z",
-     "updated_at": "2026-11-29T14:20:17.343288Z",
+     "created_at": "2026-11-29T15:01:59.883812Z",
+     "updated_at": "2026-11-29T15:01:59.883812Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -2578,7 +2578,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:17.592716Z",
+       "date_joined": "2026-11-29T15:02:00.132928Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -2612,8 +2612,8 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:17.761397Z",
-      "updated_at": "2026-11-29T14:20:17.761397Z"
+      "created_at": "2026-11-29T15:02:00.300017Z",
+      "updated_at": "2026-11-29T15:02:00.300017Z"
      }
     ]
    }
@@ -2673,7 +2673,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:18.009116Z",
+       "date_joined": "2026-11-29T15:02:00.543686Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -2707,8 +2707,8 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:18.167681Z",
-      "updated_at": "2026-11-29T14:20:18.167681Z"
+      "created_at": "2026-11-29T15:02:00.699720Z",
+      "updated_at": "2026-11-29T15:02:00.699720Z"
      }
     ]
    }
@@ -2749,7 +2749,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:18.009116Z",
+       "date_joined": "2026-11-29T15:02:00.543686Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -2783,8 +2783,8 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:18.167158Z",
-      "updated_at": "2026-11-29T14:20:18.167158Z"
+      "created_at": "2026-11-29T15:02:00.699720Z",
+      "updated_at": "2026-11-29T15:02:00.699720Z"
      }
     ]
    }
@@ -2827,7 +2827,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:18.224784Z",
+       "date_joined": "2026-11-29T15:02:00.756885Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -2861,8 +2861,8 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:18.384842Z",
-      "updated_at": "2026-11-29T14:20:18.384842Z"
+      "created_at": "2026-11-29T15:02:00.915438Z",
+      "updated_at": "2026-11-29T15:02:00.915438Z"
      }
     ]
    }
@@ -2905,7 +2905,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:18.435238Z",
+       "date_joined": "2026-11-29T15:02:00.963948Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -2939,8 +2939,8 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:18.598031Z",
-      "updated_at": "2026-11-29T14:20:18.598031Z"
+      "created_at": "2026-11-29T15:02:01.123356Z",
+      "updated_at": "2026-11-29T15:02:01.123356Z"
      }
     ]
    }
@@ -2970,8 +2970,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": 4.5,
-     "created_at": "2026-11-29T14:20:18.822237Z",
-     "updated_at": "2026-11-29T14:20:18.827236Z",
+     "created_at": "2026-11-29T15:02:01.334706Z",
+     "updated_at": "2026-11-29T15:02:01.340707Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -3031,8 +3031,8 @@
      "locationInfo": null,
      "regulation": "",
      "avg_star": 4.5,
-     "created_at": "2026-11-29T14:20:19.452052Z",
-     "updated_at": "2026-11-29T14:20:19.458052Z",
+     "created_at": "2026-11-29T15:02:01.929216Z",
+     "updated_at": "2026-11-29T15:02:01.935214Z",
      "min_price": "0.00",
      "review_count": 0,
      "total_click": 0,
@@ -3120,7 +3120,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:20.727876Z",
+       "date_joined": "2026-11-29T15:02:03.167985Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -3154,8 +3154,8 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:20.891722Z",
-      "updated_at": "2026-11-29T14:20:20.891722Z"
+      "created_at": "2026-11-29T15:02:03.328056Z",
+      "updated_at": "2026-11-29T15:02:03.328056Z"
      }
     ]
    }
@@ -3193,7 +3193,7 @@
      "negative_count": 0,
      "neutral_count": 0,
      "weighted_score": 0.3295836866004329,
-     "last_interacted": "2026-11-29T14:20:21.473574Z",
+     "last_interacted": "2026-11-29T15:02:03.895407Z",
      "user": 1
     }
    }
@@ -3212,7 +3212,7 @@
      "negative_count": 0,
      "neutral_count": 0,
      "weighted_score": 0.6238324625039507,
-     "last_interacted": "2026-11-29T14:20:21.480579Z",
+     "last_interacted": "2026-11-29T15:02:03.902687Z",
      "user": 1
     }
    }
@@ -3702,13 +3702,13 @@
       "description": null,
       "discount_percent": 10.0,
       "discount_amount": 0.0,
-      "start_date": "2026-11-28T14:20:28.969376Z",
-      "end_date": "2026-12-29T14:20:28.969376Z",
+      "start_date": "2026-11-28T15:02:11.363410Z",
+      "end_date": "2026-12-29T15:02:11.363410Z",
       "is_active": true,
       "promotion_type": 2,
       "promotion_type_display": "Chuyến bay",
       "image": null,
-      "created_at": "2026-11-29T14:20:28.969376Z",
+      "created_at": "2026-11-29T15:02:11.363410Z",
       "flight_promotions": []
      }
     ]
@@ -3735,13 +3735,13 @@
       "description": null,
       "discount_percent": 10.0,
       "discount_amount": 0.0,
-      "start_date": "2026-11-28T14:20:29.012700Z",
-      "end_date": "2026-12-29T14:20:29.012700Z",
+      "start_date": "2026-11-28T15:02:11.412410Z",
+      "end_date": "2026-12-29T15:02:11.412410Z",
       "is_active": true,
       "promotion_type": 1,
       "promotion_type_display": "Chỗ ở",
       "image": null,
-      "created_at": "2026-11-29T14:20:29.012700Z",
+      "created_at": "2026-11-29T15:02:11.413409Z",
       "room_promotions": []
      },
      {
@@ -3750,13 +3750,13 @@
       "description": null,
       "discount_percent": 10.0,
       "discount_amount": 0.0,
-      "start_date": "2026-11-28T14:20:29.012700Z",
-      "end_date": "2026-12-29T14:20:29.012700Z",
+      "start_date": "2026-11-28T15:02:11.413409Z",
+      "end_date": "2026-12-29T15:02:11.413409Z",
       "is_active": true,
       "promotion_type": 2,
       "promotion_type_display": "Chuyến bay",
       "image": null,
-      "created_at": "2026-11-29T14:20:29.013700Z",
+      "created_at": "2026-11-29T15:02:11.413409Z",
       "flight_promotions": []
      }
     ]
@@ -3783,13 +3783,13 @@
       "description": null,
       "discount_percent": 10.0,
       "discount_amount": 0.0,
-      "start_date": "2026-11-09T14:20:29.058732Z",
-      "end_date": "2026-11-19T14:20:29.058732Z",
+      "start_date": "2026-11-09T15:02:11.465439Z",
+      "end_date": "2026-11-19T15:02:11.465439Z",
       "is_active": true,
       "promotion_type": 1,
       "promotion_type_display": "Chỗ ở",
       "image": null,
-      "created_at": "2026-11-29T14:20:29.058732Z",
+      "created_at": "2026-11-29T15:02:11.465439Z",
       "room_promotions": []
      },
      {
@@ -3798,13 +3798,13 @@
       "description": null,
       "discount_percent": 10.0,
       "discount_amount": 0.0,
-      "start_date": "2026-11-28T14:20:29.058732Z",
-      "end_date": "2026-12-29T14:20:29.058732Z",
+      "start_date": "2026-11-28T15:02:11.465439Z",
+      "end_date": "2026-12-29T15:02:11.465439Z",
       "is_active": true,
       "promotion_type": 2,
       "promotion_type_display": "Chuyến bay",
       "image": null,
-      "created_at": "2026-11-29T14:20:29.058732Z",
+      "created_at": "2026-11-29T15:02:11.465439Z",
       "flight_promotions": []
      },
      {
@@ -3813,13 +3813,13 @@
       "description": null,
       "discount_percent": 10.0,
       "discount_amount": 0.0,
-      "start_date": "2026-11-28T14:20:29.058732Z",
-      "end_date": "2026-12-29T14:20:29.058732Z",
+      "start_date": "2026-11-28T15:02:11.464437Z",
+      "end_date": "2026-12-29T15:02:11.464437Z",
       "is_active": true,
       "promotion_type": 1,
       "promotion_type_display": "Chỗ ở",
       "image": null,
-      "created_at": "2026-11-29T14:20:29.058732Z",
+      "created_at": "2026-11-29T15:02:11.465439Z",
       "room_promotions": []
      }
     ]
@@ -3855,12 +3855,12 @@
      "description": null,
      "discount_percent": 10.0,
      "discount_amount": 0.0,
-     "start_date": "2026-11-28T14:20:29.390810Z",
-     "end_date": "2026-12-29T14:20:29.390810Z",
+     "start_date": "2026-11-28T15:02:11.786199Z",
+     "end_date": "2026-12-29T15:02:11.786199Z",
      "is_active": true,
      "promotion_type": 1,
      "image": null,
-     "created_at": "2026-11-29T14:20:29.392365Z"
+     "created_at": "2026-11-29T15:02:11.786199Z"
     }
    }
   }
@@ -3878,12 +3878,12 @@
      "description": null,
      "discount_percent": 10.0,
      "discount_amount": 0.0,
-     "start_date": "2026-11-28T14:20:29.598625Z",
-     "end_date": "2026-12-29T14:20:29.598625Z",
+     "start_date": "2026-11-28T15:02:11.993622Z",
+     "end_date": "2026-12-29T15:02:11.993622Z",
      "is_active": true,
      "promotion_type": 1,
      "image": null,
-     "created_at": "2026-11-29T14:20:29.598625Z"
+     "created_at": "2026-11-29T15:02:11.993622Z"
     }
    }
   }
@@ -3901,12 +3901,12 @@
      "description": null,
      "discount_percent": 10.0,
      "discount_amount": 0.0,
-     "start_date": "2026-11-28T14:20:29.835278Z",
-     "end_date": "2026-11-24T14:19:39.049596Z",
+     "start_date": "2026-11-28T15:02:12.211449Z",
+     "end_date": "2026-11-24T15:01:21.647885Z",
      "is_active": true,
      "promotion_type": 1,
      "image": null,
-     "created_at": "2026-11-29T14:20:29.835278Z"
+     "created_at": "2026-11-29T15:02:12.211449Z"
     }
    }
   }
@@ -3946,8 +3946,8 @@
      "room": 1,
      "discount_percent": 15.0,
      "discount_amount": 0.0,
-     "created_at": "2026-11-29T14:20:30.484540Z",
-     "updated_at": "2026-11-29T14:20:30.484540Z"
+     "created_at": "2026-11-29T15:02:12.873563Z",
+     "updated_at": "2026-11-29T15:02:12.873563Z"
     }
    }
   }
@@ -3965,8 +3965,8 @@
      "room": 1,
      "discount_percent": 15.0,
      "discount_amount": 0.0,
-     "created_at": "2026-11-29T14:20:30.684956Z",
-     "updated_at": "2026-11-29T14:20:30.684956Z"
+     "created_at": "2026-11-29T15:02:13.076688Z",
+     "updated_at": "2026-11-29T15:02:13.077688Z"
     }
    }
   },
@@ -3982,8 +3982,8 @@
      "room": 1,
      "discount_percent": 15.0,
      "discount_amount": 0.0,
-     "created_at": "2026-11-29T14:20:30.688956Z",
-     "updated_at": "2026-11-29T14:20:30.688956Z"
+     "created_at": "2026-11-29T15:02:13.081688Z",
+     "updated_at": "2026-11-29T15:02:13.081688Z"
     }
    }
   }
@@ -4001,8 +4001,8 @@
      "room": 1,
      "discount_percent": 15.0,
      "discount_amount": 0.0,
-     "created_at": "2026-11-29T14:20:30.907942Z",
-     "updated_at": "2026-11-29T14:20:30.907942Z"
+     "created_at": "2026-11-29T15:02:13.294926Z",
+     "updated_at": "2026-11-29T15:02:13.294926Z"
     }
    }
   }
@@ -4035,7 +4035,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:33.529600Z",
+      "date_joined": "2026-11-29T15:02:15.931795Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4076,7 +4076,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:33.692798Z",
+       "date_joined": "2026-11-29T15:02:16.088990Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4110,10 +4110,10 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 3.0,
-      "created_at": "2026-11-29T14:20:33.856436Z",
-      "updated_at": "2026-11-29T14:20:33.856436Z"
+      "created_at": "2026-11-29T15:02:16.246305Z",
+      "updated_at": "2026-11-29T15:02:16.246305Z"
      },
-     "created_at": "2026-11-29T14:20:33.862008Z"
+     "created_at": "2026-11-29T15:02:16.252172Z"
     }
    }
   }
@@ -4148,7 +4148,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:34.125250Z",
+      "date_joined": "2026-11-29T15:02:16.516178Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4189,7 +4189,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:34.285805Z",
+       "date_joined": "2026-11-29T15:02:16.675142Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4223,10 +4223,10 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 0.0,
-      "created_at": "2026-11-29T14:20:34.448403Z",
-      "updated_at": "2026-11-29T14:20:34.448403Z"
+      "created_at": "2026-11-29T15:02:16.830695Z",
+      "updated_at": "2026-11-29T15:02:16.830695Z"
      },
-     "created_at": "2026-11-29T14:20:34.452403Z"
+     "created_at": "2026-11-29T15:02:16.834694Z"
     }
    }
   }
@@ -4252,7 +4252,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:34.509494Z",
+      "date_joined": "2026-11-29T15:02:16.892207Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4293,7 +4293,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:34.669604Z",
+       "date_joined": "2026-11-29T15:02:17.058910Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4327,10 +4327,10 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 3.5999999999999996,
-      "created_at": "2026-11-29T14:20:34.827745Z",
-      "updated_at": "2026-11-29T14:20:34.827745Z"
+      "created_at": "2026-11-29T15:02:17.215006Z",
+      "updated_at": "2026-11-29T15:02:17.215006Z"
      },
-     "created_at": "2026-11-29T14:20:34.831748Z"
+     "created_at": "2026-11-29T15:02:17.219516Z"
     }
    }
   }
@@ -4356,7 +4356,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:34.890751Z",
+      "date_joined": "2026-11-29T15:02:17.278807Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4397,7 +4397,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:35.051083Z",
+       "date_joined": "2026-11-29T15:02:17.434918Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4431,10 +4431,10 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 3.0,
-      "created_at": "2026-11-29T14:20:35.215720Z",
-      "updated_at": "2026-11-29T14:20:35.215720Z"
+      "created_at": "2026-11-29T15:02:17.591013Z",
+      "updated_at": "2026-11-29T15:02:17.591013Z"
      },
-     "created_at": "2026-11-29T14:20:35.219720Z"
+     "created_at": "2026-11-29T15:02:17.595013Z"
     }
    }
   }
@@ -4460,7 +4460,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:35.279069Z",
+      "date_joined": "2026-11-29T15:02:17.650046Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4501,7 +4501,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:35.439923Z",
+       "date_joined": "2026-11-29T15:02:17.815422Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4535,10 +4535,10 @@
       "total_negative": 0,
       "total_neutral": 0,
       "total_weighted_score": 3.0,
-      "created_at": "2026-11-29T14:20:35.608786Z",
-      "updated_at": "2026-11-29T14:20:35.608786Z"
+      "created_at": "2026-11-29T15:02:17.973973Z",
+      "updated_at": "2026-11-29T15:02:17.973973Z"
      },
-     "created_at": "2026-11-29T14:20:35.613786Z"
+     "created_at": "2026-11-29T15:02:17.977988Z"
     }
    }
   }
@@ -4564,7 +4564,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:35.677296Z",
+      "date_joined": "2026-11-29T15:02:18.037802Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4605,7 +4605,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:35.844655Z",
+       "date_joined": "2026-11-29T15:02:18.197830Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4639,10 +4639,10 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 3.0,
-      "created_at": "2026-11-29T14:20:36.005288Z",
-      "updated_at": "2026-11-29T14:20:36.005288Z"
+      "created_at": "2026-11-29T15:02:18.360431Z",
+      "updated_at": "2026-11-29T15:02:18.360431Z"
      },
-     "created_at": "2026-11-29T14:20:36.005288Z"
+     "created_at": "2026-11-29T15:02:18.361431Z"
     }
    }
   }
@@ -4668,7 +4668,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:36.244819Z",
+      "date_joined": "2026-11-29T15:02:18.596749Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4709,7 +4709,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:36.071716Z",
+       "date_joined": "2026-11-29T15:02:18.425539Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4743,10 +4743,10 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 2.4,
-      "created_at": "2026-11-29T14:20:36.404327Z",
-      "updated_at": "2026-11-29T14:20:36.404327Z"
+      "created_at": "2026-11-29T15:02:18.771173Z",
+      "updated_at": "2026-11-29T15:02:18.771173Z"
      },
-     "created_at": "2026-11-29T14:20:36.404327Z"
+     "created_at": "2026-11-29T15:02:18.773173Z"
     }
    }
   }
@@ -4794,7 +4794,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:37.216998Z",
+      "date_joined": "2026-11-29T15:02:19.612876Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4835,7 +4835,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:37.375925Z",
+       "date_joined": "2026-11-29T15:02:19.772389Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4869,10 +4869,10 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 3.0,
-      "created_at": "2026-11-29T14:20:37.536856Z",
-      "updated_at": "2026-11-29T14:20:37.536856Z"
+      "created_at": "2026-11-29T15:02:19.933232Z",
+      "updated_at": "2026-11-29T15:02:19.933232Z"
      },
-     "created_at": "2026-11-29T14:20:37.541858Z"
+     "created_at": "2026-11-29T15:02:19.937232Z"
     }
    }
   }
@@ -4898,7 +4898,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T14:20:37.596748Z",
+      "date_joined": "2026-11-29T15:02:19.998392Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -4939,7 +4939,7 @@
        "role": "owner",
        "avatar": null,
        "is_active": true,
-       "date_joined": "2026-11-29T14:20:37.758972Z",
+       "date_joined": "2026-11-29T15:02:20.161400Z",
        "hotel": null,
        "manager": null,
        "hotel_staffs": [],
@@ -4973,474 +4973,11 @@
       "total_negative": 0,
       "total_neutral": 1,
       "total_weighted_score": 3.0,
-      "created_at": "2026-11-29T14:20:37.933794Z",
-      "updated_at": "2026-11-29T14:20:37.933794Z"
+      "created_at": "2026-11-29T15:02:20.318033Z",
+      "updated_at": "2026-11-29T15:02:20.318033Z"
      },
-     "created_at": "2026-11-29T14:20:37.937793Z"
+     "created_at": "2026-11-29T15:02:20.322032Z"
     }
-   }
-  }
- ],
- "test_ut_rom_01_zero_inventory_marks_room_unavailable": [],
- "test_ut_rom_02_expired_room_marks_room_unavailable": [],
- "test_ut_rom_03_decrease_inventory_never_negative": [],
- "test_ut_rom_04_booking_price_is_nights_x_price_x_rooms": [],
- "test_ut_rom_05_active_percent_promotion_applied": [],
- "test_ut_rom_06_expired_promotion_not_applied": [],
- "test_ut_rom_07_checkout_before_checkin_rejected": [],
- "test_ut_rom_08_zero_guests_rejected": [],
- "test_ut_rom_09_negative_price_room_rejected": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room created successfully",
-    "data": {
-     "id": 1,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "Âm giá",
-     "price_per_night": -500000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 1,
-     "children_capacity": 0,
-     "total_rooms": 1,
-     "available_rooms": 1,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:40.334841Z",
-     "updated_at": "2026-11-29T14:20:40.334841Z"
-    }
-   }
-  }
- ],
- "test_ut_rom_10_anonymous_cannot_delete_room": [
-  {
-   "request": "DELETE /api/rooms/rooms/1/delete/",
-   "status": 204,
-   "body": null
-  }
- ],
- "UT-ROM-11": [],
- "UT-ROM-12": [],
- "UT-ROM-13": [],
- "UT-ROM-14": [],
- "UT-ROM-15": [],
- "UT-ROM-16": [],
- "UT-ROM-17": [],
- "UT-ROM-18": [],
- "UT-ROM-19": [],
- "UT-ROM-20": [],
- "UT-ROM-21": [],
- "UT-ROM-22": [],
- "UT-ROM-23": [],
- "UT-ROM-24": [],
- "UT-ROM-25": [],
- "UT-ROM-26": [],
- "UT-ROM-27": [],
- "UT-ROM-28": [],
- "UT-ROM-29": [],
- "UT-ROM-30": [],
- "UT-ROM-31": [],
- "UT-ROM-32": [],
- "UT-ROM-33": [],
- "UT-ROM-34": [],
- "UT-ROM-35": [],
- "UT-ROM-36": [],
- "UT-ROM-37": [],
- "UT-ROM-38": [],
- "UT-ROM-39": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Failed to create room",
-    "data": {
-     "room_type": [
-      "This field is required."
-     ]
-    }
-   }
-  }
- ],
- "UT-ROM-40": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Failed to create room",
-    "data": {
-     "hotel": [
-      "Invalid pk \"999999\" - object does not exist."
-     ]
-    }
-   }
-  }
- ],
- "UT-ROM-41": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 400,
-   "body": {
-    "isSuccess": false,
-    "message": "Failed to create room",
-    "data": {
-     "price_per_night": [
-      "A valid number is required."
-     ]
-    }
-   }
-  }
- ],
- "UT-ROM-42": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room created successfully",
-    "data": {
-     "id": 1,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "UT Room",
-     "price_per_night": 900000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 0,
-     "children_capacity": 0,
-     "total_rooms": 3,
-     "available_rooms": 3,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:48.886623Z",
-     "updated_at": "2026-11-29T14:20:48.886623Z"
-    }
-   }
-  }
- ],
- "UT-ROM-43": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room created successfully",
-    "data": {
-     "id": 1,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "UT Room",
-     "price_per_night": 900000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 2,
-     "children_capacity": 0,
-     "total_rooms": 2,
-     "available_rooms": 5,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:49.103399Z",
-     "updated_at": "2026-11-29T14:20:49.103399Z"
-    }
-   }
-  }
- ],
- "UT-ROM-44": [
-  {
-   "request": "POST /api/rooms/rooms/create/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room created successfully",
-    "data": {
-     "id": 1,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "UT Room",
-     "price_per_night": 900000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 2,
-     "children_capacity": 0,
-     "total_rooms": 3,
-     "available_rooms": 3,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:49.320529Z",
-     "updated_at": "2026-11-29T14:20:49.320529Z"
-    }
-   }
-  }
- ],
- "UT-ROM-45": [
-  {
-   "request": "PATCH /api/rooms/rooms/1/update/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room updated successfully",
-    "data": {
-     "id": 1,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "Deluxe",
-     "price_per_night": 1000000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 2,
-     "children_capacity": 1,
-     "total_rooms": 5,
-     "available_rooms": 5,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:49.536476Z",
-     "updated_at": "2026-11-29T14:20:49.542476Z"
-    }
-   }
-  }
- ],
- "UT-ROM-46": [
-  {
-   "request": "PATCH /api/rooms/rooms/1/update/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room updated successfully",
-    "data": {
-     "id": 1,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "Suite",
-     "price_per_night": 1000000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 2,
-     "children_capacity": 1,
-     "total_rooms": 5,
-     "available_rooms": 5,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:49.751450Z",
-     "updated_at": "2026-11-29T14:20:49.757449Z"
-    }
-   }
-  }
- ],
- "UT-ROM-47": [
-  {
-   "request": "PATCH /api/rooms/rooms/2/update/",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Room updated successfully",
-    "data": {
-     "id": 2,
-     "hotel": 1,
-     "promotion": null,
-     "has_promotion": false,
-     "room_type": "B",
-     "price_per_night": 500000.0,
-     "stay_type": "overnight",
-     "price_per_day": 0.0,
-     "dayuse_duration_hours": 0,
-     "adults_capacity": 2,
-     "children_capacity": 1,
-     "total_rooms": 5,
-     "available_rooms": 5,
-     "start_date": "2026-11-29",
-     "end_date": "2027-11-29",
-     "beds": 1,
-     "area_m2": null,
-     "available": true,
-     "description": "",
-     "created_at": "2026-11-29T14:20:49.982140Z",
-     "updated_at": "2026-11-29T14:20:49.987139Z"
-    }
-   }
-  }
- ],
- "UT-ROM-48": [
-  {
-   "request": "GET /api/rooms/rooms/?hotel_id=1",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Fetched all rooms successfully!",
-    "meta": {
-     "totalItems": 1,
-     "currentPage": 1,
-     "itemsPerPage": 10,
-     "totalPages": 1
-    },
-    "data": [
-     {
-      "id": 1,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 1000000.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Open",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 5,
-      "available_rooms": 5,
-      "start_date": "2026-11-29",
-      "end_date": "2027-11-29",
-      "beds": 1,
-      "area_m2": null,
-      "available": true,
-      "description": "",
-      "created_at": "2026-11-29T14:20:50.202216Z",
-      "updated_at": "2026-11-29T14:20:50.202216Z"
-     }
-    ]
-   }
-  }
- ],
- "UT-ROM-49": [
-  {
-   "request": "GET /api/rooms/rooms-admin/?hotel_id=1",
-   "status": 200,
-   "body": {
-    "isSuccess": true,
-    "message": "Fetched all rooms successfully!",
-    "meta": {
-     "totalItems": 2,
-     "currentPage": 1,
-     "itemsPerPage": 10,
-     "totalPages": 1
-    },
-    "data": [
-     {
-      "id": 1,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 1000000.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Open",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 5,
-      "available_rooms": 5,
-      "start_date": "2026-11-29",
-      "end_date": "2027-11-29",
-      "beds": 1,
-      "area_m2": null,
-      "available": true,
-      "description": "",
-      "created_at": "2026-11-29T14:20:50.411757Z",
-      "updated_at": "2026-11-29T14:20:50.411757Z"
-     },
-     {
-      "id": 2,
-      "hotel": {
-       "id": 1,
-       "name": "Khách sạn Biển Xanh",
-       "thumbnail": null,
-       "min_price": 1000000.0,
-       "location": null,
-       "avg_star": 4.5,
-       "review_count": 0,
-       "city": 1
-      },
-      "images": [],
-      "promotion": null,
-      "has_promotion": false,
-      "room_type": "Sold out",
-      "price_per_night": 1000000.0,
-      "stay_type": "overnight",
-      "price_per_day": 0.0,
-      "dayuse_duration_hours": 0,
-      "adults_capacity": 2,
-      "children_capacity": 1,
-      "total_rooms": 5,
-      "available_rooms": 0,
-      "start_date": "2026-11-29",
-      "end_date": "2027-11-29",
-      "beds": 1,
-      "area_m2": null,
-      "available": false,
-      "description": "",
-      "created_at": "2026-11-29T14:20:50.412757Z",
-      "updated_at": "2026-11-29T14:20:50.412757Z"
-     }
-    ]
-   }
-  }
- ],
- "UT-ROM-50": [
-  {
-   "request": "GET /api/rooms/rooms/999999/",
-   "status": 400,
-   "body": {
-    "error": "No Room matches the given query."
    }
   }
  ]

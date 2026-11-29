@@ -16,7 +16,7 @@ os.chdir(BE)
 sys.path.insert(0, str(BE))
 
 cov = coverage.Coverage(data_file=data_file, config_file=str(BE / ".coveragerc"),
-                        source=["accounts", "hotels", "rooms", "bookings", "promotions", "reviews"])
+                        source=["accounts", "hotels", "bookings", "promotions", "reviews"])
 cov.start()
 
 

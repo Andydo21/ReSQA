@@ -87,7 +87,7 @@ def print_coverage():
     cov = coverage.Coverage(data_file=str(COV_DATA), config_file=str(HERE.parent / "agoda-be" / ".coveragerc"))
     cov.load()
     files = ("models.py", "serializers.py", "views.py")
-    groups = {"Authentication": ["accounts"], "Hotel": ["hotels", "rooms"], "Booking": ["bookings"], "Promotion": ["promotions", "reviews"]}
+    groups = {"Authentication": ["accounts"], "Hotel": ["hotels"], "Booking": ["bookings"], "Promotion": ["promotions", "reviews"]}
     print(f"\n{'API coverage':16}{'Stmts':>7}{'Miss':>7}{'Cover':>9}")
     tot_n = tot_m = 0
     paths = []
@@ -110,7 +110,7 @@ def print_case_summary():
     """Newman counts requests/assertions; this counts TEST CASES (a case fails if any of its assertions fails)."""
     import json
     import re
-    names = {"AUT": "Authentication", "HTL": "Hotels", "ROM": "Rooms", "BKG": "Bookings", "PRM": "Promotions", "REV": "Reviews"}
+    names = {"AUT": "Authentication", "HTL": "Hotels", "BKG": "Bookings", "PRM": "Promotions", "REV": "Reviews"}
     run = json.loads((REPORTS / "newman.json").read_text(encoding="utf-8"))["run"]
     failed, seen, rollback = set(), set(), {}
     for ex in run["executions"]:
