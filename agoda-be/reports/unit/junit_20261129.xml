@@ -1,0 +1,1168 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="48" skipped="0" tests="207" time="54.956" timestamp="2026-11-29T15:53:54.590895+07:00" hostname="DESKTOP-GEF9KS1"><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_01_booking_code_generated_and_unique" time="3.710" /><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_02_create_hotel_booking_via_api" time="0.633" /><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_03_rejected_booking_leaves_no_orphan_row" time="0.205"><failure message="assert 1 == 0&#10; +  where 1 = count()&#10; +    where count = &lt;django.db.models.manager.Manager object at 0x000001A428B3C250&gt;.count&#10; +      where &lt;django.db.models.manager.Manager object at 0x000001A428B3C250&gt; = Booking.objects">api = &lt;rest_framework.test.APIClient object at 0x000001A42B50D960&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42CBDD6C0&gt;
+
+    def test_ut_bkg_03_rejected_booking_leaves_no_orphan_row(api, make_room):
+        # Test Case ID: UT-BKG-03
+        # Objective: room_count (3) &gt; available (2) -&gt; HTTP 400 AND no Booking row is left behind
+        room = make_room(total=2)
+    
+        response = api.post("/api/bookings/", hotel_booking_payload(room, room_count=3), format="json")
+    
+        assert response.status_code == 400
+&gt;       assert Booking.objects.count() == 0  # CheckDB: request must be atomic
+E       assert 1 == 0
+E        +  where 1 = count()
+E        +    where count = &lt;django.db.models.manager.Manager object at 0x000001A428B3C250&gt;.count
+E        +      where &lt;django.db.models.manager.Manager object at 0x000001A428B3C250&gt; = Booking.objects
+
+tests\unit\test_bookings.py:63: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates" time="0.216"><failure message="AssertionError: {'non_field_errors': [ErrorDetail(string='Only 0 rooms available', code='invalid')]}&#10;assert 400 == 201&#10; +  where 400 = &lt;Response status_code=400, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42B85AB00&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42B906710&gt;
+
+    def test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates(api, make_room):
+        # Test Case ID: UT-BKG-04
+        # Objective: the only room (total=1) booked for 10-12 days ahead is still bookable 30-32 days ahead
+        room = make_room(total=1)
+        first = api.post("/api/bookings/", hotel_booking_payload(room, start_in_days=10), format="json")
+    
+        second = api.post("/api/bookings/", hotel_booking_payload(room, start_in_days=30), format="json")
+    
+        assert first.status_code == 201
+&gt;       assert second.status_code == 201, second.data
+E       AssertionError: {'non_field_errors': [ErrorDetail(string='Only 0 rooms available', code='invalid')]}
+E       assert 400 == 201
+E        +  where 400 = &lt;Response status_code=400, "application/json"&gt;.status_code
+
+tests\unit\test_bookings.py:75: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_05_refund_without_policy_is_full_amount" time="0.193" /><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_06_partial_refund_percentage" time="0.190" /><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_07_cancel_paid_booking_full_refund" time="0.202" /><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_08_cancel_twice_rejected" time="0.194" /><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_09_cancel_with_no_refund_policy" time="0.427"><failure message="assert 500 == 200&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code">make_booking = &lt;function make_booking.&lt;locals&gt;._make at 0x000001A42B968310&gt;
+
+    def test_ut_bkg_09_cancel_with_no_refund_policy(make_booking):
+        # Test Case ID: UT-BKG-09
+        # Objective: with a NO_REFUND policy the booking is cancelled with refund 0 (HTTP 200, not 500)
+        from rest_framework.test import APIClient
+    
+        RefundPolicy.objects.create(service_type=1, name="Không hoàn",
+                                    policy_type=RefundPolicy.PolicyType.NO_REFUND)
+        booking = make_booking(final_price=1_000_000)
+    
+        response = APIClient(raise_request_exception=False).post(f"/api/bookings/{booking.id}/cancel/")
+    
+&gt;       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = &lt;HttpResponseServerError status_code=500, "text/html; charset=utf-8"&gt;.status_code
+
+tests\unit\test_bookings.py:139: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings" name="test_ut_bkg_10_cancel_restores_room_inventory" time="0.218"><failure message="assert 3 == 5&#10; +  where 3 = &lt;Room: Khách sạn Biển Xanh - Deluxe&gt;.available_rooms&#10; +    where &lt;Room: Khách sạn Biển Xanh - Deluxe&gt; = get(pk=1)&#10; +      where get = &lt;django.db.models.manager.Manager object at 0x000001A428A7DDE0&gt;.get&#10; +        where &lt;django.db.models.manager.Manager object at 0x000001A428A7DDE0&gt; = Room.objects&#10; +      and   1 = &lt;Room: Khách sạn Biển Xanh - Deluxe&gt;.pk">api = &lt;rest_framework.test.APIClient object at 0x000001A42B683100&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42B7045E0&gt;
+
+    def test_ut_bkg_10_cancel_restores_room_inventory(api, make_room):
+        # Test Case ID: UT-BKG-10
+        # Objective: cancelling a 2-room hotel booking returns the 2 rooms to available_rooms
+        room = make_room(total=5)
+        created = api.post("/api/bookings/", hotel_booking_payload(room, room_count=2), format="json")
+        assert Room.objects.get(pk=room.pk).available_rooms == 3
+    
+        api.post(f"/api/bookings/{created.data['booking_id']}/cancel/")
+    
+&gt;       assert Room.objects.get(pk=room.pk).available_rooms == 5  # CheckDB
+E       assert 3 == 5
+E        +  where 3 = &lt;Room: Khách sạn Biển Xanh - Deluxe&gt;.available_rooms
+E        +    where &lt;Room: Khách sạn Biển Xanh - Deluxe&gt; = get(pk=1)
+E        +      where get = &lt;django.db.models.manager.Manager object at 0x000001A428A7DDE0&gt;.get
+E        +        where &lt;django.db.models.manager.Manager object at 0x000001A428A7DDE0&gt; = Room.objects
+E        +      and   1 = &lt;Room: Khách sạn Biển Xanh - Deluxe&gt;.pk
+
+tests\unit\test_bookings.py:154: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_51_model_str_methods" time="0.194" /><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_52_hotel_booking_serializer_and_update" time="0.802" /><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_53_hotel_refund_helpers_and_edge_branches" time="0.197" /><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_54_hotel_rebook_and_guard" time="0.377" /><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_55_hotel_refund_policy_crud_and_list" time="0.377" /><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_56_hotel_create_with_room_details_list" time="0.215" /><testcase classname="tests.unit.test_bookings_coverage" name="test_ut_bkg_57_hotel_cancel_without_refund_cancels_payment" time="0.377"><failure message="UnboundLocalError: local variable 'payments' referenced before assignment">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42CC9ECE0&gt;
+make_booking = &lt;function make_booking.&lt;locals&gt;._make at 0x000001A42CFD0A60&gt;
+
+    def test_ut_bkg_57_hotel_cancel_without_refund_cancels_payment(auth_api, make_booking):
+        # Test Case ID: UT-BKG-57
+        # Objective: Verify cancelling a Hotel booking with refund amount 0 sets booking/payment status to CANCELLED.
+        booking = make_booking(service_type=ServiceType.HOTEL, status=BookingStatus.CONFIRMED)
+        payment = Payment.objects.create(
+            booking=booking, amount=booking.final_price, method=PaymentMethod.CASH, status=PaymentStatus.PENDING
+        )
+        with patch.object(BookingViewSet, "calculate_refund_amount", return_value=0):
+&gt;           res = auth_api.post(f"/api/bookings/{booking.id}/cancel/")
+
+tests\unit\test_bookings_coverage.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\lib\site-packages\rest_framework\test.py:296: in post
+    response = super().post(
+.venv\lib\site-packages\rest_framework\test.py:210: in post
+    return self.generic('POST', path, data, content_type, **extra)
+tests\unit\conftest.py:87: in recording
+    response = original(self, method, path, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\test.py:234: in generic
+    return super().generic(
+.venv\lib\site-packages\django\test\client.py:609: in generic
+    return self.request(**r)
+.venv\lib\site-packages\rest_framework\test.py:286: in request
+    return super().request(**kwargs)
+.venv\lib\site-packages\rest_framework\test.py:238: in request
+    request = super().request(**kwargs)
+.venv\lib\site-packages\django\test\client.py:891: in request
+    self.check_exception(response)
+.venv\lib\site-packages\django\test\client.py:738: in check_exception
+    raise exc_value
+.venv\lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+.venv\lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+.venv\lib\site-packages\django\views\decorators\csrf.py:56: in wrapper_view
+    return view_func(*args, **kwargs)
+.venv\lib\site-packages\rest_framework\viewsets.py:124: in view
+    return self.dispatch(request, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\views.py:509: in dispatch
+    response = self.handle_exception(exc)
+.venv\lib\site-packages\rest_framework\views.py:469: in handle_exception
+    self.raise_uncaught_exception(exc)
+.venv\lib\site-packages\rest_framework\views.py:480: in raise_uncaught_exception
+    raise exc
+.venv\lib\site-packages\rest_framework\views.py:506: in dispatch
+    response = handler(request, *args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookings.views.BookingViewSet object at 0x000001A42CC16DA0&gt;
+request = &lt;rest_framework.request.Request: POST '/api/bookings/1/cancel/'&gt;
+pk = '1'
+
+    @action(detail=True, methods=["post"], url_path="cancel")
+    def cancel_booking(self, request, pk=None):
+        """API hủy booking"""
+        try:
+            booking = self.get_object()
+        except Booking.DoesNotExist:
+            return Response(
+                {"isSuccess": False, "message": "Booking not found"},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+    
+        # Kiểm tra trạng thái booking
+        if booking.status == BookingStatus.CANCELLED:
+            return Response(
+                {"isSuccess": False, "message": "Booking đã bị hủy rồi"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+    
+        if booking.status == BookingStatus.COMPLETED:
+            return Response(
+                {"isSuccess": False, "message": "Không thể hủy booking đã hoàn thành"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+    
+        # Chỉ cho hủy nếu ở trạng thái PENDING, CONFIRMED hoặc payment_status là UNPAID
+        if booking.status not in [BookingStatus.PENDING, BookingStatus.CONFIRMED]:
+            if booking.payment_status != PaymentStatus.UNPAID:
+                return Response(
+                    {
+                        "isSuccess": False,
+                        "message": "Chỉ có thể hủy booking ở trạng thái PENDING, CONFIRMED hoặc UNPAID",
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+    
+        # Tính toán refund amount
+        refund_amount = self.calculate_refund_amount(booking)
+    
+        # Nếu đã thanh toán, gọi API refund
+        refund_result = None
+        if booking.payment_status in [PaymentStatus.PAID, PaymentStatus.SUCCESS]:
+            refund_result = self.process_payment_refund(booking, refund_amount)
+    
+        # Cập nhật booking
+        booking.status = BookingStatus.CANCELLED
+        if refund_amount &gt; 0:
+            booking.payment_status = PaymentStatus.REFUNDED
+            booking.refund_amount = refund_amount
+            payments = booking.payments.all()
+            for payment in payments:
+                payment.status = PaymentStatus.REFUNDED
+                payment.save()
+        else:
+            booking.payment_status = PaymentStatus.CANCELLED
+&gt;           for payment in payments:
+E           UnboundLocalError: local variable 'payments' referenced before assignment
+
+bookings\views.py:434: UnboundLocalError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_many_codes_unique[UT-BKG-11]" time="0.201" /><testcase classname="tests.unit.test_bookings_ext" name="test_defaults[UT-BKG-12]" time="0.192" /><testcase classname="tests.unit.test_bookings_ext" name="test_defaults[UT-BKG-13]" time="0.192" /><testcase classname="tests.unit.test_bookings_ext" name="test_create_multi_room[UT-BKG-14]" time="0.327"><failure message="django.db.utils.IntegrityError: UNIQUE constraint failed: rooms_roombookingdetail.booking_id">self = &lt;django.db.backends.utils.CursorWrapper object at 0x000001A42B5BA170&gt;
+sql = 'INSERT INTO "rooms_roombookingdetail" ("booking_id", "room_id", "check_in", "check_out", "num_guests", "room_type", "...t_amount", "final_price") VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING "rooms_roombookingdetail"."id"'
+params = (1, 2, '2026-12-09 08:54:07', '2026-12-11 08:54:07', 2, 'R1', ...)
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='sqlite' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x000001A42B5BA170&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+                return self.cursor.execute(sql)
+            else:
+&gt;               return self.cursor.execute(sql, params)
+
+.venv\lib\site-packages\django\db\backends\utils.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;django.db.backends.sqlite3.base.SQLiteCursorWrapper object at 0x000001A42CFD13F0&gt;
+query = 'INSERT INTO "rooms_roombookingdetail" ("booking_id", "room_id", "check_in", "check_out", "num_guests", "room_type", "...", "discount_amount", "final_price") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "rooms_roombookingdetail"."id"'
+params = (1, 2, '2026-12-09 08:54:07', '2026-12-11 08:54:07', 2, 'R1', ...)
+
+    def execute(self, query, params=None):
+        if params is None:
+            return super().execute(query)
+        # Extract names if params is a mapping, i.e. "pyformat" style is used.
+        param_names = list(params) if isinstance(params, Mapping) else None
+        query = self.convert_query(query, param_names=param_names)
+&gt;       return super().execute(query, params)
+E       sqlite3.IntegrityError: UNIQUE constraint failed: rooms_roombookingdetail.booking_id
+
+.venv\lib\site-packages\django\db\backends\sqlite3\base.py:328: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+api = &lt;rest_framework.test.APIClient object at 0x000001A42B4BC9D0&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42CFD2290&gt;, count = 2
+
+    @pytest.mark.parametrize("count", [
+        tc("UT-BKG-14", "Book two room types in one booking", "room_details = list of 2 rooms", "HTTP 201; 2 detail rows; service_ref_ids has 2 ids; total = sum", "Use case (multi-room)", 2),
+    ])
+    def test_create_multi_room(api, make_room, count):
+        rooms = [make_room(f"R{i}", price=1_000_000 * (i + 1)) for i in range(count)]
+        payload = {"service_type": 1, "guest_info": GUEST, "room_details": [detail(r) for r in rooms]}
+&gt;       response = api.post("/api/bookings/", payload, format="json")
+
+tests\unit\test_bookings_ext.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\lib\site-packages\rest_framework\test.py:296: in post
+    response = super().post(
+.venv\lib\site-packages\rest_framework\test.py:210: in post
+    return self.generic('POST', path, data, content_type, **extra)
+tests\unit\conftest.py:87: in recording
+    response = original(self, method, path, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\test.py:234: in generic
+    return super().generic(
+.venv\lib\site-packages\django\test\client.py:609: in generic
+    return self.request(**r)
+.venv\lib\site-packages\rest_framework\test.py:286: in request
+    return super().request(**kwargs)
+.venv\lib\site-packages\rest_framework\test.py:238: in request
+    request = super().request(**kwargs)
+.venv\lib\site-packages\django\test\client.py:891: in request
+    self.check_exception(response)
+.venv\lib\site-packages\django\test\client.py:738: in check_exception
+    raise exc_value
+.venv\lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+.venv\lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+.venv\lib\site-packages\django\views\decorators\csrf.py:56: in wrapper_view
+    return view_func(*args, **kwargs)
+.venv\lib\site-packages\rest_framework\viewsets.py:124: in view
+    return self.dispatch(request, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\views.py:509: in dispatch
+    response = self.handle_exception(exc)
+.venv\lib\site-packages\rest_framework\views.py:469: in handle_exception
+    self.raise_uncaught_exception(exc)
+.venv\lib\site-packages\rest_framework\views.py:480: in raise_uncaught_exception
+    raise exc
+.venv\lib\site-packages\rest_framework\views.py:506: in dispatch
+    response = handler(request, *args, **kwargs)
+bookings\views.py:124: in create
+    details = room_serializer.save(booking=booking)
+.venv\lib\site-packages\rest_framework\serializers.py:758: in save
+    self.instance = self.create(validated_data)
+.venv\lib\site-packages\rest_framework\serializers.py:730: in create
+    return [
+.venv\lib\site-packages\rest_framework\serializers.py:731: in &lt;listcomp&gt;
+    self.child.create(attrs) for attrs in validated_data
+.venv\lib\site-packages\rest_framework\serializers.py:989: in create
+    instance = ModelClass._default_manager.create(**validated_data)
+.venv\lib\site-packages\django\db\models\manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+.venv\lib\site-packages\django\db\models\query.py:658: in create
+    obj.save(force_insert=True, using=self.db)
+rooms\models.py:207: in save
+    super().save(*args, **kwargs)
+.venv\lib\site-packages\django\db\models\base.py:814: in save
+    self.save_base(
+.venv\lib\site-packages\django\db\models\base.py:877: in save_base
+    updated = self._save_table(
+.venv\lib\site-packages\django\db\models\base.py:1020: in _save_table
+    results = self._do_insert(
+.venv\lib\site-packages\django\db\models\base.py:1061: in _do_insert
+    return manager._insert(
+.venv\lib\site-packages\django\db\models\manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+.venv\lib\site-packages\django\db\models\query.py:1805: in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+.venv\lib\site-packages\django\db\models\sql\compiler.py:1822: in execute_sql
+    cursor.execute(sql, params)
+.venv\lib\site-packages\django\db\backends\utils.py:67: in execute
+    return self._execute_with_wrappers(
+.venv\lib\site-packages\django\db\backends\utils.py:80: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+.venv\lib\site-packages\django\db\backends\utils.py:84: in _execute
+    with self.db.wrap_database_errors:
+.venv\lib\site-packages\django\db\utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+.venv\lib\site-packages\django\db\backends\utils.py:89: in _execute
+    return self.cursor.execute(sql, params)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;django.db.backends.sqlite3.base.SQLiteCursorWrapper object at 0x000001A42CFD13F0&gt;
+query = 'INSERT INTO "rooms_roombookingdetail" ("booking_id", "room_id", "check_in", "check_out", "num_guests", "room_type", "...", "discount_amount", "final_price") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "rooms_roombookingdetail"."id"'
+params = (1, 2, '2026-12-09 08:54:07', '2026-12-11 08:54:07', 2, 'R1', ...)
+
+    def execute(self, query, params=None):
+        if params is None:
+            return super().execute(query)
+        # Extract names if params is a mapping, i.e. "pyformat" style is used.
+        param_names = list(params) if isinstance(params, Mapping) else None
+        query = self.convert_query(query, param_names=param_names)
+&gt;       return super().execute(query, params)
+E       django.db.utils.IntegrityError: UNIQUE constraint failed: rooms_roombookingdetail.booking_id
+
+.venv\lib\site-packages\django\db\backends\sqlite3\base.py:328: IntegrityError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-15]" time="0.196" /><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-16]" time="0.201" /><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-17]" time="0.205" /><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-18]" time="0.202"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42D46D030&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D0BECB0&gt;
+payload_change = {'room_details': None}, status = 400
+
+    @pytest.mark.parametrize("payload_change,status", [
+        tc("UT-BKG-15", "Guest e-mail with invalid format", "guest_info.email = 'abc'", "HTTP 400; no booking", "EP (invalid e-mail)", {"guest_info": {**GUEST, "email": "abc"}}, 400),
+        tc("UT-BKG-16", "Guest phone longer than 20 characters", "phone = 21 digits", "HTTP 400; no booking", "BVA (max length + 1)", {"guest_info": {**GUEST, "phone": "1" * 21}}, 400),
+        tc("UT-BKG-17", "Unknown service type", "service_type = 9", "HTTP 400; no booking", "EP (invalid choice)", {"service_type": 9}, 400),
+        tc("UT-BKG-18", "Hotel booking without room_details", "service_type 1, no room_details", "HTTP 400; no booking", "Negative (mandatory)", {"room_details": None}, 400),
+        tc("UT-BKG-19", "Guests above room capacity", "num_guests 9, capacity 3", "HTTP 400; no detail row", "BVA (capacity)", {"guests": 9}, 400),
+        tc("UT-BKG-20", "Check-in in the past", "check-in 2 days ago", "HTTP 400; no detail row", "EP (past date)", {"start": -2}, 400),
+        tc("UT-BKG-21", "Check-out equal to check-in", "0 nights", "HTTP 400; no detail row", "BVA (0 nights)", {"nights": 0}, 400),
+    ])
+    def test_create_validation(api, make_room, payload_change, status):
+        room = make_room()
+        d_kwargs = {k: payload_change.pop(k) for k in ("guests", "start", "nights") if k in payload_change}
+        payload = {"service_type": 1, "guest_info": GUEST, "room_details": detail(room, **d_kwargs), **payload_change}
+        payload = {k: v for k, v in payload.items() if v is not None}
+        response = api.post("/api/bookings/", payload, format="json")
+&gt;       assert response.status_code == status
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_bookings_ext.py:74: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-19]" time="0.205" /><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-20]" time="0.212" /><testcase classname="tests.unit.test_bookings_ext" name="test_create_validation[UT-BKG-21]" time="0.203" /><testcase classname="tests.unit.test_bookings_ext" name="test_client_price_ignored[UT-BKG-22]" time="0.211" /><testcase classname="tests.unit.test_bookings_ext" name="test_list_filters[UT-BKG-23]" time="0.362" /><testcase classname="tests.unit.test_bookings_ext" name="test_list_filters[UT-BKG-24]" time="0.380" /><testcase classname="tests.unit.test_bookings_ext" name="test_list_filters[UT-BKG-25]" time="0.380" /><testcase classname="tests.unit.test_bookings_ext" name="test_patch_booking[UT-BKG-26]" time="0.207" /><testcase classname="tests.unit.test_bookings_ext" name="test_patch_booking[UT-BKG-27]" time="0.202" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-28]" time="0.198" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-29]" time="0.189" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-30]" time="0.219" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-31]" time="0.195" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-32]" time="0.193" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-33]" time="0.195" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-34]" time="0.196" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_table[UT-BKG-35]" time="0.195" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_state_table[UT-BKG-36]" time="0.197" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_state_table[UT-BKG-37]" time="0.201" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_state_table[UT-BKG-38]" time="0.200" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_state_table[UT-BKG-39]" time="0.194" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_state_table[UT-BKG-40]" time="0.194" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_unknown[UT-BKG-41]" time="0.036" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_unpaid_no_refund[UT-BKG-42]" time="0.197"><failure message="assert (7 == PaymentStatus.CANCELLED)&#10; +  where 7 = &lt;Booking: Booking AGDE08D12 - 1&gt;.payment_status&#10; +  and   PaymentStatus.CANCELLED = PaymentStatus.CANCELLED">api = &lt;rest_framework.test.APIClient object at 0x000001A42D1BB6A0&gt;
+make_booking = &lt;function make_booking.&lt;locals&gt;._make at 0x000001A42D078EE0&gt;
+payment_status = PaymentStatus.PENDING
+
+    @pytest.mark.parametrize("payment_status", [
+        tc("UT-BKG-42", "Cancel an unpaid booking", "PENDING, nothing paid", "payment_status CANCELLED, refund_amount 0 (nothing to refund)", "Decision (paid?)", PaymentStatus.PENDING),
+    ])
+    def test_cancel_unpaid_no_refund(api, make_booking, payment_status):
+        booking = make_booking(final_price=1_000_000, payment_status=payment_status)
+        api.post(f"/api/bookings/{booking.id}/cancel/")
+        booking.refresh_from_db()  # CheckDB
+&gt;       assert booking.payment_status == PaymentStatus.CANCELLED and booking.refund_amount == 0
+E       assert (7 == PaymentStatus.CANCELLED)
+E        +  where 7 = &lt;Booking: Booking AGDE08D12 - 1&gt;.payment_status
+E        +  and   PaymentStatus.CANCELLED = PaymentStatus.CANCELLED
+
+tests\unit\test_bookings_ext.py:164: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_stripe_refund_amount[UT-BKG-43]" time="0.197"><failure message="assert 144000000 == 1440000">api = &lt;rest_framework.test.APIClient object at 0x000001A42B5D10C0&gt;
+make_booking = &lt;function make_booking.&lt;locals&gt;._make at 0x000001A42D0BF010&gt;
+final_price = 1440000, expected_amount = 1440000
+
+    @pytest.mark.parametrize("final_price,expected_amount", [
+        tc("UT-BKG-43", "Stripe refund amount for a VND payment", "paid online 1,440,000 VND; cancel", "stripe.Refund.create(amount=1440000) - VND has no minor unit", "Integration (mock)", 1_440_000, 1_440_000),
+    ])
+    def test_stripe_refund_amount(api, make_booking, final_price, expected_amount):
+        booking = make_booking(final_price=final_price, status=BookingStatus.CONFIRMED, payment_status=PaymentStatus.PAID)
+        Payment.objects.create(booking=booking, method=PaymentMethod.ONLINE, amount=final_price,
+                               status=PaymentStatus.PAID, transaction_id="pi_test")
+        with mock.patch("bookings.views.stripe.Refund.create") as refund:
+            api.post(f"/api/bookings/{booking.id}/cancel/")
+&gt;       assert refund.call_args.kwargs["amount"] == expected_amount
+E       assert 144000000 == 1440000
+
+tests\unit\test_bookings_ext.py:176: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_stripe_refund_error[UT-BKG-44]" time="0.199" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_activity_restores_slots[UT-BKG-45]" time="0.203" /><testcase classname="tests.unit.test_bookings_ext" name="test_cancel_activity_restores_slots[UT-BKG-46]" time="0.205"><failure message="assert 8 == 10&#10; +  where 8 = &lt;ActivityDate: 2026-12-04 08:54:14.921238+00:00, Std&gt;.participants_available">api = &lt;rest_framework.test.APIClient object at 0x000001A42B631D50&gt;
+make_booking = &lt;function make_booking.&lt;locals&gt;._make at 0x000001A42D0789D0&gt;
+city = &lt;City: Đà Nẵng, Việt Nam UT&gt;, adults = 2, children = 0
+
+    @pytest.mark.parametrize("adults,children", [
+        tc("UT-BKG-45", "Cancel an activity booking with children", "2 adults + 1 child", "participants_available back to 10", "State transition side effect", 2, 1),
+        tc("UT-BKG-46", "Cancel an activity booking without children", "2 adults + 0 children", "participants_available back to 10", "BVA (children 0)", 2, 0),
+    ])
+    def test_cancel_activity_restores_slots(api, make_booking, city, adults, children):
+        booking, date = activity_booking(make_booking, city, adults, children)
+        api.post(f"/api/bookings/{booking.id}/cancel/")
+        date.refresh_from_db()  # CheckDB
+&gt;       assert date.participants_available == 10
+E       assert 8 == 10
+E        +  where 8 = &lt;ActivityDate: 2026-12-04 08:54:14.921238+00:00, Std&gt;.participants_available
+
+tests\unit\test_bookings_ext.py:214: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_refund_policy_api[UT-BKG-47]" time="0.203" /><testcase classname="tests.unit.test_bookings_ext" name="test_refund_policy_api[UT-BKG-48]" time="0.198"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B69BA60&gt;
+body = {'service_type': 1, 'name': 'x', 'policy_type': 2, 'refund_percentage': 150}
+status = 400
+
+    @pytest.mark.parametrize("body,status", [
+        tc("UT-BKG-47", "Create a refund policy", "service HOTEL, PARTIAL 30 %", "HTTP 201; row stored", "Positive + CheckDB", {"service_type": 1, "name": "30%", "policy_type": 2, "refund_percentage": 30}, 201),
+        tc("UT-BKG-48", "Refund percentage above 100", "refund_percentage 150", "HTTP 400; no row", "BVA (&gt; 100)", {"service_type": 1, "name": "x", "policy_type": 2, "refund_percentage": 150}, 400),
+        tc("UT-BKG-49", "Negative refund amount", "refund_amount -1", "HTTP 400; no row", "BVA (&lt; 0)", {"service_type": 1, "name": "x", "policy_type": 2, "refund_amount": -1}, 400),
+    ])
+    def test_refund_policy_api(auth_api, body, status):
+        response = auth_api.post("/api/bookings/refund-policies/", body, format="json")
+&gt;       assert response.status_code == status
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_bookings_ext.py:224: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_refund_policy_api[UT-BKG-49]" time="0.202"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B77D990&gt;
+body = {'service_type': 1, 'name': 'x', 'policy_type': 2, 'refund_amount': -1}
+status = 400
+
+    @pytest.mark.parametrize("body,status", [
+        tc("UT-BKG-47", "Create a refund policy", "service HOTEL, PARTIAL 30 %", "HTTP 201; row stored", "Positive + CheckDB", {"service_type": 1, "name": "30%", "policy_type": 2, "refund_percentage": 30}, 201),
+        tc("UT-BKG-48", "Refund percentage above 100", "refund_percentage 150", "HTTP 400; no row", "BVA (&gt; 100)", {"service_type": 1, "name": "x", "policy_type": 2, "refund_percentage": 150}, 400),
+        tc("UT-BKG-49", "Negative refund amount", "refund_amount -1", "HTTP 400; no row", "BVA (&lt; 0)", {"service_type": 1, "name": "x", "policy_type": 2, "refund_amount": -1}, 400),
+    ])
+    def test_refund_policy_api(auth_api, body, status):
+        response = auth_api.post("/api/bookings/refund-policies/", body, format="json")
+&gt;       assert response.status_code == status
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_bookings_ext.py:224: AssertionError</failure></testcase><testcase classname="tests.unit.test_bookings_ext" name="test_refund_policy_requires_login[UT-BKG-50]" time="0.037"><failure message="assert 201 == 401&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42B65FF70&gt;
+kind = 'anon'
+
+    @pytest.mark.parametrize("kind", [
+        tc("UT-BKG-50", "Refund policies cannot be created anonymously", "POST refund-policies without token", "HTTP 401; no row", "Negative (security)", "anon"),
+    ])
+    def test_refund_policy_requires_login(api, kind):
+        response = api.post("/api/bookings/refund-policies/", {"service_type": 1, "name": "x", "policy_type": 3}, format="json")
+&gt;       assert response.status_code == 401
+E       assert 201 == 401
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_bookings_ext.py:233: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels" name="test_ut_htl_01_weighted_score_formula_persisted" time="0.198" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_02_sentiment_score_without_reviews_is_zero" time="0.191" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_03_min_price_is_cheapest_available_room" time="0.197"><failure message="assert 2000000.0 == 1000000&#10; +  where 2000000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price">hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D07A680&gt;
+
+    def test_ut_htl_03_min_price_is_cheapest_available_room(hotel, make_room):
+        # Test Case ID: UT-HTL-03
+        # Objective: "Giá từ" (min_price) must equal the cheapest available room price
+        make_room("Standard", price=1_000_000)
+        make_room("Deluxe", price=2_000_000)
+        make_room("Suite", price=3_000_000)
+    
+        hotel.refresh_from_db()  # CheckDB: Room.save() recalculates the hotel row
+&gt;       assert hotel.min_price == 1_000_000
+E       assert 2000000.0 == 1000000
+E        +  where 2000000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price
+
+tests\unit\test_hotels.py:45: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels" name="test_ut_htl_04_min_price_reset_to_zero_when_last_room_deleted" time="0.195" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_05_create_hotel_with_images_persists_rows" time="0.202" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_06_create_hotel_without_name_rejected" time="0.198" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_07_create_hotel_requires_authentication" time="0.037" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_08_search_hotel_by_name" time="0.268"><failure message="django.core.exceptions.ImproperlyConfigured: Field name `weighted_score` is not valid for model `Hotel` in `hotels.serializers.HotelSearchSerializer`.">api = &lt;rest_framework.test.APIClient object at 0x000001A42B5D3B20&gt;
+hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+
+    def test_ut_htl_08_search_hotel_by_name(api, hotel):
+        # Test Case ID: UT-HTL-08
+        # Objective: GET /api/hotels/search/?hotel_name=Biển returns the matching hotel
+&gt;       response = api.get("/api/hotels/search/", {"hotel_name": "Biển"})
+
+tests\unit\test_hotels.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\lib\site-packages\rest_framework\test.py:289: in get
+    response = super().get(path, data=data, **extra)
+.venv\lib\site-packages\rest_framework\test.py:206: in get
+    return self.generic('GET', path, **r)
+tests\unit\conftest.py:87: in recording
+    response = original(self, method, path, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\test.py:234: in generic
+    return super().generic(
+.venv\lib\site-packages\django\test\client.py:609: in generic
+    return self.request(**r)
+.venv\lib\site-packages\rest_framework\test.py:286: in request
+    return super().request(**kwargs)
+.venv\lib\site-packages\rest_framework\test.py:238: in request
+    request = super().request(**kwargs)
+.venv\lib\site-packages\django\test\client.py:891: in request
+    self.check_exception(response)
+.venv\lib\site-packages\django\test\client.py:738: in check_exception
+    raise exc_value
+.venv\lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+.venv\lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+.venv\lib\site-packages\django\views\decorators\csrf.py:56: in wrapper_view
+    return view_func(*args, **kwargs)
+.venv\lib\site-packages\django\views\generic\base.py:104: in view
+    return self.dispatch(request, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\views.py:509: in dispatch
+    response = self.handle_exception(exc)
+.venv\lib\site-packages\rest_framework\views.py:469: in handle_exception
+    self.raise_uncaught_exception(exc)
+.venv\lib\site-packages\rest_framework\views.py:480: in raise_uncaught_exception
+    raise exc
+.venv\lib\site-packages\rest_framework\views.py:506: in dispatch
+    response = handler(request, *args, **kwargs)
+.venv\lib\site-packages\rest_framework\generics.py:203: in get
+    return self.list(request, *args, **kwargs)
+hotels\views.py:684: in list
+    "data": serializer.data,
+.venv\lib\site-packages\rest_framework\serializers.py:795: in data
+    ret = super().data
+.venv\lib\site-packages\rest_framework\serializers.py:249: in data
+    self._data = self.to_representation(self.instance)
+.venv\lib\site-packages\rest_framework\serializers.py:713: in to_representation
+    return [
+.venv\lib\site-packages\rest_framework\serializers.py:714: in &lt;listcomp&gt;
+    self.child.to_representation(item) for item in iterable
+.venv\lib\site-packages\rest_framework\serializers.py:523: in to_representation
+    for field in fields:
+.venv\lib\site-packages\rest_framework\serializers.py:384: in _readable_fields
+    for field in self.fields.values():
+.venv\lib\site-packages\django\utils\functional.py:57: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+.venv\lib\site-packages\rest_framework\serializers.py:372: in fields
+    for key, value in self.get_fields().items():
+.venv\lib\site-packages\rest_framework\serializers.py:1103: in get_fields
+    field_class, field_kwargs = self.build_field(
+.venv\lib\site-packages\rest_framework\serializers.py:1249: in build_field
+    return self.build_unknown_field(field_name, model_class)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;[ImproperlyConfigured('Field name `weighted_score` is not valid for model `Hotel` in `hotels.serializers.HotelSearchSerializer`.') raised in repr()] HotelSearchSerializer object at 0x1a42b5d1ba0&gt;
+field_name = 'weighted_score', model_class = &lt;class 'hotels.models.Hotel'&gt;
+
+    def build_unknown_field(self, field_name, model_class):
+        """
+        Raise an error on any unknown fields.
+        """
+&gt;       raise ImproperlyConfigured(
+            'Field name `%s` is not valid for model `%s` in `%s.%s`.' %
+            (field_name, model_class.__name__, self.__class__.__module__, self.__class__.__name__)
+        )
+E       django.core.exceptions.ImproperlyConfigured: Field name `weighted_score` is not valid for model `Hotel` in `hotels.serializers.HotelSearchSerializer`.
+
+.venv\lib\site-packages\rest_framework\serializers.py:1367: ImproperlyConfigured</failure></testcase><testcase classname="tests.unit.test_hotels" name="test_ut_htl_09_interaction_upsert_updates_hotel_totals" time="0.368" /><testcase classname="tests.unit.test_hotels" name="test_ut_htl_10_upsert_rejects_nonexistent_hotel" time="0.249"><failure message="assert 500 in (400, 404)&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code">customer = &lt;CustomUser: customer_ut&gt;
+
+    def test_ut_htl_10_upsert_rejects_nonexistent_hotel(customer):
+        # Test Case ID: UT-HTL-10
+        # Objective: invalid hotel_id must be rejected with HTTP 400/404, not crash with HTTP 500
+        from rest_framework.test import APIClient
+        from rest_framework_simplejwt.tokens import RefreshToken
+    
+        client = APIClient(raise_request_exception=False)
+        client.credentials(HTTP_AUTHORIZATION=f"Bearer {RefreshToken.for_user(customer).access_token}")
+    
+        try:
+            response = client.post("/api/hotels/user-hotel-interaction/upsert/",
+                                   {"hotel_id": 999999, "click_count": 1}, format="json")
+            orphan_written = UserHotelInteraction.objects.filter(hotel_id=999999).exists()  # CheckDB
+        finally:
+            # Remove a row with a dangling FK (if the defect wrote one) so rollback stays clean
+            UserHotelInteraction.objects.filter(hotel_id=999999).delete()
+    
+&gt;       assert response.status_code in (400, 404)
+E       assert 500 in (400, 404)
+E        +  where 500 = &lt;HttpResponseServerError status_code=500, "text/html; charset=utf-8"&gt;.status_code
+
+tests\unit\test_hotels.py:141: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_weighted_score_table[UT-HTL-11]" time="0.192" /><testcase classname="tests.unit.test_hotels_ext" name="test_weighted_score_table[UT-HTL-12]" time="0.193" /><testcase classname="tests.unit.test_hotels_ext" name="test_weighted_score_table[UT-HTL-13]" time="0.193" /><testcase classname="tests.unit.test_hotels_ext" name="test_weighted_score_table[UT-HTL-14]" time="0.195" /><testcase classname="tests.unit.test_hotels_ext" name="test_weighted_score_table[UT-HTL-15]" time="0.192" /><testcase classname="tests.unit.test_hotels_ext" name="test_weighted_score_table[UT-HTL-16]" time="0.193" /><testcase classname="tests.unit.test_hotels_ext" name="test_sentiment_score_table[UT-HTL-17]" time="0.192" /><testcase classname="tests.unit.test_hotels_ext" name="test_sentiment_score_table[UT-HTL-18]" time="0.195" /><testcase classname="tests.unit.test_hotels_ext" name="test_sentiment_score_table[UT-HTL-19]" time="0.195" /><testcase classname="tests.unit.test_hotels_ext" name="test_sentiment_score_table[UT-HTL-20]" time="0.195" /><testcase classname="tests.unit.test_hotels_ext" name="test_min_price_table[UT-HTL-21]" time="0.200"><failure message="assert 1500000.0 == 1000000&#10; +  where 1500000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price">hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D173130&gt;
+prices = [500000, 1000000, 2000000], available = [0, 5, 5], expected = 1000000
+
+    @pytest.mark.parametrize("prices,available,expected", [
+        tc("UT-HTL-21", "min_price ignores an unavailable cheaper room", "rooms 500k (0 left), 1M, 2M", "min_price = 1,000,000", "Decision table", [500_000, 1_000_000, 2_000_000], [0, 5, 5], 1_000_000),
+        tc("UT-HTL-22", "min_price with a single room", "rooms 1.2M", "min_price = 1,200,000", "BVA (one room)", [1_200_000], [5], 1_200_000),
+        tc("UT-HTL-23", "min_price with equal prices", "rooms 900k, 900k", "min_price = 900,000", "EP (equal values)", [900_000, 900_000], [5, 5], 900_000),
+        tc("UT-HTL-24", "min_price with a two-price spread", "rooms 1M, 3M", "min_price = 1,000,000", "EP", [1_000_000, 3_000_000], [5, 5], 1_000_000),
+        tc("UT-HTL-25", "min_price when every room is sold out", "rooms 1M (0 left), 2M (0 left)", "min_price = 0", "BVA (no available room)", [1_000_000, 2_000_000], [0, 0], 0),
+    ])
+    def test_min_price_table(hotel, make_room, prices, available, expected):
+        for price, left in zip(prices, available):
+            make_room(price=price, total=5, available=left)
+        hotel.refresh_from_db()  # CheckDB
+&gt;       assert hotel.min_price == expected
+E       assert 1500000.0 == 1000000
+E        +  where 1500000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price
+
+tests\unit\test_hotels_ext.py:66: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_min_price_table[UT-HTL-22]" time="0.196" /><testcase classname="tests.unit.test_hotels_ext" name="test_min_price_table[UT-HTL-23]" time="0.192" /><testcase classname="tests.unit.test_hotels_ext" name="test_min_price_table[UT-HTL-24]" time="0.194"><failure message="assert 2000000.0 == 1000000&#10; +  where 2000000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price">hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D04C550&gt;
+prices = [1000000, 3000000], available = [5, 5], expected = 1000000
+
+    @pytest.mark.parametrize("prices,available,expected", [
+        tc("UT-HTL-21", "min_price ignores an unavailable cheaper room", "rooms 500k (0 left), 1M, 2M", "min_price = 1,000,000", "Decision table", [500_000, 1_000_000, 2_000_000], [0, 5, 5], 1_000_000),
+        tc("UT-HTL-22", "min_price with a single room", "rooms 1.2M", "min_price = 1,200,000", "BVA (one room)", [1_200_000], [5], 1_200_000),
+        tc("UT-HTL-23", "min_price with equal prices", "rooms 900k, 900k", "min_price = 900,000", "EP (equal values)", [900_000, 900_000], [5, 5], 900_000),
+        tc("UT-HTL-24", "min_price with a two-price spread", "rooms 1M, 3M", "min_price = 1,000,000", "EP", [1_000_000, 3_000_000], [5, 5], 1_000_000),
+        tc("UT-HTL-25", "min_price when every room is sold out", "rooms 1M (0 left), 2M (0 left)", "min_price = 0", "BVA (no available room)", [1_000_000, 2_000_000], [0, 0], 0),
+    ])
+    def test_min_price_table(hotel, make_room, prices, available, expected):
+        for price, left in zip(prices, available):
+            make_room(price=price, total=5, available=left)
+        hotel.refresh_from_db()  # CheckDB
+&gt;       assert hotel.min_price == expected
+E       assert 2000000.0 == 1000000
+E        +  where 2000000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price
+
+tests\unit\test_hotels_ext.py:66: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_min_price_table[UT-HTL-25]" time="0.192" /><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_validation[UT-HTL-26]" time="0.199" /><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_validation[UT-HTL-27]" time="0.198" /><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_validation[UT-HTL-28]" time="0.210" /><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_validation[UT-HTL-29]" time="0.205"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B7661A0&gt;
+city = &lt;City: Đà Nẵng, Việt Nam UT&gt;, owner = &lt;CustomUser: owner_ut&gt;
+override = {'avg_star': 6}, status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-HTL-26", "Hotel name exactly 255 characters", "name = 'A' x 255", "HTTP 200, row stored", "BVA (max length)", {"name": "A" * 255}, 200),
+        tc("UT-HTL-27", "Hotel name 256 characters", "name = 'A' x 256", "HTTP 400, no row", "BVA (max + 1)", {"name": "A" * 256}, 400),
+        tc("UT-HTL-28", "Hotel with non-existing city", "city = 999999", "HTTP 400, no row", "Negative (invalid FK)", {"city": 999999}, 400),
+        tc("UT-HTL-29", "Hotel star rating above 5", "avg_star = 6", "HTTP 400, no row", "BVA (star &gt; 5)", {"avg_star": 6}, 400),
+        tc("UT-HTL-30", "Hotel star rating below 0", "avg_star = -1", "HTTP 400, no row", "BVA (star &lt; 0)", {"avg_star": -1}, 400),
+        tc("UT-HTL-31", "Hotel latitude outside [-90, 90]", "lat = 200", "HTTP 400, no row", "BVA (latitude range)", {"lat": 200}, 400),
+    ])
+    def test_create_hotel_validation(auth_api, city, owner, override, status):
+        before = Hotel.objects.count()
+        response = auth_api.post("/api/hotels/hotels/create/", create_payload(city, owner, **override), format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_hotels_ext.py:87: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_validation[UT-HTL-30]" time="0.203"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B766260&gt;
+city = &lt;City: Đà Nẵng, Việt Nam UT&gt;, owner = &lt;CustomUser: owner_ut&gt;
+override = {'avg_star': -1}, status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-HTL-26", "Hotel name exactly 255 characters", "name = 'A' x 255", "HTTP 200, row stored", "BVA (max length)", {"name": "A" * 255}, 200),
+        tc("UT-HTL-27", "Hotel name 256 characters", "name = 'A' x 256", "HTTP 400, no row", "BVA (max + 1)", {"name": "A" * 256}, 400),
+        tc("UT-HTL-28", "Hotel with non-existing city", "city = 999999", "HTTP 400, no row", "Negative (invalid FK)", {"city": 999999}, 400),
+        tc("UT-HTL-29", "Hotel star rating above 5", "avg_star = 6", "HTTP 400, no row", "BVA (star &gt; 5)", {"avg_star": 6}, 400),
+        tc("UT-HTL-30", "Hotel star rating below 0", "avg_star = -1", "HTTP 400, no row", "BVA (star &lt; 0)", {"avg_star": -1}, 400),
+        tc("UT-HTL-31", "Hotel latitude outside [-90, 90]", "lat = 200", "HTTP 400, no row", "BVA (latitude range)", {"lat": 200}, 400),
+    ])
+    def test_create_hotel_validation(auth_api, city, owner, override, status):
+        before = Hotel.objects.count()
+        response = auth_api.post("/api/hotels/hotels/create/", create_payload(city, owner, **override), format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_hotels_ext.py:87: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_validation[UT-HTL-31]" time="0.203"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42DA59F60&gt;
+city = &lt;City: Đà Nẵng, Việt Nam UT&gt;, owner = &lt;CustomUser: owner_ut&gt;
+override = {'lat': 200}, status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-HTL-26", "Hotel name exactly 255 characters", "name = 'A' x 255", "HTTP 200, row stored", "BVA (max length)", {"name": "A" * 255}, 200),
+        tc("UT-HTL-27", "Hotel name 256 characters", "name = 'A' x 256", "HTTP 400, no row", "BVA (max + 1)", {"name": "A" * 256}, 400),
+        tc("UT-HTL-28", "Hotel with non-existing city", "city = 999999", "HTTP 400, no row", "Negative (invalid FK)", {"city": 999999}, 400),
+        tc("UT-HTL-29", "Hotel star rating above 5", "avg_star = 6", "HTTP 400, no row", "BVA (star &gt; 5)", {"avg_star": 6}, 400),
+        tc("UT-HTL-30", "Hotel star rating below 0", "avg_star = -1", "HTTP 400, no row", "BVA (star &lt; 0)", {"avg_star": -1}, 400),
+        tc("UT-HTL-31", "Hotel latitude outside [-90, 90]", "lat = 200", "HTTP 400, no row", "BVA (latitude range)", {"lat": 200}, 400),
+    ])
+    def test_create_hotel_validation(auth_api, city, owner, override, status):
+        before = Hotel.objects.count()
+        response = auth_api.post("/api/hotels/hotels/create/", create_payload(city, owner, **override), format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_hotels_ext.py:87: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_create_hotel_bad_token[UT-HTL-32]" time="0.196" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_list_filters[UT-HTL-33]" time="0.206" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_list_filters[UT-HTL-34]" time="0.198" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_list_filters[UT-HTL-35]" time="0.211" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_list_city_filter[UT-HTL-36]" time="0.202" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_list_city_filter[UT-HTL-37]" time="0.202" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_update_not_image[UT-HTL-38]" time="0.201" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_update_not_image[UT-HTL-39]" time="0.206" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_update_not_image[UT-HTL-40]" time="0.197" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_update_replaces_images[UT-HTL-41]" time="0.201" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_delete[UT-HTL-42]" time="0.205" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_delete[UT-HTL-43]" time="0.196" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_delete[UT-HTL-44]" time="0.200" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_image_delete[UT-HTL-45]" time="0.195" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotel_image_delete[UT-HTL-46]" time="0.197"><failure message="AssertionError: expected call not found.&#10;Expected: remove('D:\\Django_project\\SQA\\SQA-main\\SQA-main\\agoda-be\\media\\images/a.jpg')&#10;Actual: remove('D:\\Django_project\\SQA\\SQA-main\\SQA-main\\agoda-be\\media\\ges/a.jpg')">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B767400&gt;
+hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;, stored_path = '/media/images/a.jpg'
+expected_file = 'images/a.jpg'
+
+    @pytest.mark.parametrize("stored_path,expected_file", [
+        tc("UT-HTL-45", "Delete a hotel image under hotel_images", "image='/media/hotel_images/a.jpg'", "file MEDIA_ROOT/hotel_images/a.jpg removed; row deleted; hotel kept", "Positive + mock FS", "/media/hotel_images/a.jpg", "hotel_images/a.jpg"),
+        tc("UT-HTL-46", "Delete a hotel image under images/", "image='/media/images/a.jpg'", "file MEDIA_ROOT/images/a.jpg removed; row deleted", "EP (path prefix)", "/media/images/a.jpg", "images/a.jpg"),
+    ])
+    def test_hotel_image_delete(auth_api, hotel, stored_path, expected_file):
+        image = HotelImage.objects.create(hotel=hotel, image=stored_path)
+        with mock.patch("hotels.views.os.path.exists", return_value=True), \
+             mock.patch("hotels.views.os.remove") as remove:
+            response = auth_api.delete(f"/api/hotels/hotel-images/{image.id}/delete/")
+        assert response.status_code == 204
+        assert not HotelImage.objects.filter(pk=image.pk).exists() and Hotel.objects.filter(pk=hotel.pk).exists()  # CheckDB
+&gt;       remove.assert_called_once_with(os.path.join(settings.MEDIA_ROOT, expected_file))
+
+tests\unit\test_hotels_ext.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Windows 10\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py:941: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;MagicMock name='remove' id='1804616113680'&gt;
+args = ('D:\\Django_project\\SQA\\SQA-main\\SQA-main\\agoda-be\\media\\images/a.jpg',)
+kwargs = {}
+
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+    
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\nActual: %s'
+                    % (expected, actual))
+            raise AssertionError(error_message)
+    
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+&gt;           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: remove('D:\\Django_project\\SQA\\SQA-main\\SQA-main\\agoda-be\\media\\images/a.jpg')
+E           Actual: remove('D:\\Django_project\\SQA\\SQA-main\\SQA-main\\agoda-be\\media\\ges/a.jpg')
+
+C:\Users\Windows 10\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py:929: AssertionError</failure></testcase><testcase classname="tests.unit.test_hotels_ext" name="test_hotels_by_city[UT-HTL-47]" time="0.205" /><testcase classname="tests.unit.test_hotels_ext" name="test_hotels_by_city[UT-HTL-48]" time="0.200" /><testcase classname="tests.unit.test_hotels_ext" name="test_upsert_twice_single_row[UT-HTL-49]" time="0.365" /><testcase classname="tests.unit.test_hotels_ext" name="test_upsert_negative_counter[UT-HTL-50]" time="0.378"><failure message="assert 500 == 400&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code">customer = &lt;CustomUser: customer_ut&gt;, hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+clicks = -5
+
+    @pytest.mark.parametrize("clicks", [
+        tc("UT-HTL-50", "Negative click count is rejected", "click_count = -5", "HTTP 400; no interaction row", "BVA (negative counter)", -5),
+    ])
+    def test_upsert_negative_counter(customer, hotel, clicks):
+        client = customer_client(customer)
+        response = client.post("/api/hotels/user-hotel-interaction/upsert/", {"hotel_id": hotel.id, "click_count": clicks}, format="json")
+&gt;       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = &lt;HttpResponseServerError status_code=500, "text/html; charset=utf-8"&gt;.status_code
+
+tests\unit\test_hotels_ext.py:227: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions" name="test_ut_prm_01_create_hotel_promotion_with_rooms" time="0.206" /><testcase classname="tests.unit.test_promotions" name="test_ut_prm_02_percent_only_promotion_accepted" time="0.229"><failure message="assert 500 == 201&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42D4299C0&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D04F5B0&gt;
+
+    def test_ut_prm_02_percent_only_promotion_accepted(api, make_room):
+        # Test Case ID: UT-PRM-02
+        # Objective: discount_amount is optional - a percent-only promotion is created (HTTP 201, not 500)
+        from rest_framework.test import APIClient
+    
+        payload = promo_payload([{"id": make_room().id}])
+        payload.pop("discount_amount")
+    
+        response = APIClient(raise_request_exception=False).post(URL, payload, format="json")
+    
+&gt;       assert response.status_code == 201
+E       assert 500 == 201
+E        +  where 500 = &lt;HttpResponseServerError status_code=500, "text/html; charset=utf-8"&gt;.status_code
+
+tests\unit\test_promotions.py:50: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions" name="test_ut_prm_03_hotel_promotion_without_rooms_rejected" time="0.036" /><testcase classname="tests.unit.test_promotions" name="test_ut_prm_04_end_date_before_start_date_rejected" time="0.195"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42CC9F100&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D079EA0&gt;
+
+    def test_ut_prm_04_end_date_before_start_date_rejected(api, make_room):
+        # Test Case ID: UT-PRM-04
+        # Objective: end_date earlier than start_date is invalid -&gt; HTTP 400, no row
+        now = timezone.now()
+        payload = promo_payload([{"id": make_room().id}], start_date=now.isoformat(),
+                                end_date=(now - timedelta(days=5)).isoformat())
+    
+        response = api.post(URL, payload, format="json")
+    
+&gt;       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_promotions.py:73: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions" name="test_ut_prm_05_discount_percent_above_100_rejected" time="0.196"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42D744580&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42CFD0550&gt;
+
+    def test_ut_prm_05_discount_percent_above_100_rejected(api, make_room):
+        # Test Case ID: UT-PRM-05
+        # Objective: BVA - discount_percent = 101 is outside [0, 100] -&gt; HTTP 400, no row
+        response = api.post(URL, promo_payload([{"id": make_room().id}], discount_percent=101),
+                            format="json")
+    
+&gt;       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_promotions.py:83: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions" name="test_ut_prm_06_unknown_promotion_type_rejected" time="0.037" /><testcase classname="tests.unit.test_promotions" name="test_ut_prm_07_unknown_room_leaves_no_orphan_promotion" time="0.039"><failure message="assert 1 == 0&#10; +  where 1 = count()&#10; +    where count = &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt;.count&#10; +      where &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt; = Promotion.objects">api = &lt;rest_framework.test.APIClient object at 0x000001A42B529B40&gt;
+
+    def test_ut_prm_07_unknown_room_leaves_no_orphan_promotion(api):
+        # Test Case ID: UT-PRM-07
+        # Objective: every room id is invalid -&gt; HTTP 400 AND the Promotion header is not kept
+        response = api.post(URL, promo_payload([{"id": 999999}]), format="json")
+    
+        assert response.status_code == 400
+&gt;       assert Promotion.objects.count() == 0  # CheckDB: must be atomic
+E       assert 1 == 0
+E        +  where 1 = count()
+E        +    where count = &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt;.count
+E        +      where &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt; = Promotion.objects
+
+tests\unit\test_promotions.py:103: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions" name="test_ut_prm_08_best_active_promotion_selected" time="0.196" /><testcase classname="tests.unit.test_promotions" name="test_ut_prm_09_inactive_promotion_ignored" time="0.197" /><testcase classname="tests.unit.test_promotions" name="test_ut_prm_10_percent_discount_capped_by_amount" time="0.358" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_each_type[UT-PRM-11]" time="0.204" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_each_type[UT-PRM-12]" time="0.208" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_each_type[UT-PRM-13]" time="0.203" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_mandatory[UT-PRM-14]" time="0.038" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_mandatory[UT-PRM-15]" time="0.038" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_mandatory[UT-PRM-16]" time="0.038" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_mandatory[UT-PRM-17]" time="0.038" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_mandatory[UT-PRM-18]" time="0.037" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_mandatory[UT-PRM-19]" time="0.049" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_values[UT-PRM-20]" time="0.198"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42CC14670&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D233D90&gt;
+override = {'discount_percent': -10}, status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-PRM-20", "Negative discount percent", "discount_percent -10", "HTTP 400; no row", "BVA (&lt; 0)", {"discount_percent": -10}, 400),
+        tc("UT-PRM-21", "Negative discount amount", "discount_amount -1", "HTTP 400; no row", "BVA (&lt; 0)", {"discount_amount": -1}, 400),
+        tc("UT-PRM-22", "Discount percent exactly 100", "discount_percent 100", "HTTP 201", "BVA (= max)", {"discount_percent": 100}, 201),
+        tc("UT-PRM-23", "Discount percent exactly 0", "discount_percent 0", "HTTP 201", "BVA (= min)", {"discount_percent": 0}, 201),
+        tc("UT-PRM-24", "Start date equal to end date", "start = end", "HTTP 400 (empty period)", "BVA (zero length)", {"start_date": NOW.isoformat(), "end_date": NOW.isoformat()}, 400),
+    ])
+    def test_create_values(api, make_room, override, status):
+        response = api.post(URL, payload(rooms=[{"id": make_room().id}], **override), format="json")
+&gt;       assert response.status_code == status
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:77: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_create_values[UT-PRM-21]" time="0.201"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42B832050&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D232170&gt;
+override = {'discount_amount': -1}, status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-PRM-20", "Negative discount percent", "discount_percent -10", "HTTP 400; no row", "BVA (&lt; 0)", {"discount_percent": -10}, 400),
+        tc("UT-PRM-21", "Negative discount amount", "discount_amount -1", "HTTP 400; no row", "BVA (&lt; 0)", {"discount_amount": -1}, 400),
+        tc("UT-PRM-22", "Discount percent exactly 100", "discount_percent 100", "HTTP 201", "BVA (= max)", {"discount_percent": 100}, 201),
+        tc("UT-PRM-23", "Discount percent exactly 0", "discount_percent 0", "HTTP 201", "BVA (= min)", {"discount_percent": 0}, 201),
+        tc("UT-PRM-24", "Start date equal to end date", "start = end", "HTTP 400 (empty period)", "BVA (zero length)", {"start_date": NOW.isoformat(), "end_date": NOW.isoformat()}, 400),
+    ])
+    def test_create_values(api, make_room, override, status):
+        response = api.post(URL, payload(rooms=[{"id": make_room().id}], **override), format="json")
+&gt;       assert response.status_code == status
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:77: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_create_values[UT-PRM-22]" time="0.196" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_values[UT-PRM-23]" time="0.202" /><testcase classname="tests.unit.test_promotions_ext" name="test_create_values[UT-PRM-24]" time="0.199"><failure message="assert 201 == 400&#10; +  where 201 = &lt;Response status_code=201, &quot;application/json&quot;&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42B52A4A0&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D231D80&gt;
+override = {'start_date': '2026-11-29T08:53:57.439871+00:00', 'end_date': '2026-11-29T08:53:57.439871+00:00'}
+status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-PRM-20", "Negative discount percent", "discount_percent -10", "HTTP 400; no row", "BVA (&lt; 0)", {"discount_percent": -10}, 400),
+        tc("UT-PRM-21", "Negative discount amount", "discount_amount -1", "HTTP 400; no row", "BVA (&lt; 0)", {"discount_amount": -1}, 400),
+        tc("UT-PRM-22", "Discount percent exactly 100", "discount_percent 100", "HTTP 201", "BVA (= max)", {"discount_percent": 100}, 201),
+        tc("UT-PRM-23", "Discount percent exactly 0", "discount_percent 0", "HTTP 201", "BVA (= min)", {"discount_percent": 0}, 201),
+        tc("UT-PRM-24", "Start date equal to end date", "start = end", "HTTP 400 (empty period)", "BVA (zero length)", {"start_date": NOW.isoformat(), "end_date": NOW.isoformat()}, 400),
+    ])
+    def test_create_values(api, make_room, override, status):
+        response = api.post(URL, payload(rooms=[{"id": make_room().id}], **override), format="json")
+&gt;       assert response.status_code == status
+E       assert 201 == 400
+E        +  where 201 = &lt;Response status_code=201, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:77: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_room_level_override[UT-PRM-25]" time="0.205" /><testcase classname="tests.unit.test_promotions_ext" name="test_partial_rooms[UT-PRM-26]" time="0.198" /><testcase classname="tests.unit.test_promotions_ext" name="test_invalid_flight_no_orphan[UT-PRM-27]" time="0.040"><failure message="assert 1 == 0&#10; +  where 1 = count()&#10; +    where count = &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt;.count&#10; +      where &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt; = Promotion.objects">api = &lt;rest_framework.test.APIClient object at 0x000001A42CBECC70&gt;
+ptype = 'flight', key = 'flights'
+
+    @pytest.mark.parametrize("ptype,key", [
+        tc("UT-PRM-27", "Flight promotion with a non-existing flight", "flights [999999]", "HTTP 400; no Promotion row left", "Negative + atomicity", "flight", "flights"),
+    ])
+    def test_invalid_flight_no_orphan(api, ptype, key):
+        response = api.post(URL, payload(type=ptype, **{key: [{"id": 999999}]}), format="json")
+        assert response.status_code == 400
+&gt;       assert Promotion.objects.count() == 0  # CheckDB
+E       assert 1 == 0
+E        +  where 1 = count()
+E        +    where count = &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt;.count
+E        +      where &lt;django.db.models.manager.Manager object at 0x000001A42CCC8340&gt; = Promotion.objects
+
+tests\unit\test_promotions_ext.py:106: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_active_promotion_table[UT-PRM-28]" time="0.197" /><testcase classname="tests.unit.test_promotions_ext" name="test_active_promotion_table[UT-PRM-29]" time="0.207" /><testcase classname="tests.unit.test_promotions_ext" name="test_active_promotion_table[UT-PRM-30]" time="0.203" /><testcase classname="tests.unit.test_promotions_ext" name="test_no_promotion[UT-PRM-31]" time="0.194" /><testcase classname="tests.unit.test_promotions_ext" name="test_activity_date_best_promotion[UT-PRM-32]" time="0.193" /><testcase classname="tests.unit.test_promotions_ext" name="test_list_table[UT-PRM-33]" time="0.041" /><testcase classname="tests.unit.test_promotions_ext" name="test_list_table[UT-PRM-34]" time="0.043" /><testcase classname="tests.unit.test_promotions_ext" name="test_list_table[UT-PRM-35]" time="0.041" /><testcase classname="tests.unit.test_promotions_ext" name="test_list_bad_sort[UT-PRM-36]" time="0.077"><failure message="assert 500 in (200, 400)&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code">promo_set = (&lt;Promotion: A hotel (Chỗ ở)&gt;, &lt;Promotion: B flight (Chuyến bay)&gt;, &lt;Promotion: C expired (Chỗ ở)&gt;)
+query = 'sort=hacker-desc'
+
+    @pytest.mark.parametrize("query", [
+        tc("UT-PRM-36", "Sort by an unknown field", "?sort=hacker-desc", "HTTP 200 (unknown field ignored) or 400 - never 500", "Negative (invalid sort)", "sort=hacker-desc"),
+    ])
+    def test_list_bad_sort(promo_set, query):
+        response = APIClient(raise_request_exception=False).get(f"/api/promotions/?{query}")
+&gt;       assert response.status_code in (200, 400)
+E       assert 500 in (200, 400)
+E        +  where 500 = &lt;HttpResponseServerError status_code=500, "text/html; charset=utf-8"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:171: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_detail_not_found[UT-PRM-37]" time="0.037" /><testcase classname="tests.unit.test_promotions_ext" name="test_admin_promotion_table[UT-PRM-38]" time="0.204" /><testcase classname="tests.unit.test_promotions_ext" name="test_admin_promotion_table[UT-PRM-39]" time="0.199"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B84A500&gt;
+api = &lt;rest_framework.test.APIClient object at 0x000001A42B84B250&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42DB1AE60&gt;
+make_promotion = &lt;function make_promotion.&lt;locals&gt;._make at 0x000001A42DB1AF80&gt;
+client_kind = 'anon', method = 'patch', suffix = 'update/'
+body = {'title': 'Hack'}, status = 401, title_after = 'Khuyến mãi UT'
+exists_after = True
+
+    @pytest.mark.parametrize("client_kind,method,suffix,body,status,title_after,exists_after", [
+        tc("UT-PRM-38", "Admin renames a promotion", "PATCH title 'Mới' with JWT", "HTTP 200; title stored", "Positive + CheckDB", "auth", "patch", "update/", {"title": "Mới"}, 200, "Mới", True),
+        tc("UT-PRM-39", "Anonymous user edits a promotion", "PATCH title without token", "HTTP 401; title unchanged", "Negative (security)", "anon", "patch", "update/", {"title": "Hack"}, 401, "Khuyến mãi UT", True),
+        tc("UT-PRM-40", "Admin moves end date before start date", "PATCH end_date = start - 1 day", "HTTP 400; dates unchanged", "Decision (date order)", "auth", "patch", "update/", {"end_date": (NOW - timedelta(days=5)).isoformat()}, 400, "Khuyến mãi UT", True),
+        tc("UT-PRM-41", "Anonymous user deletes a promotion", "DELETE without token", "HTTP 401; row kept", "Negative (security)", "anon", "delete", "delete/", None, 401, None, True),
+        tc("UT-PRM-42", "Admin deletes a promotion and its room links", "DELETE with JWT", "HTTP 200; promotion and RoomPromotion removed", "Positive + cascade CheckDB", "auth", "delete", "delete/", None, 200, None, False),
+    ])
+    def test_admin_promotion_table(auth_api, api, make_room, make_promotion, client_kind, method, suffix, body,
+                                   status, title_after, exists_after):
+        promo = make_promotion()
+        RoomPromotion.objects.create(promotion=promo, room=make_room(), discount_percent=10)
+        client = auth_api if client_kind == "auth" else api
+        response = getattr(client, method)(f"/api/promotions/promotions/{promo.id}/{suffix}", body, format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 401
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:195: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_admin_promotion_table[UT-PRM-40]" time="0.204"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B830D60&gt;
+api = &lt;rest_framework.test.APIClient object at 0x000001A42B830FA0&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42DB1BD90&gt;
+make_promotion = &lt;function make_promotion.&lt;locals&gt;._make at 0x000001A42DB1BEB0&gt;
+client_kind = 'auth', method = 'patch', suffix = 'update/'
+body = {'end_date': '2026-11-24T08:53:57.439871+00:00'}, status = 400
+title_after = 'Khuyến mãi UT', exists_after = True
+
+    @pytest.mark.parametrize("client_kind,method,suffix,body,status,title_after,exists_after", [
+        tc("UT-PRM-38", "Admin renames a promotion", "PATCH title 'Mới' with JWT", "HTTP 200; title stored", "Positive + CheckDB", "auth", "patch", "update/", {"title": "Mới"}, 200, "Mới", True),
+        tc("UT-PRM-39", "Anonymous user edits a promotion", "PATCH title without token", "HTTP 401; title unchanged", "Negative (security)", "anon", "patch", "update/", {"title": "Hack"}, 401, "Khuyến mãi UT", True),
+        tc("UT-PRM-40", "Admin moves end date before start date", "PATCH end_date = start - 1 day", "HTTP 400; dates unchanged", "Decision (date order)", "auth", "patch", "update/", {"end_date": (NOW - timedelta(days=5)).isoformat()}, 400, "Khuyến mãi UT", True),
+        tc("UT-PRM-41", "Anonymous user deletes a promotion", "DELETE without token", "HTTP 401; row kept", "Negative (security)", "anon", "delete", "delete/", None, 401, None, True),
+        tc("UT-PRM-42", "Admin deletes a promotion and its room links", "DELETE with JWT", "HTTP 200; promotion and RoomPromotion removed", "Positive + cascade CheckDB", "auth", "delete", "delete/", None, 200, None, False),
+    ])
+    def test_admin_promotion_table(auth_api, api, make_room, make_promotion, client_kind, method, suffix, body,
+                                   status, title_after, exists_after):
+        promo = make_promotion()
+        RoomPromotion.objects.create(promotion=promo, room=make_room(), discount_percent=10)
+        client = auth_api if client_kind == "auth" else api
+        response = getattr(client, method)(f"/api/promotions/promotions/{promo.id}/{suffix}", body, format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:195: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_admin_promotion_table[UT-PRM-41]" time="0.202"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42D4C72B0&gt;
+api = &lt;rest_framework.test.APIClient object at 0x000001A42BB2DE70&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42DB1B490&gt;
+make_promotion = &lt;function make_promotion.&lt;locals&gt;._make at 0x000001A42DB1B370&gt;
+client_kind = 'anon', method = 'delete', suffix = 'delete/', body = None
+status = 401, title_after = None, exists_after = True
+
+    @pytest.mark.parametrize("client_kind,method,suffix,body,status,title_after,exists_after", [
+        tc("UT-PRM-38", "Admin renames a promotion", "PATCH title 'Mới' with JWT", "HTTP 200; title stored", "Positive + CheckDB", "auth", "patch", "update/", {"title": "Mới"}, 200, "Mới", True),
+        tc("UT-PRM-39", "Anonymous user edits a promotion", "PATCH title without token", "HTTP 401; title unchanged", "Negative (security)", "anon", "patch", "update/", {"title": "Hack"}, 401, "Khuyến mãi UT", True),
+        tc("UT-PRM-40", "Admin moves end date before start date", "PATCH end_date = start - 1 day", "HTTP 400; dates unchanged", "Decision (date order)", "auth", "patch", "update/", {"end_date": (NOW - timedelta(days=5)).isoformat()}, 400, "Khuyến mãi UT", True),
+        tc("UT-PRM-41", "Anonymous user deletes a promotion", "DELETE without token", "HTTP 401; row kept", "Negative (security)", "anon", "delete", "delete/", None, 401, None, True),
+        tc("UT-PRM-42", "Admin deletes a promotion and its room links", "DELETE with JWT", "HTTP 200; promotion and RoomPromotion removed", "Positive + cascade CheckDB", "auth", "delete", "delete/", None, 200, None, False),
+    ])
+    def test_admin_promotion_table(auth_api, api, make_room, make_promotion, client_kind, method, suffix, body,
+                                   status, title_after, exists_after):
+        promo = make_promotion()
+        RoomPromotion.objects.create(promotion=promo, room=make_room(), discount_percent=10)
+        client = auth_api if client_kind == "auth" else api
+        response = getattr(client, method)(f"/api/promotions/promotions/{promo.id}/{suffix}", body, format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 401
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:195: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_admin_promotion_table[UT-PRM-42]" time="0.207" /><testcase classname="tests.unit.test_promotions_ext" name="test_room_promotion_admin[UT-PRM-43]" time="0.207" /><testcase classname="tests.unit.test_promotions_ext" name="test_room_promotion_admin[UT-PRM-44]" time="0.205"><failure message="assert 200 in (400,)&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42CC071C0&gt;
+api = &lt;rest_framework.test.APIClient object at 0x000001A42CC05C90&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D440CA0&gt;
+make_promotion = &lt;function make_promotion.&lt;locals&gt;._make at 0x000001A42D440E50&gt;
+client_kind = 'auth', second_same_room = True, status = (400,)
+
+    @pytest.mark.parametrize("client_kind,second_same_room,status", [
+        tc("UT-PRM-43", "Admin links a room to a promotion", "POST room-promotions/create/ with JWT", "HTTP 200/201; 1 link row", "Positive + CheckDB", "auth", False, (200, 201)),
+        tc("UT-PRM-44", "Same room linked twice to one promotion", "second POST for the same room", "HTTP 400; still 1 link row", "Negative (duplicate)", "auth", True, (400,)),
+        tc("UT-PRM-45", "Anonymous user links a room", "POST without token", "HTTP 401; no link row", "Negative (security)", "anon", False, (401,)),
+    ])
+    def test_room_promotion_admin(auth_api, api, make_room, make_promotion, client_kind, second_same_room, status):
+        promo, room = make_promotion(), make_room()
+        client = auth_api if client_kind == "auth" else api
+        body = {"promotion": promo.id, "room": room.id, "discount_percent": 15, "discount_amount": 0}
+        response = client.post("/api/promotions/room-promotions/create/", body, format="json")
+        if second_same_room:
+            response = client.post("/api/promotions/room-promotions/create/", body, format="json")
+&gt;       assert response.status_code in status
+E       assert 200 in (400,)
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:215: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_room_promotion_admin[UT-PRM-45]" time="0.202"><failure message="assert 200 in (401,)&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B4031C0&gt;
+api = &lt;rest_framework.test.APIClient object at 0x000001A42B401960&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D441120&gt;
+make_promotion = &lt;function make_promotion.&lt;locals&gt;._make at 0x000001A42D441AB0&gt;
+client_kind = 'anon', second_same_room = False, status = (401,)
+
+    @pytest.mark.parametrize("client_kind,second_same_room,status", [
+        tc("UT-PRM-43", "Admin links a room to a promotion", "POST room-promotions/create/ with JWT", "HTTP 200/201; 1 link row", "Positive + CheckDB", "auth", False, (200, 201)),
+        tc("UT-PRM-44", "Same room linked twice to one promotion", "second POST for the same room", "HTTP 400; still 1 link row", "Negative (duplicate)", "auth", True, (400,)),
+        tc("UT-PRM-45", "Anonymous user links a room", "POST without token", "HTTP 401; no link row", "Negative (security)", "anon", False, (401,)),
+    ])
+    def test_room_promotion_admin(auth_api, api, make_room, make_promotion, client_kind, second_same_room, status):
+        promo, room = make_promotion(), make_room()
+        client = auth_api if client_kind == "auth" else api
+        body = {"promotion": promo.id, "room": room.id, "discount_percent": 15, "discount_amount": 0}
+        response = client.post("/api/promotions/room-promotions/create/", body, format="json")
+        if second_same_room:
+            response = client.post("/api/promotions/room-promotions/create/", body, format="json")
+&gt;       assert response.status_code in status
+E       assert 200 in (401,)
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_promotions_ext.py:215: AssertionError</failure></testcase><testcase classname="tests.unit.test_promotions_ext" name="test_booking_with_promotions[UT-PRM-46]" time="0.356" /><testcase classname="tests.unit.test_promotions_ext" name="test_booking_with_promotions[UT-PRM-47]" time="0.356" /><testcase classname="tests.unit.test_promotions_ext" name="test_booking_with_promotions[UT-PRM-48]" time="0.356" /><testcase classname="tests.unit.test_promotions_ext" name="test_booking_with_promotions[UT-PRM-49]" time="0.361" /><testcase classname="tests.unit.test_promotions_ext" name="test_booking_with_promotions[UT-PRM-50]" time="0.357" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_01_zero_inventory_marks_room_unavailable" time="0.197" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_02_expired_room_marks_room_unavailable" time="0.196" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_03_decrease_inventory_never_negative" time="0.194" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_04_booking_price_is_nights_x_price_x_rooms" time="0.357" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_05_active_percent_promotion_applied" time="0.352" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_06_expired_promotion_not_applied" time="0.360" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_07_checkout_before_checkin_rejected" time="0.197" /><testcase classname="tests.unit.test_rooms" name="test_ut_rom_08_zero_guests_rejected" time="0.208"><failure message="AssertionError: assert True is False&#10; +  where True = is_valid()&#10; +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 37, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid">make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D442440&gt;
+
+    def test_ut_rom_08_zero_guests_rejected(make_room):
+        # Test Case ID: UT-ROM-08
+        # Objective: BVA lower bound - num_guests = 0 is invalid (at least 1 guest per booking)
+        room = make_room()
+        check_in, check_out = stay_dates()
+        data = {"room": room.id, "check_in": check_in, "check_out": check_out,
+                "num_guests": 0, "room_count": 1}
+    
+        serializer = RoomBookingDetailCreateSerializer(data=data)
+    
+&gt;       assert serializer.is_valid() is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid()
+E        +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 37, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid
+
+tests\unit\test_rooms.py:120: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms" name="test_ut_rom_09_negative_price_room_rejected" time="0.206"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B530400&gt;
+hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+
+    def test_ut_rom_09_negative_price_room_rejected(auth_api, hotel):
+        # Test Case ID: UT-ROM-09
+        # Objective: POST /api/rooms/rooms/create/ with price_per_night = -500000 -&gt; HTTP 400, no row
+        payload = {"hotel": hotel.id, "room_type": "Âm giá", "price_per_night": -500000,
+                   "total_rooms": 1, "available_rooms": 1}
+    
+        response = auth_api.post("/api/rooms/rooms/create/", payload, format="json")
+    
+&gt;       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_rooms.py:131: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms" name="test_ut_rom_10_anonymous_cannot_delete_room" time="0.207"><failure message="assert 204 == 401&#10; +  where 204 = &lt;Response status_code=204&gt;.status_code">api = &lt;rest_framework.test.APIClient object at 0x000001A42B531660&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D4427A0&gt;
+
+    def test_ut_rom_10_anonymous_cannot_delete_room(api, make_room):
+        # Test Case ID: UT-ROM-10
+        # Objective: security - DELETE /api/rooms/rooms/&lt;id&gt;/delete/ without a token -&gt; HTTP 401
+        room = make_room()
+    
+        response = api.delete(f"/api/rooms/rooms/{room.id}/delete/")
+    
+&gt;       assert response.status_code == 401
+E       assert 204 == 401
+E        +  where 204 = &lt;Response status_code=204&gt;.status_code
+
+tests\unit\test_rooms.py:142: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_capacity_table[UT-ROM-11]" time="0.199" /><testcase classname="tests.unit.test_rooms_ext" name="test_capacity_table[UT-ROM-12]" time="0.194" /><testcase classname="tests.unit.test_rooms_ext" name="test_capacity_table[UT-ROM-13]" time="0.193" /><testcase classname="tests.unit.test_rooms_ext" name="test_availability_decision_table[UT-ROM-14]" time="0.195" /><testcase classname="tests.unit.test_rooms_ext" name="test_availability_decision_table[UT-ROM-15]" time="0.197" /><testcase classname="tests.unit.test_rooms_ext" name="test_availability_decision_table[UT-ROM-16]" time="0.197" /><testcase classname="tests.unit.test_rooms_ext" name="test_availability_decision_table[UT-ROM-17]" time="0.200" /><testcase classname="tests.unit.test_rooms_ext" name="test_decrease_stock_table[UT-ROM-18]" time="0.202" /><testcase classname="tests.unit.test_rooms_ext" name="test_decrease_stock_table[UT-ROM-19]" time="0.202" /><testcase classname="tests.unit.test_rooms_ext" name="test_decrease_stock_table[UT-ROM-20]" time="0.203" /><testcase classname="tests.unit.test_rooms_ext" name="test_price_table[UT-ROM-21]" time="0.365" /><testcase classname="tests.unit.test_rooms_ext" name="test_price_table[UT-ROM-22]" time="0.358" /><testcase classname="tests.unit.test_rooms_ext" name="test_price_table[UT-ROM-23]" time="0.354" /><testcase classname="tests.unit.test_rooms_ext" name="test_price_table[UT-ROM-24]" time="0.357" /><testcase classname="tests.unit.test_rooms_ext" name="test_price_table[UT-ROM-25]" time="0.360" /><testcase classname="tests.unit.test_rooms_ext" name="test_promotion_price_table[UT-ROM-26]" time="0.373" /><testcase classname="tests.unit.test_rooms_ext" name="test_promotion_price_table[UT-ROM-27]" time="0.360" /><testcase classname="tests.unit.test_rooms_ext" name="test_promotion_price_table[UT-ROM-28]" time="0.352" /><testcase classname="tests.unit.test_rooms_ext" name="test_promotion_price_table[UT-ROM-29]" time="0.356" /><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-30]" time="0.199" /><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-31]" time="0.202" /><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-32]" time="0.197" /><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-33]" time="0.197" /><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-34]" time="0.199" /><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-35]" time="0.206"><failure message="AssertionError: assert True is False&#10; +  where True = is_valid()&#10; +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid&#10;[+2 more lines; full report in element text]">make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D528940&gt;
+override = {'room_count': 0}, valid = False
+
+    @pytest.mark.parametrize("override,valid", [
+        tc("UT-ROM-30", "Check-in in the past", "check_in = now - 1 day", "invalid: 'Check-in cannot be in the past'", "EP (past date)", {"check_in": "past"}, False),
+        tc("UT-ROM-31", "Guests exactly equal to capacity", "num_guests 3, capacity 2+1", "valid", "BVA (= capacity)", {"num_guests": 3}, True),
+        tc("UT-ROM-32", "Guests capacity + 1", "num_guests 4, capacity 3", "invalid", "BVA (capacity + 1)", {"num_guests": 4}, False),
+        tc("UT-ROM-33", "room_count equal to stock", "room_count 5, stock 5", "valid", "BVA (= stock)", {"room_count": 5}, True),
+        tc("UT-ROM-34", "room_count stock + 1", "room_count 6, stock 5", "invalid 'Only 5 rooms available'", "BVA (stock + 1)", {"room_count": 6}, False),
+        tc("UT-ROM-35", "room_count = 0", "room_count 0", "invalid (at least 1 room)", "BVA (zero)", {"room_count": 0}, False),
+        tc("UT-ROM-36", "Negative guests", "num_guests -1", "invalid", "BVA (negative)", {"num_guests": -1}, False),
+    ])
+    def test_booking_detail_validation(make_room, override, valid):
+        room = make_room(total=5)
+        if override.get("check_in") == "past":
+            override = {"check_in": timezone.now() - timedelta(days=1)}
+&gt;       assert RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid
+E       AssertionError: assert True is False
+E        +  where True = is_valid()
+E        +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid
+E        +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 8, 54, 44, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...})
+E        +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 8, 54, 44, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...} = detail_data(&lt;Room: Khách sạn Biển Xanh - Deluxe&gt;, **{'room_count': 0})
+
+tests\unit\test_rooms_ext.py:105: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_booking_detail_validation[UT-ROM-36]" time="0.198"><failure message="AssertionError: assert True is False&#10; +  where True = is_valid()&#10; +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid&#10;[+2 more lines; full report in element text]">make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D528D30&gt;
+override = {'num_guests': -1}, valid = False
+
+    @pytest.mark.parametrize("override,valid", [
+        tc("UT-ROM-30", "Check-in in the past", "check_in = now - 1 day", "invalid: 'Check-in cannot be in the past'", "EP (past date)", {"check_in": "past"}, False),
+        tc("UT-ROM-31", "Guests exactly equal to capacity", "num_guests 3, capacity 2+1", "valid", "BVA (= capacity)", {"num_guests": 3}, True),
+        tc("UT-ROM-32", "Guests capacity + 1", "num_guests 4, capacity 3", "invalid", "BVA (capacity + 1)", {"num_guests": 4}, False),
+        tc("UT-ROM-33", "room_count equal to stock", "room_count 5, stock 5", "valid", "BVA (= stock)", {"room_count": 5}, True),
+        tc("UT-ROM-34", "room_count stock + 1", "room_count 6, stock 5", "invalid 'Only 5 rooms available'", "BVA (stock + 1)", {"room_count": 6}, False),
+        tc("UT-ROM-35", "room_count = 0", "room_count 0", "invalid (at least 1 room)", "BVA (zero)", {"room_count": 0}, False),
+        tc("UT-ROM-36", "Negative guests", "num_guests -1", "invalid", "BVA (negative)", {"num_guests": -1}, False),
+    ])
+    def test_booking_detail_validation(make_room, override, valid):
+        room = make_room(total=5)
+        if override.get("check_in") == "past":
+            override = {"check_in": timezone.now() - timedelta(days=1)}
+&gt;       assert RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid
+E       AssertionError: assert True is False
+E        +  where True = is_valid()
+E        +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid
+E        +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 8, 54, 44, tzinfo=datetime.timezone.utc), 'num_guests': -1, ...})
+E        +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 44, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 8, 54, 44, tzinfo=datetime.timezone.utc), 'num_guests': -1, ...} = detail_data(&lt;Room: Khách sạn Biển Xanh - Deluxe&gt;, **{'num_guests': -1})
+
+tests\unit\test_rooms_ext.py:105: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_overlap_rule[UT-ROM-37]" time="0.347" /><testcase classname="tests.unit.test_rooms_ext" name="test_overlap_rule[UT-ROM-38]" time="0.354"><failure message="AssertionError: assert False is True&#10; +  where False = is_valid()&#10; +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 45, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid&#10;[+2 more lines; full report in element text]">make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D5281F0&gt;
+make_booking = &lt;function make_booking.&lt;locals&gt;._make at 0x000001A42D5283A0&gt;
+existing_status = BookingStatus.CANCELLED, valid = True
+
+    @pytest.mark.parametrize("existing_status,valid", [
+        tc("UT-ROM-37", "Overlapping active booking fills the only room", "total 1; PENDING booking same dates", "invalid 'Room not available'", "Decision (overlap)", BookingStatus.PENDING, False),
+        tc("UT-ROM-38", "Overlapping CANCELLED booking is ignored", "total 1; CANCELLED booking same dates", "valid (room free again)", "Decision (cancelled ignored)", BookingStatus.CANCELLED, True),
+    ])
+    def test_overlap_rule(make_room, make_booking, existing_status, valid):
+        room = make_room(total=1)
+        check_in, check_out = stay_dates()
+        RoomBookingDetail.objects.create(booking=make_booking(status=existing_status), room=room,
+                                         check_in=check_in, check_out=check_out, num_guests=1)
+        room.refresh_from_db()
+&gt;       assert RoomBookingDetailCreateSerializer(data=detail_data(room, num_guests=1)).is_valid() is valid
+E       AssertionError: assert False is True
+E        +  where False = is_valid()
+E        +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 45, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid
+E        +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 45, tzinfo=dateti...ừ Room)', max_length=100, required=False)\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 45, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 8, 54, 45, tzinfo=datetime.timezone.utc), 'num_guests': 1, ...})
+E        +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 8, 54, 45, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 8, 54, 45, tzinfo=datetime.timezone.utc), 'num_guests': 1, ...} = detail_data(&lt;Room: Khách sạn Biển Xanh - Deluxe&gt;, num_guests=1)
+
+tests\unit\test_rooms_ext.py:118: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_create_room_validation[UT-ROM-39]" time="0.196" /><testcase classname="tests.unit.test_rooms_ext" name="test_create_room_validation[UT-ROM-40]" time="0.202" /><testcase classname="tests.unit.test_rooms_ext" name="test_create_room_validation[UT-ROM-41]" time="0.200" /><testcase classname="tests.unit.test_rooms_ext" name="test_create_room_validation[UT-ROM-42]" time="0.203"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42D8B72B0&gt;
+hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;, override = {'adults_capacity': 0}
+status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-ROM-39", "Create room without room_type", "room_type missing", "HTTP 400, no row", "Negative (mandatory)", {"room_type": None}, 400),
+        tc("UT-ROM-40", "Create room for a non-existing hotel", "hotel 999999", "HTTP 400, no row", "Negative (invalid FK)", {"hotel": 999999}, 400),
+        tc("UT-ROM-41", "Create room with text price", "price_per_night 'abc'", "HTTP 400, no row", "EP (type)", {"price_per_night": "abc"}, 400),
+        tc("UT-ROM-42", "Create room for 0 adults", "adults_capacity 0", "HTTP 400, no row", "BVA (adults 0)", {"adults_capacity": 0}, 400),
+        tc("UT-ROM-43", "Create room with available &gt; total", "total 2, available 5", "HTTP 400, no row", "Decision (stock rule)", {"total_rooms": 2, "available_rooms": 5}, 400),
+    ])
+    def test_create_room_validation(auth_api, hotel, override, status):
+        payload = {k: v for k, v in room_payload(hotel, **override).items() if v is not None}
+        response = auth_api.post("/api/rooms/rooms/create/", payload, format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_rooms_ext.py:138: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_create_room_validation[UT-ROM-43]" time="0.208"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42B4F30A0&gt;
+hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+override = {'total_rooms': 2, 'available_rooms': 5}, status = 400
+
+    @pytest.mark.parametrize("override,status", [
+        tc("UT-ROM-39", "Create room without room_type", "room_type missing", "HTTP 400, no row", "Negative (mandatory)", {"room_type": None}, 400),
+        tc("UT-ROM-40", "Create room for a non-existing hotel", "hotel 999999", "HTTP 400, no row", "Negative (invalid FK)", {"hotel": 999999}, 400),
+        tc("UT-ROM-41", "Create room with text price", "price_per_night 'abc'", "HTTP 400, no row", "EP (type)", {"price_per_night": "abc"}, 400),
+        tc("UT-ROM-42", "Create room for 0 adults", "adults_capacity 0", "HTTP 400, no row", "BVA (adults 0)", {"adults_capacity": 0}, 400),
+        tc("UT-ROM-43", "Create room with available &gt; total", "total 2, available 5", "HTTP 400, no row", "Decision (stock rule)", {"total_rooms": 2, "available_rooms": 5}, 400),
+    ])
+    def test_create_room_validation(auth_api, hotel, override, status):
+        payload = {k: v for k, v in room_payload(hotel, **override).items() if v is not None}
+        response = auth_api.post("/api/rooms/rooms/create/", payload, format="json")
+&gt;       assert response.status_code == status
+E       assert 200 == 400
+E        +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code
+
+tests\unit\test_rooms_ext.py:138: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_create_room_with_amenities[UT-ROM-44]" time="0.205" /><testcase classname="tests.unit.test_rooms_ext" name="test_room_update_images[UT-ROM-45]" time="0.208" /><testcase classname="tests.unit.test_rooms_ext" name="test_room_update_images[UT-ROM-46]" time="0.205"><failure message="AssertionError: assert [] == ['/media/old.jpg']&#10;  &#10;  Right contains one more item: '/media/old.jpg'&#10;  Use -v to get more diff">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42D8B49D0&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D528040&gt;
+body = {'room_type': 'Suite'}, expected_images = ['/media/old.jpg']
+
+    @pytest.mark.parametrize("body,expected_images", [
+        tc("UT-ROM-45", "Update room with new images", "PATCH images ['/media/n.jpg']", "images = ['/media/n.jpg']", "Positive + CheckDB", {"images": ["/media/n.jpg"]}, ["/media/n.jpg"]),
+        tc("UT-ROM-46", "Update only the room type keeps images", "PATCH room_type only", "image '/media/old.jpg' kept", "EP (partial update)", {"room_type": "Suite"}, ["/media/old.jpg"]),
+    ])
+    def test_room_update_images(auth_api, make_room, body, expected_images):
+        room = make_room()
+        RoomImage.objects.create(room=room, image="/media/old.jpg")
+        response = auth_api.patch(f"/api/rooms/rooms/{room.id}/update/", body, format="json")
+        assert response.status_code == 200
+&gt;       assert list(RoomImage.objects.filter(room=room).values_list("image", flat=True)) == expected_images  # CheckDB
+E       AssertionError: assert [] == ['/media/old.jpg']
+E         
+E         Right contains one more item: '/media/old.jpg'
+E         Use -v to get more diff
+
+tests\unit\test_rooms_ext.py:163: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_price_update_refreshes_hotel[UT-ROM-47]" time="0.205"><failure message="assert 750000.0 == 500000&#10; +  where 750000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price">auth_api = &lt;rest_framework.test.APIClient object at 0x000001A42D67F100&gt;
+hotel = &lt;Hotel: Khách sạn Biển Xanh&gt;
+make_room = &lt;function make_room.&lt;locals&gt;._make at 0x000001A42D52A710&gt;
+new_price = 500000
+
+    @pytest.mark.parametrize("new_price", [
+        tc("UT-ROM-47", "Price update refreshes hotel 'Giá từ'", "rooms 1M and 2M; PATCH 2M room to 500k", "hotel.min_price = 500,000", "Positive + CheckDB", 500_000),
+    ])
+    def test_price_update_refreshes_hotel(auth_api, hotel, make_room, new_price):
+        make_room("A", price=1_000_000)
+        room = make_room("B", price=2_000_000)
+        auth_api.patch(f"/api/rooms/rooms/{room.id}/update/", {"price_per_night": new_price, "images": []}, format="json")
+        hotel.refresh_from_db()  # CheckDB
+&gt;       assert hotel.min_price == new_price
+E       assert 750000.0 == 500000
+E        +  where 750000.0 = &lt;Hotel: Khách sạn Biển Xanh&gt;.min_price
+
+tests\unit\test_rooms_ext.py:174: AssertionError</failure></testcase><testcase classname="tests.unit.test_rooms_ext" name="test_room_lists[UT-ROM-48]" time="0.207" /><testcase classname="tests.unit.test_rooms_ext" name="test_room_lists[UT-ROM-49]" time="0.203" /><testcase classname="tests.unit.test_rooms_ext" name="test_room_detail_not_found[UT-ROM-50]" time="0.038"><failure message="assert 400 == 404&#10; +  where 400 = &lt;Response status_code=400, &quot;application/json&quot;&gt;.status_code&#10; +    where &lt;Response status_code=400, &quot;application/json&quot;&gt; = get('/api/rooms/rooms/999999/')&#10; +      where get = &lt;rest_framework.test.APIClient object at 0x000001A42D8B7040&gt;.get">api = &lt;rest_framework.test.APIClient object at 0x000001A42D8B7040&gt;
+room_id = 999999
+
+    @pytest.mark.parametrize("room_id", [
+        tc("UT-ROM-50", "Room detail with a non-existing id", "GET rooms/999999/", "HTTP 404 Not Found", "Negative (invalid id)", 999999),
+    ])
+    def test_room_detail_not_found(api, room_id):
+&gt;       assert api.get(f"/api/rooms/rooms/{room_id}/").status_code == 404
+E       assert 400 == 404
+E        +  where 400 = &lt;Response status_code=400, "application/json"&gt;.status_code
+E        +    where &lt;Response status_code=400, "application/json"&gt; = get('/api/rooms/rooms/999999/')
+E        +      where get = &lt;rest_framework.test.APIClient object at 0x000001A42D8B7040&gt;.get
+
+tests\unit\test_rooms_ext.py:192: AssertionError</failure></testcase></testsuite></testsuites>

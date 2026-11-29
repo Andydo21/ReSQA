@@ -41,8 +41,8 @@
     "isSuccess": true,
     "message": "Login successful",
     "data": {
-     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjAzNDQ4MCwiaWF0IjoxNzk1OTQ4MDgwLCJqdGkiOiJiM2EwYzU5MmQxZGE0NGExYmIwMjVlZTMwZTBjOTAxOSIsInVzZXJfaWQiOjF9.uxVCWQyfCYoUi-GxA2gl-efNu79GqwWxhRkkFGN8lRU",
-     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM0NDgwLCJpYXQiOjE3OTU5NDgwODAsImp0aSI6ImU2ZDgwMmIxYzhkYTRmNjFiYTlmNWM0NmUwM2ZhZDg5IiwidXNlcl9pZCI6MX0._CKOLBnHu76hUi2eHrijW8BUWtdWlc3RlSU7bpHpHUc"
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0ODM4NCwiaWF0IjoxNzk1OTYxOTg0LCJqdGkiOiJlNDk5MjcwNTViMjQ0N2ExODJmODA3ZjU0MmNkYzUzNyIsInVzZXJfaWQiOjF9.I5ZcSB05Pgv0fJ0yxs9rCBVYjl9z7WjdgXTCkASr_lo",
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDQ4Mzg0LCJpYXQiOjE3OTU5NjE5ODQsImp0aSI6ImYwNzY2NzRlZjRkNTQ4ZTdhZWUzODZjNDQxYjk2M2Y3IiwidXNlcl9pZCI6MX0.taWcmKqf0SGnrFoIxZVzRSBltO6xWFygjniegKxwUFA"
     }
    }
   }
@@ -66,8 +66,8 @@
     "isSuccess": true,
     "message": "Refresh token successfully!",
     "data": {
-     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM0NDgxLCJpYXQiOjE3OTU5NDgwODEsImp0aSI6IjllNjlmZjJkYmI5YzRhMDliZGQyNTRkZmYyMzU1ZWE1IiwidXNlcl9pZCI6MX0.WdLewbgzUsmiTO4DNfM4S-7AXa5fMuYBLZkwNBP0Vho",
-     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjAzNDQ4MSwiaWF0IjoxNzk1OTQ4MDgxLCJqdGkiOiJmNTVlNjYzMDJjYjc0Mzk4OTBkYjA0MTY3NGZlNDU0OCIsInVzZXJfaWQiOjF9.x_mrd04tOHc4qjyl8YXgy46WW33EJSCNd3PbRG_i1VE"
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDQ4Mzg1LCJpYXQiOjE3OTU5NjE5ODUsImp0aSI6IjBmZTI3NjQwYjgzNjQzZTM4ZmE4MGU1YjI0Yjg1Y2IzIiwidXNlcl9pZCI6MX0.ZTXeI5ZGSLOKbXnRlhswrsDVJcLIwPBgk6G_dbQb8Gs",
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0ODM4NSwiaWF0IjoxNzk1OTYxOTg1LCJqdGkiOiIwZWI1MWY2NTFmNDc0MTc3OTBmMTEyODE5ZDFiZDk4YiIsInVzZXJfaWQiOjF9.6bpRPFn9uL5sXGI5vDx5y1Iw33sOFAhbAHc9Ae-_wfw"
     }
    }
   }
@@ -119,7 +119,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T10:28:02.028960Z",
+     "date_joined": "2026-11-29T14:19:45.533876Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -149,7 +149,7 @@
     "role": "admin",
     "avatar": null,
     "is_active": true,
-    "date_joined": "2026-11-29T10:28:02.230294Z",
+    "date_joined": "2026-11-29T14:19:45.744322Z",
     "hotel": null,
     "manager": null,
     "hotel_staffs": [],
@@ -326,8 +326,8 @@
     "isSuccess": true,
     "message": "Login successful",
     "data": {
-     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjAzNDQ4NCwiaWF0IjoxNzk1OTQ4MDg0LCJqdGkiOiIyZDE3NzYzNTdiMjY0NjVhOWZlMmMzOTQyMTIwMTg1NyIsInVzZXJfaWQiOjF9.eyw9fqIMX_g-CR54vkXIvCh_sgzuS1Hdcm0F_uNvha0",
-     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDM0NDg0LCJpYXQiOjE3OTU5NDgwODQsImp0aSI6ImQ3ZmY2MTU0NmNjNTQyMGY4OWNmZmVjZTRkNGI1NmFmIiwidXNlcl9pZCI6MX0.YO-ZtAlPAJ4guqchsmEr7_Jv8Z8ljh0XXbEHPVjFEuY"
+     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0ODM4OCwiaWF0IjoxNzk1OTYxOTg4LCJqdGkiOiI5YjI4MmUyYjFkNDM0MjRjOTVhOTM3MGE3YTkxOWQyMSIsInVzZXJfaWQiOjF9.4C-9XSZ4iqQk8ELXJgUbbYHThjdRPKrqbpOlNmzBJI4",
+     "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MDQ4Mzg4LCJpYXQiOjE3OTU5NjE5ODgsImp0aSI6ImI5NmYyOGZlNjFmZjQyNTBiYjA0YjVmZGNlODM4ODJjIiwidXNlcl9pZCI6MX0.GPnxcKsmBag2ktRW18L5_pqFBlb9_uPvrkEWui51lhw"
     }
    }
   }
@@ -492,7 +492,7 @@
       "role": "admin",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T10:28:08.312252Z",
+      "date_joined": "2026-11-29T14:19:51.724112Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -515,7 +515,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T10:28:08.487440Z",
+      "date_joined": "2026-11-29T14:19:51.884409Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -556,7 +556,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T10:28:08.884967Z",
+      "date_joined": "2026-11-29T14:19:52.256344Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -597,7 +597,7 @@
       "role": "admin",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T10:28:09.089511Z",
+      "date_joined": "2026-11-29T14:19:52.461271Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -620,7 +620,7 @@
       "role": "customer",
       "avatar": null,
       "is_active": true,
-      "date_joined": "2026-11-29T10:28:09.245440Z",
+      "date_joined": "2026-11-29T14:19:52.621023Z",
       "hotel": null,
       "manager": null,
       "hotel_staffs": [],
@@ -677,7 +677,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T10:28:10.475090Z",
+     "date_joined": "2026-11-29T14:19:53.823102Z",
      "hotel": null,
      "manager": null,
      "hotel_staffs": [],
@@ -769,7 +769,7 @@
      "role": "customer",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T10:28:12.460168Z",
+     "date_joined": "2026-11-29T14:19:55.877666Z",
      "manager": null,
      "hotel": null,
      "flight_operation_manager": null,
@@ -799,7 +799,7 @@
      "role": "admin",
      "avatar": null,
      "is_active": true,
-     "date_joined": "2026-11-29T10:28:12.990003Z",
+     "date_joined": "2026-11-29T14:19:56.417244Z",
      "manager": null,
      "hotel": null,
      "flight_operation_manager": null,
@@ -829,6 +829,4618 @@
     "isSuccess": true,
     "message": "User soft deleted successfully",
     "data": {}
+   }
+  }
+ ],
+ "test_ut_bkg_01_booking_code_generated_and_unique": [],
+ "test_ut_bkg_02_create_hotel_booking_via_api": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 1,
+    "booking_code": "AGD96F580",
+    "data": {
+     "id": 1,
+     "room": {
+      "id": 1,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 1000000.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Deluxe",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 5,
+      "available_rooms": 4,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": true,
+      "description": "",
+      "created_at": "2026-11-29T14:19:57.886814Z",
+      "updated_at": "2026-11-29T14:19:57.898322Z"
+     },
+     "check_in": "2026-12-09T14:19:57Z",
+     "check_out": "2026-12-11T14:19:57Z",
+     "num_guests": 2,
+     "room_type": "Deluxe",
+     "room_count": 1,
+     "owner_hotel": {
+      "id": 1,
+      "username": "owner_ut",
+      "email": "owner@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "owner",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:19:57.725021Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "total_price": 2000000.0,
+     "discount_amount": 0.0,
+     "final_price": 2000000.0
+    }
+   }
+  }
+ ],
+ "test_ut_bkg_03_rejected_booking_leaves_no_orphan_row": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "Only 2 rooms available"
+    ]
+   }
+  }
+ ],
+ "test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 1,
+    "booking_code": "AGD74E70F",
+    "data": {
+     "id": 1,
+     "room": {
+      "id": 1,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 0.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Deluxe",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 1,
+      "available_rooms": 0,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": false,
+      "description": "",
+      "created_at": "2026-11-29T14:19:58.330158Z",
+      "updated_at": "2026-11-29T14:19:58.339156Z"
+     },
+     "check_in": "2026-12-09T14:19:58Z",
+     "check_out": "2026-12-11T14:19:58Z",
+     "num_guests": 2,
+     "room_type": "Deluxe",
+     "room_count": 1,
+     "owner_hotel": {
+      "id": 1,
+      "username": "owner_ut",
+      "email": "owner@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "owner",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:19:58.167738Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "total_price": 2000000.0,
+     "discount_amount": 0.0,
+     "final_price": 2000000.0
+    }
+   }
+  },
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "Only 0 rooms available"
+    ]
+   }
+  }
+ ],
+ "test_ut_bkg_05_refund_without_policy_is_full_amount": [],
+ "test_ut_bkg_06_partial_refund_percentage": [],
+ "test_ut_bkg_07_cancel_paid_booking_full_refund": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD664590",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 1000000.0,
+    "final_price": 1000000.0
+   }
+  }
+ ],
+ "test_ut_bkg_08_cancel_twice_rejected": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Booking đã bị hủy rồi"
+   }
+  }
+ ],
+ "test_ut_bkg_09_cancel_with_no_refund_policy": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "test_ut_bkg_10_cancel_restores_room_inventory": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 1,
+    "booking_code": "AGD7F1F18",
+    "data": {
+     "id": 1,
+     "room": {
+      "id": 1,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 1000000.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Deluxe",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 5,
+      "available_rooms": 3,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": true,
+      "description": "",
+      "created_at": "2026-11-29T14:19:59.594727Z",
+      "updated_at": "2026-11-29T14:19:59.603238Z"
+     },
+     "check_in": "2026-12-09T14:19:59Z",
+     "check_out": "2026-12-11T14:19:59Z",
+     "num_guests": 2,
+     "room_type": "Deluxe",
+     "room_count": 2,
+     "owner_hotel": {
+      "id": 1,
+      "username": "owner_ut",
+      "email": "owner@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "owner",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:19:59.433245Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "total_price": 4000000.0,
+     "discount_amount": 0.0,
+     "final_price": 4000000.0
+    }
+   }
+  },
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD7F1F18",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 4000000.0,
+    "final_price": 4000000.0
+   }
+  }
+ ],
+ "test_ut_bkg_51_model_str_methods": [],
+ "test_ut_bkg_52_hotel_booking_serializer_and_update": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 2,
+    "booking_code": "AGDFEA13D",
+    "data": null
+   }
+  },
+  {
+   "request": "PATCH /api/bookings/2/",
+   "status": 200,
+   "body": {
+    "id": 2,
+    "user": {
+     "id": 1,
+     "username": "owner_ut",
+     "email": "owner@ut.local",
+     "first_name": "",
+     "last_name": "",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "owner",
+     "avatar": null,
+     "is_active": true,
+     "date_joined": "2026-11-29T14:19:59.852356Z",
+     "hotel": null,
+     "manager": null,
+     "hotel_staffs": [],
+     "airline": null,
+     "flight_operation_manager": null,
+     "flight_staffs": [],
+     "driver_status": "idle",
+     "driver_area": null,
+     "chat_id": null
+    },
+    "booking_code": "AGDFEA13D",
+    "service_type": 1,
+    "service_ref_ids": [],
+    "total_price": 999000.0,
+    "discount_amount": 0.0,
+    "final_price": 0.0,
+    "refund_amount": 0.0,
+    "status": 1,
+    "payment_status": 1,
+    "created_at": "2026-11-29T14:20:00.201461Z",
+    "guest_info": {
+     "full_name": "Le C",
+     "email": "c@test.local",
+     "phone": "0909998888",
+     "country": null,
+     "special_request": null
+    },
+    "room_details": null
+   }
+  }
+ ],
+ "test_ut_bkg_53_hotel_refund_helpers_and_edge_branches": [],
+ "test_ut_bkg_54_hotel_rebook_and_guard": [
+  {
+   "request": "POST /api/bookings/1/rebook/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Chỉ có thể đặt lại từ booking đã hủy"
+   }
+  },
+  {
+   "request": "POST /api/bookings/2/rebook/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được đặt lại thành công",
+    "old_booking_id": 2,
+    "old_booking_code": "AGDB0BDE2",
+    "new_booking_id": 3,
+    "new_booking_code": "AGD0801AB",
+    "data": [
+     {
+      "id": 2,
+      "room": {
+       "id": 1,
+       "hotel": {
+        "id": 1,
+        "name": "Khách sạn Biển Xanh",
+        "thumbnail": null,
+        "min_price": 1000000.0,
+        "location": null,
+        "avg_star": 4.5,
+        "review_count": 0,
+        "city": 1
+       },
+       "images": [],
+       "promotion": null,
+       "has_promotion": false,
+       "room_type": "Deluxe",
+       "price_per_night": 1000000.0,
+       "stay_type": "overnight",
+       "price_per_day": 0.0,
+       "dayuse_duration_hours": 0,
+       "adults_capacity": 2,
+       "children_capacity": 1,
+       "total_rooms": 5,
+       "available_rooms": 3,
+       "start_date": "2026-11-29",
+       "end_date": "2027-11-29",
+       "beds": 1,
+       "area_m2": null,
+       "available": true,
+       "description": "",
+       "created_at": "2026-11-29T14:20:00.788435Z",
+       "updated_at": "2026-11-29T14:20:00.801477Z"
+      },
+      "check_in": "2026-12-04T14:20:00.784429Z",
+      "check_out": "2026-12-06T14:20:00.784429Z",
+      "num_guests": 2,
+      "room_type": "Deluxe",
+      "room_count": 1,
+      "owner_hotel": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:00.455916Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0
+     }
+    ]
+   }
+  }
+ ],
+ "test_ut_bkg_55_hotel_refund_policy_crud_and_list": [
+  {
+   "request": "GET /api/bookings/refund-policies/?service_type=1&is_active=true",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all refund policies successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "service_type": 1,
+      "name": "Flexible",
+      "description": null,
+      "policy_type": 1,
+      "refund_percentage": null,
+      "refund_amount": null,
+      "hours_before_start": null,
+      "is_active": true,
+      "created_at": "2026-11-29T14:20:01.179715Z",
+      "updated_at": "2026-11-29T14:20:01.179715Z"
+     }
+    ]
+   }
+  },
+  {
+   "request": "PATCH /api/bookings/refund-policies/1/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "RefundPolicy updated successfully",
+    "data": {
+     "id": 1,
+     "service_type": 1,
+     "name": "Flexible Updated",
+     "description": null,
+     "policy_type": 1,
+     "refund_percentage": null,
+     "refund_amount": null,
+     "hours_before_start": null,
+     "is_active": true,
+     "created_at": "2026-11-29T14:20:01.179715Z",
+     "updated_at": "2026-11-29T14:20:01.188721Z"
+    }
+   }
+  },
+  {
+   "request": "GET /api/bookings/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all bookings successfully!",
+    "meta": {
+     "totalItems": 1,
+     "pagination": null
+    },
+    "data": [
+     {
+      "id": 1,
+      "user": {
+       "id": 2,
+       "username": "customer_ut",
+       "email": "customer@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "customer",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:01.012169Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "booking_code": "AGDE41D02",
+      "service_type": 1,
+      "service_ref_ids": [],
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0,
+      "refund_amount": 0.0,
+      "status": 1,
+      "payment_status": 1,
+      "created_at": "2026-11-29T14:20:01.179715Z",
+      "guest_info": null,
+      "room_details": null
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /api/bookings/refund-policies/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all refund policies successfully!",
+    "meta": {
+     "totalItems": 1,
+     "pagination": null
+    },
+    "data": [
+     {
+      "id": 1,
+      "service_type": 1,
+      "name": "Flexible Updated",
+      "description": null,
+      "policy_type": 1,
+      "refund_percentage": null,
+      "refund_amount": null,
+      "hours_before_start": null,
+      "is_active": true,
+      "created_at": "2026-11-29T14:20:01.179715Z",
+      "updated_at": "2026-11-29T14:20:01.188721Z"
+     }
+    ]
+   }
+  },
+  {
+   "request": "DELETE /api/bookings/refund-policies/1/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "RefundPolicy deleted successfully"
+   }
+  }
+ ],
+ "test_ut_bkg_56_hotel_create_with_room_details_list": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 1,
+    "booking_code": "AGD191EC1",
+    "data": [
+     {
+      "id": 1,
+      "room": {
+       "id": 1,
+       "hotel": {
+        "id": 1,
+        "name": "Khách sạn Biển Xanh",
+        "thumbnail": null,
+        "min_price": 1000000.0,
+        "location": null,
+        "avg_star": 4.5,
+        "review_count": 0,
+        "city": 1
+       },
+       "images": [],
+       "promotion": null,
+       "has_promotion": false,
+       "room_type": "Deluxe",
+       "price_per_night": 1000000.0,
+       "stay_type": "overnight",
+       "price_per_day": 0.0,
+       "dayuse_duration_hours": 0,
+       "adults_capacity": 2,
+       "children_capacity": 1,
+       "total_rooms": 5,
+       "available_rooms": 4,
+       "start_date": "2026-11-29",
+       "end_date": "2027-11-29",
+       "beds": 1,
+       "area_m2": null,
+       "available": true,
+       "description": "",
+       "created_at": "2026-11-29T14:20:01.409806Z",
+       "updated_at": "2026-11-29T14:20:01.419870Z"
+      },
+      "check_in": "2026-12-09T14:20:01Z",
+      "check_out": "2026-12-11T14:20:01Z",
+      "num_guests": 2,
+      "room_type": "Deluxe",
+      "room_count": 1,
+      "owner_hotel": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:01.244351Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0
+     }
+    ]
+   }
+  }
+ ],
+ "test_ut_bkg_57_hotel_cancel_without_refund_cancels_payment": [],
+ "UT-BKG-11": [],
+ "UT-BKG-12": [],
+ "UT-BKG-13": [],
+ "UT-BKG-14": [],
+ "UT-BKG-15": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "guest_info": {
+     "email": [
+      "Enter a valid email address."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-BKG-16": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "guest_info": {
+     "phone": [
+      "Ensure this field has no more than 20 characters."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-BKG-17": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "service_type": [
+     "\"9\" is not a valid choice."
+    ]
+   }
+  }
+ ],
+ "UT-BKG-18": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 1,
+    "booking_code": "AGD88E5C6",
+    "data": null
+   }
+  }
+ ],
+ "UT-BKG-19": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "Number of guests (9) exceeds room capacity (3)"
+    ]
+   }
+  }
+ ],
+ "UT-BKG-20": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "Check-in cannot be in the past"
+    ]
+   }
+  }
+ ],
+ "UT-BKG-21": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "Check-out must be after check-in"
+    ]
+   }
+  }
+ ],
+ "UT-BKG-22": [
+  {
+   "request": "POST /api/bookings/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking created successfully",
+    "booking_id": 1,
+    "booking_code": "AGD8603D8",
+    "data": {
+     "id": 1,
+     "room": {
+      "id": 1,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 1000000.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Deluxe",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 5,
+      "available_rooms": 4,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": true,
+      "description": "",
+      "created_at": "2026-11-29T14:20:04.747676Z",
+      "updated_at": "2026-11-29T14:20:04.756675Z"
+     },
+     "check_in": "2026-12-09T14:20:04Z",
+     "check_out": "2026-12-11T14:20:04Z",
+     "num_guests": 2,
+     "room_type": "Deluxe",
+     "room_count": 1,
+     "owner_hotel": {
+      "id": 1,
+      "username": "owner_ut",
+      "email": "owner@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "owner",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:04.582834Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "total_price": 2000000.0,
+     "discount_amount": 0.0,
+     "final_price": 2000000.0
+    }
+   }
+  }
+ ],
+ "UT-BKG-23": [
+  {
+   "request": "GET /api/bookings/?email=customer@ut.local",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all bookings successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 2,
+      "user": {
+       "id": 1,
+       "username": "customer_ut",
+       "email": "customer@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "customer",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:04.801678Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "booking_code": "AGD26AB17",
+      "service_type": 2,
+      "service_ref_ids": [],
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0,
+      "refund_amount": 0.0,
+      "status": 1,
+      "payment_status": 1,
+      "created_at": "2026-11-29T14:20:05.118086Z",
+      "guest_info": null,
+      "car_detail": null
+     },
+     {
+      "id": 1,
+      "user": {
+       "id": 1,
+       "username": "customer_ut",
+       "email": "customer@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "customer",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:04.801678Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "booking_code": "AGDE8015E",
+      "service_type": 1,
+      "service_ref_ids": [],
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0,
+      "refund_amount": 0.0,
+      "status": 1,
+      "payment_status": 1,
+      "created_at": "2026-11-29T14:20:05.118086Z",
+      "guest_info": null,
+      "room_details": null
+     }
+    ]
+   }
+  }
+ ],
+ "UT-BKG-24": [
+  {
+   "request": "GET /api/bookings/?service_type=2",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all bookings successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 2,
+      "user": {
+       "id": 1,
+       "username": "customer_ut",
+       "email": "customer@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "customer",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:05.166932Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "booking_code": "AGD71A3AA",
+      "service_type": 2,
+      "service_ref_ids": [],
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0,
+      "refund_amount": 0.0,
+      "status": 1,
+      "payment_status": 1,
+      "created_at": "2026-11-29T14:20:05.495569Z",
+      "guest_info": null,
+      "car_detail": null
+     }
+    ]
+   }
+  }
+ ],
+ "UT-BKG-25": [
+  {
+   "request": "GET /api/bookings/?email=owner@ut.local&service_type=1",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all bookings successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 3,
+      "user": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:05.703869Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "booking_code": "AGDAE390D",
+      "service_type": 1,
+      "service_ref_ids": [],
+      "total_price": 2000000.0,
+      "discount_amount": 0.0,
+      "final_price": 2000000.0,
+      "refund_amount": 0.0,
+      "status": 1,
+      "payment_status": 1,
+      "created_at": "2026-11-29T14:20:05.863694Z",
+      "guest_info": null,
+      "room_details": null
+     }
+    ]
+   }
+  }
+ ],
+ "UT-BKG-26": [
+  {
+   "request": "PATCH /api/bookings/1/",
+   "status": 200,
+   "body": {
+    "id": 1,
+    "user": {
+     "id": 1,
+     "username": "customer_ut",
+     "email": "customer@ut.local",
+     "first_name": "",
+     "last_name": "",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "customer",
+     "avatar": null,
+     "is_active": true,
+     "date_joined": "2026-11-29T14:20:05.985258Z",
+     "hotel": null,
+     "manager": null,
+     "hotel_staffs": [],
+     "airline": null,
+     "flight_operation_manager": null,
+     "flight_staffs": [],
+     "driver_status": "idle",
+     "driver_area": null,
+     "chat_id": null
+    },
+    "booking_code": "AGD8DA12A",
+    "service_type": 1,
+    "service_ref_ids": [],
+    "total_price": 2000000.0,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0,
+    "refund_amount": 0.0,
+    "status": 1,
+    "payment_status": 1,
+    "created_at": "2026-11-29T14:20:06.163482Z",
+    "guest_info": {
+     "full_name": "Nguyễn Văn A",
+     "email": "a@ut.local",
+     "phone": "0901234567",
+     "country": null,
+     "special_request": null
+    },
+    "room_details": null
+   }
+  }
+ ],
+ "UT-BKG-27": [
+  {
+   "request": "PATCH /api/bookings/1/",
+   "status": 200,
+   "body": {
+    "id": 1,
+    "user": {
+     "id": 1,
+     "username": "customer_ut",
+     "email": "customer@ut.local",
+     "first_name": "",
+     "last_name": "",
+     "birthday": null,
+     "phone_number": null,
+     "gender": null,
+     "role": "customer",
+     "avatar": null,
+     "is_active": true,
+     "date_joined": "2026-11-29T14:20:06.211994Z",
+     "hotel": null,
+     "manager": null,
+     "hotel_staffs": [],
+     "airline": null,
+     "flight_operation_manager": null,
+     "flight_staffs": [],
+     "driver_status": "idle",
+     "driver_area": null,
+     "chat_id": null
+    },
+    "booking_code": "AGD2136A5",
+    "service_type": 1,
+    "service_ref_ids": [],
+    "total_price": 2000000.0,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0,
+    "refund_amount": 0.0,
+    "status": 1,
+    "payment_status": 1,
+    "created_at": "2026-11-29T14:20:06.369551Z",
+    "guest_info": null,
+    "room_details": null
+   }
+  }
+ ],
+ "UT-BKG-28": [],
+ "UT-BKG-29": [],
+ "UT-BKG-30": [],
+ "UT-BKG-31": [],
+ "UT-BKG-32": [],
+ "UT-BKG-33": [],
+ "UT-BKG-34": [],
+ "UT-BKG-35": [],
+ "UT-BKG-36": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD5C043E",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 2000000.0,
+    "final_price": 2000000.0
+   }
+  }
+ ],
+ "UT-BKG-37": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGDB4C4AF",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 2000000.0,
+    "final_price": 2000000.0
+   }
+  }
+ ],
+ "UT-BKG-38": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Không thể hủy booking đã hoàn thành"
+   }
+  }
+ ],
+ "UT-BKG-39": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Chỉ có thể hủy booking ở trạng thái PENDING, CONFIRMED hoặc UNPAID"
+   }
+  }
+ ],
+ "UT-BKG-40": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGDEB3AB7",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 2000000.0,
+    "final_price": 2000000.0
+   }
+  }
+ ],
+ "UT-BKG-41": [
+  {
+   "request": "POST /api/bookings/999999/cancel/",
+   "status": 404,
+   "body": {
+    "detail": "No Booking matches the given query."
+   }
+  }
+ ],
+ "UT-BKG-42": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD2130FD",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 1000000.0,
+    "final_price": 1000000.0
+   }
+  }
+ ],
+ "UT-BKG-43": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGDA9BB2C",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 1440000.0,
+    "final_price": 1440000.0
+   }
+  }
+ ],
+ "UT-BKG-44": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD9213EE",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 500000.0,
+    "final_price": 500000.0
+   }
+  }
+ ],
+ "UT-BKG-45": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD1144C1",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 250000.0,
+    "final_price": 250000.0
+   }
+  }
+ ],
+ "UT-BKG-46": [
+  {
+   "request": "POST /api/bookings/1/cancel/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Booking đã được hủy thành công",
+    "booking_id": 1,
+    "booking_code": "AGD06CB91",
+    "status": "Cancelled",
+    "payment_status": "Refunded",
+    "refund_amount": 200000.0,
+    "final_price": 200000.0
+   }
+  }
+ ],
+ "UT-BKG-47": [
+  {
+   "request": "POST /api/bookings/refund-policies/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "RefundPolicy created successfully",
+    "data": {
+     "id": 1,
+     "service_type": 1,
+     "name": "30%",
+     "description": null,
+     "policy_type": 2,
+     "refund_percentage": 30.0,
+     "refund_amount": null,
+     "hours_before_start": null,
+     "is_active": true,
+     "created_at": "2026-11-29T14:20:10.288689Z",
+     "updated_at": "2026-11-29T14:20:10.288689Z"
+    }
+   }
+  }
+ ],
+ "UT-BKG-48": [
+  {
+   "request": "POST /api/bookings/refund-policies/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "RefundPolicy created successfully",
+    "data": {
+     "id": 1,
+     "service_type": 1,
+     "name": "x",
+     "description": null,
+     "policy_type": 2,
+     "refund_percentage": 150.0,
+     "refund_amount": null,
+     "hours_before_start": null,
+     "is_active": true,
+     "created_at": "2026-11-29T14:20:10.491274Z",
+     "updated_at": "2026-11-29T14:20:10.491274Z"
+    }
+   }
+  }
+ ],
+ "UT-BKG-49": [
+  {
+   "request": "POST /api/bookings/refund-policies/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "RefundPolicy created successfully",
+    "data": {
+     "id": 1,
+     "service_type": 1,
+     "name": "x",
+     "description": null,
+     "policy_type": 2,
+     "refund_percentage": null,
+     "refund_amount": -1.0,
+     "hours_before_start": null,
+     "is_active": true,
+     "created_at": "2026-11-29T14:20:10.708602Z",
+     "updated_at": "2026-11-29T14:20:10.708602Z"
+    }
+   }
+  }
+ ],
+ "UT-BKG-50": [
+  {
+   "request": "POST /api/bookings/refund-policies/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "RefundPolicy created successfully",
+    "data": {
+     "id": 1,
+     "service_type": 1,
+     "name": "x",
+     "description": null,
+     "policy_type": 3,
+     "refund_percentage": null,
+     "refund_amount": null,
+     "hours_before_start": null,
+     "is_active": true,
+     "created_at": "2026-11-29T14:20:10.759817Z",
+     "updated_at": "2026-11-29T14:20:10.759817Z"
+    }
+   }
+  }
+ ],
+ "test_ut_htl_01_weighted_score_formula_persisted": [],
+ "test_ut_htl_02_sentiment_score_without_reviews_is_zero": [],
+ "test_ut_htl_03_min_price_is_cheapest_available_room": [],
+ "test_ut_htl_04_min_price_reset_to_zero_when_last_room_deleted": [],
+ "test_ut_htl_05_create_hotel_with_images_persists_rows": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel created successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "Mường Thanh UT",
+     "description": "",
+     "lat": null,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": 0.0,
+     "created_at": "2026-11-29T14:20:11.796368Z",
+     "updated_at": "2026-11-29T14:20:11.796368Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": 0.0
+    }
+   }
+  }
+ ],
+ "test_ut_htl_06_create_hotel_without_name_rejected": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to create hotel",
+    "data": {
+     "name": [
+      "This field is required."
+     ]
+    }
+   }
+  }
+ ],
+ "test_ut_htl_07_create_hotel_requires_authentication": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 401,
+   "body": {
+    "detail": "Authentication credentials were not provided."
+   }
+  }
+ ],
+ "test_ut_htl_08_search_hotel_by_name": [],
+ "test_ut_htl_09_interaction_upsert_updates_hotel_totals": [
+  {
+   "request": "POST /api/hotels/user-hotel-interaction/upsert/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Interaction created successfully!",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "click_count": 4,
+     "positive_count": 2,
+     "negative_count": 1,
+     "neutral_count": 0,
+     "weighted_score": 0.65783137373023,
+     "last_interacted": "2026-11-29T14:20:12.780888Z",
+     "user": 1
+    }
+   }
+  }
+ ],
+ "test_ut_htl_10_upsert_rejects_nonexistent_hotel": [
+  {
+   "request": "POST /api/hotels/user-hotel-interaction/upsert/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-HTL-11": [],
+ "UT-HTL-12": [],
+ "UT-HTL-13": [],
+ "UT-HTL-14": [],
+ "UT-HTL-15": [],
+ "UT-HTL-16": [],
+ "UT-HTL-17": [],
+ "UT-HTL-18": [],
+ "UT-HTL-19": [],
+ "UT-HTL-20": [],
+ "UT-HTL-21": [],
+ "UT-HTL-22": [],
+ "UT-HTL-23": [],
+ "UT-HTL-24": [],
+ "UT-HTL-25": [],
+ "UT-HTL-26": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel created successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "description": "",
+     "lat": null,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": 4.0,
+     "created_at": "2026-11-29T14:20:16.308190Z",
+     "updated_at": "2026-11-29T14:20:16.308190Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": 2.4
+    }
+   }
+  }
+ ],
+ "UT-HTL-27": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to create hotel",
+    "data": {
+     "name": [
+      "Ensure this field has no more than 255 characters."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-HTL-28": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to create hotel",
+    "data": {
+     "city": [
+      "Invalid pk \"999999\" - object does not exist."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-HTL-29": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel created successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "Khách sạn UT",
+     "description": "",
+     "lat": null,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": 6.0,
+     "created_at": "2026-11-29T14:20:16.920850Z",
+     "updated_at": "2026-11-29T14:20:16.920850Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": 3.5999999999999996
+    }
+   }
+  }
+ ],
+ "UT-HTL-30": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel created successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "Khách sạn UT",
+     "description": "",
+     "lat": null,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": -1.0,
+     "created_at": "2026-11-29T14:20:17.131443Z",
+     "updated_at": "2026-11-29T14:20:17.131443Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": -0.6
+    }
+   }
+  }
+ ],
+ "UT-HTL-31": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel created successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "Khách sạn UT",
+     "description": "",
+     "lat": 200.0,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": 4.0,
+     "created_at": "2026-11-29T14:20:17.343288Z",
+     "updated_at": "2026-11-29T14:20:17.343288Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": 2.4
+    }
+   }
+  }
+ ],
+ "UT-HTL-32": [
+  {
+   "request": "POST /api/hotels/hotels/create/",
+   "status": 401,
+   "body": {
+    "detail": "Given token not valid for any token type",
+    "code": "token_not_valid",
+    "messages": [
+     {
+      "token_class": "AccessToken",
+      "token_type": "access",
+      "message": "Token is invalid or expired"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-HTL-33": [
+  {
+   "request": "GET /api/hotels/hotels/?name=Lotus",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:17.592716Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Lotus Đà Nẵng",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 0,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:17.761397Z",
+      "updated_at": "2026-11-29T14:20:17.761397Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-HTL-34": [
+  {
+   "request": "GET /api/hotels/hotels/?name=XYZ",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 0,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 0
+    },
+    "data": []
+   }
+  }
+ ],
+ "UT-HTL-35": [
+  {
+   "request": "GET /api/hotels/hotels/?pageSize=1&current=2",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 2,
+     "itemsPerPage": 1,
+     "totalPages": 2
+    },
+    "data": [
+     {
+      "id": 2,
+      "images": [],
+      "city": {
+       "id": 2,
+       "name": "Hà Nội",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:18.009116Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 2,
+      "min_price": "0.00",
+      "name": "Harbor Hà Nội",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 0,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:18.167681Z",
+      "updated_at": "2026-11-29T14:20:18.167681Z"
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /api/hotels/hotels/?pageSize=1&current=1",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 1,
+     "itemsPerPage": 1,
+     "totalPages": 2
+    },
+    "data": [
+     {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:18.009116Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Lotus Đà Nẵng",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 0,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:18.167158Z",
+      "updated_at": "2026-11-29T14:20:18.167158Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-HTL-36": [
+  {
+   "request": "GET /api/hotels/hotels/?cityId=1",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:18.224784Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Lotus Đà Nẵng",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 0,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:18.384842Z",
+      "updated_at": "2026-11-29T14:20:18.384842Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-HTL-37": [
+  {
+   "request": "GET /api/hotels/hotels/?cityId=2",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 2,
+      "images": [],
+      "city": {
+       "id": 2,
+       "name": "Hà Nội",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:18.435238Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 2,
+      "min_price": "0.00",
+      "name": "Harbor Hà Nội",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 0,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:18.598031Z",
+      "updated_at": "2026-11-29T14:20:18.598031Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-HTL-38": [
+  {
+   "request": "PATCH /api/hotels/hotels/1/update/not-image/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel updated successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "Mới",
+     "description": "",
+     "lat": null,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": 4.5,
+     "created_at": "2026-11-29T14:20:18.822237Z",
+     "updated_at": "2026-11-29T14:20:18.827236Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": 2.6999999999999997
+    }
+   }
+  }
+ ],
+ "UT-HTL-39": [
+  {
+   "request": "PATCH /api/hotels/hotels/1/update/not-image/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to update hotel",
+    "data": {
+     "city": [
+      "Invalid pk \"999999\" - object does not exist."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-HTL-40": [
+  {
+   "request": "PATCH /api/hotels/hotels/1/update/not-image/",
+   "status": 401,
+   "body": {
+    "detail": "Authentication credentials were not provided."
+   }
+  }
+ ],
+ "UT-HTL-41": [
+  {
+   "request": "PATCH /api/hotels/hotels/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Hotel updated successfully",
+    "data": {
+     "city": 1,
+     "owner": 1,
+     "name": "Khách sạn Biển Xanh",
+     "description": "",
+     "lat": null,
+     "lng": null,
+     "location": null,
+     "nearbyLocation": null,
+     "mostFeature": null,
+     "facilities": null,
+     "withUs": null,
+     "usefulInformation": null,
+     "amenitiesAndFacilities": null,
+     "locationInfo": null,
+     "regulation": "",
+     "avg_star": 4.5,
+     "created_at": "2026-11-29T14:20:19.452052Z",
+     "updated_at": "2026-11-29T14:20:19.458052Z",
+     "min_price": "0.00",
+     "review_count": 0,
+     "total_click": 0,
+     "total_positive": 0,
+     "total_negative": 0,
+     "total_neutral": 0,
+     "total_weighted_score": 2.6999999999999997
+    }
+   }
+  }
+ ],
+ "UT-HTL-42": [
+  {
+   "request": "DELETE /api/hotels/hotels/1/delete/",
+   "status": 204,
+   "body": null
+  }
+ ],
+ "UT-HTL-43": [
+  {
+   "request": "DELETE /api/hotels/hotels/1/delete/",
+   "status": 401,
+   "body": {
+    "detail": "Authentication credentials were not provided."
+   }
+  }
+ ],
+ "UT-HTL-44": [
+  {
+   "request": "DELETE /api/hotels/hotels/999999/delete/",
+   "status": 404,
+   "body": {
+    "detail": "No Hotel matches the given query."
+   }
+  }
+ ],
+ "UT-HTL-45": [
+  {
+   "request": "DELETE /api/hotels/hotel-images/1/delete/",
+   "status": 204,
+   "body": null
+  }
+ ],
+ "UT-HTL-46": [
+  {
+   "request": "DELETE /api/hotels/hotel-images/1/delete/",
+   "status": 204,
+   "body": null
+  }
+ ],
+ "UT-HTL-47": [
+  {
+   "request": "GET /api/hotels/by-city/1/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:20.727876Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Lotus Đà Nẵng",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 0,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:20.891722Z",
+      "updated_at": "2026-11-29T14:20:20.891722Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-HTL-48": [
+  {
+   "request": "GET /api/hotels/by-city/999999/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched hotel successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": []
+   }
+  }
+ ],
+ "UT-HTL-49": [
+  {
+   "request": "POST /api/hotels/user-hotel-interaction/upsert/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Interaction created successfully!",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "click_count": 2,
+     "positive_count": 0,
+     "negative_count": 0,
+     "neutral_count": 0,
+     "weighted_score": 0.3295836866004329,
+     "last_interacted": "2026-11-29T14:20:21.473574Z",
+     "user": 1
+    }
+   }
+  },
+  {
+   "request": "POST /api/hotels/user-hotel-interaction/upsert/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Interaction updated successfully!",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "click_count": 7,
+     "positive_count": 0,
+     "negative_count": 0,
+     "neutral_count": 0,
+     "weighted_score": 0.6238324625039507,
+     "last_interacted": "2026-11-29T14:20:21.480579Z",
+     "user": 1
+    }
+   }
+  }
+ ],
+ "UT-HTL-50": [
+  {
+   "request": "POST /api/hotels/user-hotel-interaction/upsert/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "test_ut_prm_01_create_hotel_promotion_with_rooms": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      },
+      {
+       "id": 2,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "test_ut_prm_02_percent_only_promotion_accepted": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "test_ut_prm_03_hotel_promotion_without_rooms_rejected": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "rooms is required for hotel promotion"
+    ]
+   }
+  }
+ ],
+ "test_ut_prm_04_end_date_before_start_date_rejected": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "test_ut_prm_05_discount_percent_above_100_rejected": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "101.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "test_ut_prm_06_unknown_promotion_type_rejected": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "type": [
+     "\"boat\" is not a valid choice."
+    ]
+   }
+  }
+ ],
+ "test_ut_prm_07_unknown_room_leaves_no_orphan_promotion": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Tạo promotion thất bại",
+    "errors": [
+     "Lỗi khi tạo promotion cho room 999999: Room matching query does not exist."
+    ]
+   }
+  }
+ ],
+ "test_ut_prm_08_best_active_promotion_selected": [],
+ "test_ut_prm_09_inactive_promotion_ignored": [],
+ "test_ut_prm_10_percent_discount_capped_by_amount": [],
+ "UT-PRM-51": [],
+ "UT-PRM-52": [],
+ "UT-PRM-53": [],
+ "UT-PRM-54": [],
+ "test_ut_prm_55_expired_promotion_ignored": [],
+ "test_ut_prm_56_promotion_at_exact_end": [],
+ "UT-PRM-57": [
+  {
+   "request": "PATCH /api/promotions/promotions/999999/update/",
+   "status": 404,
+   "body": {
+    "detail": "No Promotion matches the given query."
+   }
+  }
+ ],
+ "UT-PRM-58": [
+  {
+   "request": "DELETE /api/promotions/promotions/999999/delete/",
+   "status": 404,
+   "body": {
+    "detail": "No Promotion matches the given query."
+   }
+  }
+ ],
+ "test_ut_prm_59_anonymous_creation_is_rejected": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-11": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "flight",
+     "flights": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-12": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "activity",
+     "activity_id": null,
+     "activity_package": null,
+     "actDates": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-13": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "car",
+     "cars": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-14": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "flights is required for flight promotion"
+    ]
+   }
+  }
+ ],
+ "UT-PRM-15": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "actDates is required for activity promotion"
+    ]
+   }
+  }
+ ],
+ "UT-PRM-16": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "non_field_errors": [
+     "cars is required for car promotion"
+    ]
+   }
+  }
+ ],
+ "UT-PRM-17": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "title": [
+     "This field is required."
+    ]
+   }
+  }
+ ],
+ "UT-PRM-18": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "start_date": [
+     "This field is required."
+    ]
+   }
+  }
+ ],
+ "UT-PRM-19": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "start_date": [
+     "Datetime has wrong format. Use one of these formats instead: YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z]."
+    ]
+   }
+  }
+ ],
+ "UT-PRM-20": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "-10.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-21": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": "-1.0"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-22": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "100.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-23": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": null,
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-24": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-25": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "35.0",
+       "discount_amount": null
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-26": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 201,
+   "body": {
+    "isSuccess": true,
+    "message": "Tạo promotion thành công",
+    "data": {
+     "promotion_id": 1,
+     "type": "hotel",
+     "rooms": [
+      {
+       "id": 1,
+       "discount_percent": "20.0",
+       "discount_amount": null
+      }
+     ],
+     "errors": [
+      "Lỗi khi tạo promotion cho room 999999: Room matching query does not exist."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-PRM-27": [
+  {
+   "request": "POST /api/promotions/create-details/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Tạo promotion thất bại",
+    "errors": [
+     "Lỗi khi tạo promotion cho flight 999999: Flight matching query does not exist."
+    ]
+   }
+  }
+ ],
+ "UT-PRM-28": [],
+ "UT-PRM-29": [],
+ "UT-PRM-30": [],
+ "UT-PRM-31": [],
+ "UT-PRM-32": [],
+ "UT-PRM-33": [
+  {
+   "request": "GET /api/promotions/?promotion_type=2",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched promotions successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 2,
+      "title": "B flight",
+      "description": null,
+      "discount_percent": 10.0,
+      "discount_amount": 0.0,
+      "start_date": "2026-11-28T14:20:28.969376Z",
+      "end_date": "2026-12-29T14:20:28.969376Z",
+      "is_active": true,
+      "promotion_type": 2,
+      "promotion_type_display": "Chuyến bay",
+      "image": null,
+      "created_at": "2026-11-29T14:20:28.969376Z",
+      "flight_promotions": []
+     }
+    ]
+   }
+  }
+ ],
+ "UT-PRM-34": [
+  {
+   "request": "GET /api/promotions/?min_date=2026-11-29",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched promotions successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "title": "A hotel",
+      "description": null,
+      "discount_percent": 10.0,
+      "discount_amount": 0.0,
+      "start_date": "2026-11-28T14:20:29.012700Z",
+      "end_date": "2026-12-29T14:20:29.012700Z",
+      "is_active": true,
+      "promotion_type": 1,
+      "promotion_type_display": "Chỗ ở",
+      "image": null,
+      "created_at": "2026-11-29T14:20:29.012700Z",
+      "room_promotions": []
+     },
+     {
+      "id": 2,
+      "title": "B flight",
+      "description": null,
+      "discount_percent": 10.0,
+      "discount_amount": 0.0,
+      "start_date": "2026-11-28T14:20:29.012700Z",
+      "end_date": "2026-12-29T14:20:29.012700Z",
+      "is_active": true,
+      "promotion_type": 2,
+      "promotion_type_display": "Chuyến bay",
+      "image": null,
+      "created_at": "2026-11-29T14:20:29.013700Z",
+      "flight_promotions": []
+     }
+    ]
+   }
+  }
+ ],
+ "UT-PRM-35": [
+  {
+   "request": "GET /api/promotions/?sort=title-desc",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched promotions successfully!",
+    "meta": {
+     "totalItems": 3,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 3,
+      "title": "C expired",
+      "description": null,
+      "discount_percent": 10.0,
+      "discount_amount": 0.0,
+      "start_date": "2026-11-09T14:20:29.058732Z",
+      "end_date": "2026-11-19T14:20:29.058732Z",
+      "is_active": true,
+      "promotion_type": 1,
+      "promotion_type_display": "Chỗ ở",
+      "image": null,
+      "created_at": "2026-11-29T14:20:29.058732Z",
+      "room_promotions": []
+     },
+     {
+      "id": 2,
+      "title": "B flight",
+      "description": null,
+      "discount_percent": 10.0,
+      "discount_amount": 0.0,
+      "start_date": "2026-11-28T14:20:29.058732Z",
+      "end_date": "2026-12-29T14:20:29.058732Z",
+      "is_active": true,
+      "promotion_type": 2,
+      "promotion_type_display": "Chuyến bay",
+      "image": null,
+      "created_at": "2026-11-29T14:20:29.058732Z",
+      "flight_promotions": []
+     },
+     {
+      "id": 1,
+      "title": "A hotel",
+      "description": null,
+      "discount_percent": 10.0,
+      "discount_amount": 0.0,
+      "start_date": "2026-11-28T14:20:29.058732Z",
+      "end_date": "2026-12-29T14:20:29.058732Z",
+      "is_active": true,
+      "promotion_type": 1,
+      "promotion_type_display": "Chỗ ở",
+      "image": null,
+      "created_at": "2026-11-29T14:20:29.058732Z",
+      "room_promotions": []
+     }
+    ]
+   }
+  }
+ ],
+ "UT-PRM-36": [
+  {
+   "request": "GET /api/promotions/?sort=hacker-desc",
+   "status": 500,
+   "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  }
+ ],
+ "UT-PRM-37": [
+  {
+   "request": "GET /api/promotions/999999/",
+   "status": 404,
+   "body": {
+    "detail": "No Promotion matches the given query."
+   }
+  }
+ ],
+ "UT-PRM-38": [
+  {
+   "request": "PATCH /api/promotions/promotions/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Promotion updated successfully",
+    "data": {
+     "id": 1,
+     "title": "Mới",
+     "description": null,
+     "discount_percent": 10.0,
+     "discount_amount": 0.0,
+     "start_date": "2026-11-28T14:20:29.390810Z",
+     "end_date": "2026-12-29T14:20:29.390810Z",
+     "is_active": true,
+     "promotion_type": 1,
+     "image": null,
+     "created_at": "2026-11-29T14:20:29.392365Z"
+    }
+   }
+  }
+ ],
+ "UT-PRM-39": [
+  {
+   "request": "PATCH /api/promotions/promotions/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Promotion updated successfully",
+    "data": {
+     "id": 1,
+     "title": "Hack",
+     "description": null,
+     "discount_percent": 10.0,
+     "discount_amount": 0.0,
+     "start_date": "2026-11-28T14:20:29.598625Z",
+     "end_date": "2026-12-29T14:20:29.598625Z",
+     "is_active": true,
+     "promotion_type": 1,
+     "image": null,
+     "created_at": "2026-11-29T14:20:29.598625Z"
+    }
+   }
+  }
+ ],
+ "UT-PRM-40": [
+  {
+   "request": "PATCH /api/promotions/promotions/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Promotion updated successfully",
+    "data": {
+     "id": 1,
+     "title": "Khuyến mãi UT",
+     "description": null,
+     "discount_percent": 10.0,
+     "discount_amount": 0.0,
+     "start_date": "2026-11-28T14:20:29.835278Z",
+     "end_date": "2026-11-24T14:19:39.049596Z",
+     "is_active": true,
+     "promotion_type": 1,
+     "image": null,
+     "created_at": "2026-11-29T14:20:29.835278Z"
+    }
+   }
+  }
+ ],
+ "UT-PRM-41": [
+  {
+   "request": "DELETE /api/promotions/promotions/1/delete/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Promotion deleted successfully",
+    "data": {}
+   }
+  }
+ ],
+ "UT-PRM-42": [
+  {
+   "request": "DELETE /api/promotions/promotions/1/delete/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Promotion deleted successfully",
+    "data": {}
+   }
+  }
+ ],
+ "UT-PRM-43": [
+  {
+   "request": "POST /api/promotions/room-promotions/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room promotion created successfully",
+    "data": {
+     "id": 1,
+     "promotion": 1,
+     "room": 1,
+     "discount_percent": 15.0,
+     "discount_amount": 0.0,
+     "created_at": "2026-11-29T14:20:30.484540Z",
+     "updated_at": "2026-11-29T14:20:30.484540Z"
+    }
+   }
+  }
+ ],
+ "UT-PRM-44": [
+  {
+   "request": "POST /api/promotions/room-promotions/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room promotion created successfully",
+    "data": {
+     "id": 1,
+     "promotion": 1,
+     "room": 1,
+     "discount_percent": 15.0,
+     "discount_amount": 0.0,
+     "created_at": "2026-11-29T14:20:30.684956Z",
+     "updated_at": "2026-11-29T14:20:30.684956Z"
+    }
+   }
+  },
+  {
+   "request": "POST /api/promotions/room-promotions/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room promotion created successfully",
+    "data": {
+     "id": 2,
+     "promotion": 1,
+     "room": 1,
+     "discount_percent": 15.0,
+     "discount_amount": 0.0,
+     "created_at": "2026-11-29T14:20:30.688956Z",
+     "updated_at": "2026-11-29T14:20:30.688956Z"
+    }
+   }
+  }
+ ],
+ "UT-PRM-45": [
+  {
+   "request": "POST /api/promotions/room-promotions/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room promotion created successfully",
+    "data": {
+     "id": 1,
+     "promotion": 1,
+     "room": 1,
+     "discount_percent": 15.0,
+     "discount_amount": 0.0,
+     "created_at": "2026-11-29T14:20:30.907942Z",
+     "updated_at": "2026-11-29T14:20:30.907942Z"
+    }
+   }
+  }
+ ],
+ "UT-PRM-46": [],
+ "UT-PRM-47": [],
+ "UT-PRM-48": [],
+ "UT-PRM-49": [],
+ "UT-PRM-50": [],
+ "test_ut_rev_01_model_resolves_hotel": [],
+ "test_ut_rev_02_serializer_representation": [],
+ "test_ut_rev_03_customer_creates_review": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:33.529600Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 5,
+     "comment": "Clean room",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:33.692798Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 5.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 3.0,
+      "created_at": "2026-11-29T14:20:33.856436Z",
+      "updated_at": "2026-11-29T14:20:33.856436Z"
+     },
+     "created_at": "2026-11-29T14:20:33.862008Z"
+    }
+   }
+  }
+ ],
+ "test_ut_rev_04_guest_cannot_create": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 401,
+   "body": {
+    "detail": "Authentication credentials were not provided."
+   }
+  }
+ ],
+ "UT-REV-05": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:34.125250Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 0,
+     "comment": "Clean room",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:34.285805Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 0.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 0.0,
+      "created_at": "2026-11-29T14:20:34.448403Z",
+      "updated_at": "2026-11-29T14:20:34.448403Z"
+     },
+     "created_at": "2026-11-29T14:20:34.452403Z"
+    }
+   }
+  }
+ ],
+ "UT-REV-06": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:34.509494Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 6,
+     "comment": "Clean room",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:34.669604Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 6.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 3.5999999999999996,
+      "created_at": "2026-11-29T14:20:34.827745Z",
+      "updated_at": "2026-11-29T14:20:34.827745Z"
+     },
+     "created_at": "2026-11-29T14:20:34.831748Z"
+    }
+   }
+  }
+ ],
+ "UT-REV-07": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:34.890751Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 5,
+     "comment": "",
+     "sentiment": null,
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:35.051083Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 5.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 3.0,
+      "created_at": "2026-11-29T14:20:35.215720Z",
+      "updated_at": "2026-11-29T14:20:35.215720Z"
+     },
+     "created_at": "2026-11-29T14:20:35.219720Z"
+    }
+   }
+  }
+ ],
+ "UT-REV-08": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:35.279069Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 5,
+     "comment": "",
+     "sentiment": null,
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:35.439923Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 5.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 0,
+      "total_weighted_score": 3.0,
+      "created_at": "2026-11-29T14:20:35.608786Z",
+      "updated_at": "2026-11-29T14:20:35.608786Z"
+     },
+     "created_at": "2026-11-29T14:20:35.613786Z"
+    }
+   }
+  }
+ ],
+ "test_ut_rev_09_author_edits_same_row": [
+  {
+   "request": "PATCH /api/reviews/reviews/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review updated successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:35.677296Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 5,
+     "comment": "Edited",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:35.844655Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 5.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 3.0,
+      "created_at": "2026-11-29T14:20:36.005288Z",
+      "updated_at": "2026-11-29T14:20:36.005288Z"
+     },
+     "created_at": "2026-11-29T14:20:36.005288Z"
+    }
+   }
+  }
+ ],
+ "test_ut_rev_10_other_user_cannot_edit": [
+  {
+   "request": "PATCH /api/reviews/reviews/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review updated successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 2,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:36.244819Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 4,
+     "comment": "Unauthorized edit",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 1,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:36.071716Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 4.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 2.4,
+      "created_at": "2026-11-29T14:20:36.404327Z",
+      "updated_at": "2026-11-29T14:20:36.404327Z"
+     },
+     "created_at": "2026-11-29T14:20:36.404327Z"
+    }
+   }
+  }
+ ],
+ "test_ut_rev_11_author_deletes_last_review": [
+  {
+   "request": "DELETE /api/reviews/reviews/1/delete/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review deleted successfully",
+    "data": {}
+   }
+  }
+ ],
+ "test_ut_rev_12_other_user_cannot_delete": [
+  {
+   "request": "DELETE /api/reviews/reviews/1/delete/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review deleted successfully",
+    "data": {}
+   }
+  }
+ ],
+ "UT-REV-13": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:37.216998Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 5,
+     "comment": "Phòng đẹp 🌊",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:37.375925Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 5.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 3.0,
+      "created_at": "2026-11-29T14:20:37.536856Z",
+      "updated_at": "2026-11-29T14:20:37.536856Z"
+     },
+     "created_at": "2026-11-29T14:20:37.541858Z"
+    }
+   }
+  }
+ ],
+ "UT-REV-14": [
+  {
+   "request": "POST /api/reviews/reviews/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Review created successfully",
+    "data": {
+     "id": 1,
+     "user": {
+      "id": 1,
+      "username": "customer_ut",
+      "email": "customer@ut.local",
+      "first_name": "",
+      "last_name": "",
+      "birthday": null,
+      "phone_number": null,
+      "gender": null,
+      "role": "customer",
+      "avatar": null,
+      "is_active": true,
+      "date_joined": "2026-11-29T14:20:37.596748Z",
+      "hotel": null,
+      "manager": null,
+      "hotel_staffs": [],
+      "airline": null,
+      "flight_operation_manager": null,
+      "flight_staffs": [],
+      "driver_status": "idle",
+      "driver_area": null,
+      "chat_id": null
+     },
+     "service_type": 1,
+     "service_type_name": "Hotel",
+     "service_ref_id": 1,
+     "rating": 5,
+     "comment": "<script>alert('x')</script>",
+     "sentiment": "neutral",
+     "confidence": 0.0,
+     "hotel_detail": {
+      "id": 1,
+      "images": [],
+      "city": {
+       "id": 1,
+       "name": "Đà Nẵng",
+       "description": null,
+       "image": null,
+       "country": 1,
+       "image_handbook": null
+      },
+      "owner": {
+       "id": 2,
+       "username": "owner_ut",
+       "email": "owner@ut.local",
+       "first_name": "",
+       "last_name": "",
+       "birthday": null,
+       "phone_number": null,
+       "gender": null,
+       "role": "owner",
+       "avatar": null,
+       "is_active": true,
+       "date_joined": "2026-11-29T14:20:37.758972Z",
+       "hotel": null,
+       "manager": null,
+       "hotel_staffs": [],
+       "airline": null,
+       "flight_operation_manager": null,
+       "flight_staffs": [],
+       "driver_status": "idle",
+       "driver_area": null,
+       "chat_id": null
+      },
+      "city_id": 1,
+      "min_price": "0.00",
+      "name": "Khách sạn Biển Xanh",
+      "description": "",
+      "lat": null,
+      "lng": null,
+      "location": null,
+      "nearbyLocation": null,
+      "mostFeature": null,
+      "facilities": null,
+      "withUs": null,
+      "usefulInformation": null,
+      "amenitiesAndFacilities": null,
+      "locationInfo": null,
+      "regulation": "",
+      "avg_star": 5.0,
+      "review_count": 1,
+      "best_comment": null,
+      "total_click": 0,
+      "total_positive": 0,
+      "total_negative": 0,
+      "total_neutral": 1,
+      "total_weighted_score": 3.0,
+      "created_at": "2026-11-29T14:20:37.933794Z",
+      "updated_at": "2026-11-29T14:20:37.933794Z"
+     },
+     "created_at": "2026-11-29T14:20:37.937793Z"
+    }
+   }
+  }
+ ],
+ "test_ut_rom_01_zero_inventory_marks_room_unavailable": [],
+ "test_ut_rom_02_expired_room_marks_room_unavailable": [],
+ "test_ut_rom_03_decrease_inventory_never_negative": [],
+ "test_ut_rom_04_booking_price_is_nights_x_price_x_rooms": [],
+ "test_ut_rom_05_active_percent_promotion_applied": [],
+ "test_ut_rom_06_expired_promotion_not_applied": [],
+ "test_ut_rom_07_checkout_before_checkin_rejected": [],
+ "test_ut_rom_08_zero_guests_rejected": [],
+ "test_ut_rom_09_negative_price_room_rejected": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room created successfully",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "Âm giá",
+     "price_per_night": -500000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 1,
+     "children_capacity": 0,
+     "total_rooms": 1,
+     "available_rooms": 1,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:40.334841Z",
+     "updated_at": "2026-11-29T14:20:40.334841Z"
+    }
+   }
+  }
+ ],
+ "test_ut_rom_10_anonymous_cannot_delete_room": [
+  {
+   "request": "DELETE /api/rooms/rooms/1/delete/",
+   "status": 204,
+   "body": null
+  }
+ ],
+ "UT-ROM-11": [],
+ "UT-ROM-12": [],
+ "UT-ROM-13": [],
+ "UT-ROM-14": [],
+ "UT-ROM-15": [],
+ "UT-ROM-16": [],
+ "UT-ROM-17": [],
+ "UT-ROM-18": [],
+ "UT-ROM-19": [],
+ "UT-ROM-20": [],
+ "UT-ROM-21": [],
+ "UT-ROM-22": [],
+ "UT-ROM-23": [],
+ "UT-ROM-24": [],
+ "UT-ROM-25": [],
+ "UT-ROM-26": [],
+ "UT-ROM-27": [],
+ "UT-ROM-28": [],
+ "UT-ROM-29": [],
+ "UT-ROM-30": [],
+ "UT-ROM-31": [],
+ "UT-ROM-32": [],
+ "UT-ROM-33": [],
+ "UT-ROM-34": [],
+ "UT-ROM-35": [],
+ "UT-ROM-36": [],
+ "UT-ROM-37": [],
+ "UT-ROM-38": [],
+ "UT-ROM-39": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to create room",
+    "data": {
+     "room_type": [
+      "This field is required."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-ROM-40": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to create room",
+    "data": {
+     "hotel": [
+      "Invalid pk \"999999\" - object does not exist."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-ROM-41": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 400,
+   "body": {
+    "isSuccess": false,
+    "message": "Failed to create room",
+    "data": {
+     "price_per_night": [
+      "A valid number is required."
+     ]
+    }
+   }
+  }
+ ],
+ "UT-ROM-42": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room created successfully",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "UT Room",
+     "price_per_night": 900000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 0,
+     "children_capacity": 0,
+     "total_rooms": 3,
+     "available_rooms": 3,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:48.886623Z",
+     "updated_at": "2026-11-29T14:20:48.886623Z"
+    }
+   }
+  }
+ ],
+ "UT-ROM-43": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room created successfully",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "UT Room",
+     "price_per_night": 900000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 2,
+     "children_capacity": 0,
+     "total_rooms": 2,
+     "available_rooms": 5,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:49.103399Z",
+     "updated_at": "2026-11-29T14:20:49.103399Z"
+    }
+   }
+  }
+ ],
+ "UT-ROM-44": [
+  {
+   "request": "POST /api/rooms/rooms/create/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room created successfully",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "UT Room",
+     "price_per_night": 900000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 2,
+     "children_capacity": 0,
+     "total_rooms": 3,
+     "available_rooms": 3,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:49.320529Z",
+     "updated_at": "2026-11-29T14:20:49.320529Z"
+    }
+   }
+  }
+ ],
+ "UT-ROM-45": [
+  {
+   "request": "PATCH /api/rooms/rooms/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room updated successfully",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "Deluxe",
+     "price_per_night": 1000000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 2,
+     "children_capacity": 1,
+     "total_rooms": 5,
+     "available_rooms": 5,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:49.536476Z",
+     "updated_at": "2026-11-29T14:20:49.542476Z"
+    }
+   }
+  }
+ ],
+ "UT-ROM-46": [
+  {
+   "request": "PATCH /api/rooms/rooms/1/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room updated successfully",
+    "data": {
+     "id": 1,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "Suite",
+     "price_per_night": 1000000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 2,
+     "children_capacity": 1,
+     "total_rooms": 5,
+     "available_rooms": 5,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:49.751450Z",
+     "updated_at": "2026-11-29T14:20:49.757449Z"
+    }
+   }
+  }
+ ],
+ "UT-ROM-47": [
+  {
+   "request": "PATCH /api/rooms/rooms/2/update/",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Room updated successfully",
+    "data": {
+     "id": 2,
+     "hotel": 1,
+     "promotion": null,
+     "has_promotion": false,
+     "room_type": "B",
+     "price_per_night": 500000.0,
+     "stay_type": "overnight",
+     "price_per_day": 0.0,
+     "dayuse_duration_hours": 0,
+     "adults_capacity": 2,
+     "children_capacity": 1,
+     "total_rooms": 5,
+     "available_rooms": 5,
+     "start_date": "2026-11-29",
+     "end_date": "2027-11-29",
+     "beds": 1,
+     "area_m2": null,
+     "available": true,
+     "description": "",
+     "created_at": "2026-11-29T14:20:49.982140Z",
+     "updated_at": "2026-11-29T14:20:49.987139Z"
+    }
+   }
+  }
+ ],
+ "UT-ROM-48": [
+  {
+   "request": "GET /api/rooms/rooms/?hotel_id=1",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all rooms successfully!",
+    "meta": {
+     "totalItems": 1,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 1000000.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Open",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 5,
+      "available_rooms": 5,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": true,
+      "description": "",
+      "created_at": "2026-11-29T14:20:50.202216Z",
+      "updated_at": "2026-11-29T14:20:50.202216Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-ROM-49": [
+  {
+   "request": "GET /api/rooms/rooms-admin/?hotel_id=1",
+   "status": 200,
+   "body": {
+    "isSuccess": true,
+    "message": "Fetched all rooms successfully!",
+    "meta": {
+     "totalItems": 2,
+     "currentPage": 1,
+     "itemsPerPage": 10,
+     "totalPages": 1
+    },
+    "data": [
+     {
+      "id": 1,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 1000000.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Open",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 5,
+      "available_rooms": 5,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": true,
+      "description": "",
+      "created_at": "2026-11-29T14:20:50.411757Z",
+      "updated_at": "2026-11-29T14:20:50.411757Z"
+     },
+     {
+      "id": 2,
+      "hotel": {
+       "id": 1,
+       "name": "Khách sạn Biển Xanh",
+       "thumbnail": null,
+       "min_price": 1000000.0,
+       "location": null,
+       "avg_star": 4.5,
+       "review_count": 0,
+       "city": 1
+      },
+      "images": [],
+      "promotion": null,
+      "has_promotion": false,
+      "room_type": "Sold out",
+      "price_per_night": 1000000.0,
+      "stay_type": "overnight",
+      "price_per_day": 0.0,
+      "dayuse_duration_hours": 0,
+      "adults_capacity": 2,
+      "children_capacity": 1,
+      "total_rooms": 5,
+      "available_rooms": 0,
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "beds": 1,
+      "area_m2": null,
+      "available": false,
+      "description": "",
+      "created_at": "2026-11-29T14:20:50.412757Z",
+      "updated_at": "2026-11-29T14:20:50.412757Z"
+     }
+    ]
+   }
+  }
+ ],
+ "UT-ROM-50": [
+  {
+   "request": "GET /api/rooms/rooms/999999/",
+   "status": 400,
+   "body": {
+    "error": "No Room matches the given query."
    }
   }
  ]

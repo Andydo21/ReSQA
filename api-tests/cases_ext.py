@@ -355,6 +355,47 @@ add("API-BKG-50", M, "Booking codes are unique", "Uniqueness",
     [CREATE_BOOKING, CREATE_BOOKING, CREATE_BOOKING],
     "SELECT COUNT(DISTINCT booking_code) AS n FROM bookings_booking", count_is(3), "3 bookings, 3 distinct codes")
 
+# ---- rebook (POST /bookings/{id}/rebook/): only a CANCELLED booking can be rebooked
+CANCEL = req("Precondition - cancel booking", "POST", f"{H}/bookings/{{{{booking_id}}}}/cancel/", "customer", tests=st(200))
+
+
+def rebook(auth="customer", body=None, code=201, bid="{{booking_id}}"):
+    return req("POST rebook", "POST", f"{H}/bookings/{bid}/rebook/", auth, body, st(code),
+               setvars="pm.collectionVariables.set('new_booking_id', res.new_booking_id || 0);" if code == 201 else None)
+
+
+add("API-BKG-51", M, "Rebook a cancelled booking", "State transition (CANCELLED -> REBOOKED) + CheckDB",
+    [CREATE_BOOKING, CANCEL, rebook()],
+    "SELECT (SELECT status FROM bookings_booking WHERE id={{booking_id}}) AS old_status, "
+    "(SELECT status FROM bookings_booking WHERE id={{new_booking_id}}) AS new_status, "
+    "(SELECT COUNT(*) FROM bookings_guestinfo WHERE booking_id={{new_booking_id}}) AS guests, "
+    "(SELECT COUNT(*) FROM rooms_roombookingdetail WHERE booking_id={{new_booking_id}}) AS details",
+    "pm.test('old REBOOKED, new PENDING with guest + room detail', () => {pm.expect(rows[0].old_status).to.eql(5);"
+    "pm.expect(rows[0].new_status).to.eql(1); pm.expect(rows[0].guests).to.eql(1); pm.expect(rows[0].details).to.eql(1);});",
+    "HTTP 201; old booking REBOOKED (5); new booking PENDING (1) with copied guest info and 1 room detail")
+add("API-BKG-52", M, "Rebook a booking that is not cancelled", "State transition (invalid: PENDING)",
+    [CREATE_BOOKING, rebook(code=400)],
+    "SELECT COUNT(*) AS n FROM bookings_booking", count_is(1, "bookings"),
+    "HTTP 400 'Chỉ có thể đặt lại từ booking đã hủy'; no new booking row")
+add("API-BKG-53", M, "Rebook a booking that does not exist", "Negative (invalid id)",
+    [rebook(code=404, bid="999999")],
+    "SELECT COUNT(*) AS n FROM bookings_booking", count_is(0, "bookings"), "HTTP 404; no booking row")
+add("API-BKG-54", M, "Rebook with a different number of rooms", "EP (num_rooms override) + CheckDB",
+    [CREATE_BOOKING, CANCEL, rebook(body={"num_rooms": 2})],
+    "SELECT room_count AS n FROM rooms_roombookingdetail WHERE booking_id={{new_booking_id}}", count_is(2, "room_count"),
+    "HTTP 201; the new room detail has room_count = 2")
+add("API-BKG-55", M, "Rebook the same cancelled booking twice", "State transition (REBOOKED cannot be rebooked)",
+    [CREATE_BOOKING, CANCEL, rebook(), rebook(code=400)],
+    "SELECT COUNT(*) AS n FROM bookings_booking", count_is(2, "bookings"),
+    "Second call HTTP 400; only 1 new booking (2 rows in total)")
+add("API-BKG-56", M, "Anonymous user rebooks someone's cancelled booking", "Negative (security)",
+    [CREATE_BOOKING, CANCEL, rebook(auth=None, code=401)],
+    "SELECT COUNT(*) AS n FROM bookings_booking", count_is(1, "bookings"), "HTTP 401; no new booking row")
+add("API-BKG-57", M, "Rebook more rooms than are in stock", "BVA (num_rooms > available)",
+    [CREATE_BOOKING, CANCEL, rebook(body={"num_rooms": 11}, code=400)],
+    "SELECT COUNT(*) AS n FROM bookings_booking", count_is(1, "bookings"),
+    "HTTP 400 (only 9 rooms left); no new booking row")
+
 # ====================================================================== PROMOTIONS 11-50
 M = "Promotions"
 for i, (q, sql) in enumerate([("pageSize=1", "1=1"), ("promotion_type=1", "promotion_type=1"),

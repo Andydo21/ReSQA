@@ -12,8 +12,9 @@ from pathlib import Path
 from cases import CASES as BASE
 from cases_ext import EXT
 from cases_auth import AUTH
+from cases_reviews import REVIEWS
 
-CASES = sorted(BASE + EXT + AUTH, key=lambda c: (c['module'], c['id']))
+CASES = sorted(BASE + EXT + AUTH + REVIEWS, key=lambda c: (c['module'], c['id']))
 
 PARSE = "const res = (() => { try { return pm.response.json(); } catch (e) { return {}; } })();\n"
 

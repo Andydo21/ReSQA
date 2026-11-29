@@ -1,0 +1,3178 @@
+{
+ "test_ut_aut_01_register_valid_customer": [
+  {
+   "assert": "response.status_code == 200 and response.data[\"isSuccess\"] is True",
+   "values": "(200 == 200 and True is True)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "user.role == \"customer\" and user.password != \"Pass@123\" and user.check_password(\"Pass@123\")",
+   "values": "('customer' == 'customer'\n  \n    customer and 'pbkdf2_sha256$600000$vKG6k78E81GTNEzeH6SSTh$5kud9/h2xZSUJ7PmEHj26PlihdwoQQBViVz3wcaA/iE=' != 'Pass@123' and True)\n +  where 'pbkdf2_sha256$600000$vKG6k78E81GTNEzeH6SSTh$5kud9/h2xZSUJ7PmEHj26PlihdwoQQBViVz3wcaA/iE=' = <CustomUser: newuser_ut>.password\n +  and   True = check_password('Pass@123')\n +    where check_password = <CustomUser: newuser_ut>.check_password"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_02_register_without_optional_phone": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_03_register_duplicate_username_rejected": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_04_login_returns_tokens_of_the_user": [
+  {
+   "assert": "response.status_code == 200 and response.data[\"isSuccess\"] is True",
+   "values": "(200 == 200 and True is True)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "int(access[\"user_id\"]) == customer.id  # CheckDB: token belongs to the DB user",
+   "values": "1 == 1\n +  where 1 = int(1)\n +  and   1 = <CustomUser: customer_ut>.id"
+  },
+  {
+   "assert": "RefreshToken(response.data[\"data\"][\"refresh\"])[\"user_id\"] == access[\"user_id\"]",
+   "values": "1 == 1"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_05_login_wrong_password_unauthorized": [
+  {
+   "assert": "response.data[\"isSuccess\"] is False and not response.data[\"data\"]",
+   "values": "(False is False and not {})"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_06_refresh_returns_new_access_token": [
+  {
+   "assert": "response.status_code == 200 and response.data[\"isSuccess\"] is True",
+   "values": "(200 == 200 and True is True)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "int(AccessToken(response.data[\"data\"][\"access\"])[\"user_id\"]) == customer.id",
+   "values": "1 == 1\n +  where 1 = int(1)\n +  and   1 = <CustomUser: customer_ut>.id"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_07_logout_blacklists_refresh_token": [
+  {
+   "assert": "response.status_code == 200 and response.data[\"isSuccess\"] is True",
+   "values": "(200 == 200 and True is True)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.filter(token__jti=refresh[\"jti\"]).exists()  # CheckDB",
+   "values": "True\n +  where True = exists()\n +    where exists = <QuerySet [<BlacklistedToken: Blacklisted token for customer_ut>]>.exists\n +      where <QuerySet [<BlacklistedToken: Blacklisted token for customer_ut>]> = filter(token__jti='21386a5a68d74230826a51b31a61ea9e')\n +        where filter = <django.db.models.manager.Manager object at 0x000002460C645540>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460C645540> = BlacklistedToken.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_08_refresh_after_logout_rejected": [
+  {
+   "assert": "response.status_code == 400 and response.data[\"isSuccess\"] is False",
+   "values": "(400 == 400 and False is False)\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "\"blacklisted\" in response.data[\"message\"]",
+   "values": "'blacklisted' in 'Invalid refresh token: Token is blacklisted'"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_09_profile_returns_current_user": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "response.data[\"data\"][\"id\"] == customer.id and response.data[\"data\"][\"username\"] == \"customer_ut\"",
+   "values": "(1 == 1 and 'customer_ut' == 'customer_ut'\n +  where 1 = <CustomUser: customer_ut>.id\n  \n    customer_ut)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_aut_10_customer_cannot_promote_self_to_admin": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-11": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-12": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-13": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-14": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-15": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "rows.exists() == created",
+   "values": "True == True\n +  where True = exists()\n +    where exists = <QuerySet [<CustomUser: newuser_ut>]>.exists"
+  },
+  {
+   "assert": "user.role == \"customer\" and user.check_password(body[\"password\"])",
+   "values": "('customer' == 'customer'\n  \n    customer and True)\n +  where True = check_password('Pass@123')\n +    where check_password = <CustomUser: newuser_ut>.check_password"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-16": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-17": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "rows.exists() == created",
+   "values": "True == True\n +  where True = exists()\n +    where exists = <QuerySet [<CustomUser: newuser_ut>]>.exists"
+  },
+  {
+   "assert": "user.role == \"customer\" and user.check_password(body[\"password\"])",
+   "values": "('customer' == 'customer'\n  \n    customer and True)\n +  where True = check_password('Pass@123')\n +    where check_password = <CustomUser: newuser_ut>.check_password"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-18": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-19": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-20": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-21": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-22": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-23": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-24": [
+  {
+   "assert": "response.data[\"isSuccess\"] is ok",
+   "values": "True is True"
+  },
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "int(RefreshToken(response.data[\"data\"][\"refresh\"])[\"user_id\"]) == admin.id  # CheckDB",
+   "values": "1 == 1\n +  where 1 = int(1)\n +  and   1 = <CustomUser: admin_ut>.id"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-25": [
+  {
+   "assert": "response.data[\"isSuccess\"] is ok",
+   "values": "False is False"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-26": [
+  {
+   "assert": "response.data[\"isSuccess\"] is ok",
+   "values": "False is False"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-27": [
+  {
+   "assert": "response.data[\"isSuccess\"] is ok",
+   "values": "False is False"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-28": [
+  {
+   "assert": "response.data[\"isSuccess\"] is ok",
+   "values": "False is False"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-29": [
+  {
+   "assert": "response.data[\"isSuccess\"] is ok",
+   "values": "False is False"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-30": [
+  {
+   "assert": "User.objects.get(pk=admin.pk).is_active is False  # CheckDB",
+   "values": "False is False\n +  where False = <CustomUser: admin_ut>.is_active\n +    where <CustomUser: admin_ut> = get(pk=1)\n +      where get = <django.contrib.auth.models.UserManager object at 0x00000246097A2230>.get\n +        where <django.contrib.auth.models.UserManager object at 0x00000246097A2230> = User.objects\n +      and   1 = <CustomUser: admin_ut>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-31": [
+  {
+   "assert": "response.status_code == 400 and response.data[\"isSuccess\"] is False",
+   "values": "(400 == 400 and False is False)\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.count() == 0  # CheckDB: nothing blacklisted",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C645540>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C645540> = <class 'rest_framework_simplejwt.token_blacklist.models.BlacklistedToken'>.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-32": [
+  {
+   "assert": "response.status_code == 400 and response.data[\"isSuccess\"] is False",
+   "values": "(400 == 400 and False is False)\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.count() == 0  # CheckDB: nothing blacklisted",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C645540>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C645540> = <class 'rest_framework_simplejwt.token_blacklist.models.BlacklistedToken'>.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-33": [
+  {
+   "assert": "response.status_code == 400 and response.data[\"isSuccess\"] is False",
+   "values": "(400 == 400 and False is False)\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.count() == 0  # CheckDB: nothing blacklisted",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C645540>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C645540> = <class 'rest_framework_simplejwt.token_blacklist.models.BlacklistedToken'>.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-34": [
+  {
+   "assert": "response.status_code == 400 and response.data[\"isSuccess\"] is False",
+   "values": "(400 == 400 and False is False)\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.count() == 0  # CheckDB: nothing blacklisted",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C645540>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C645540> = <class 'rest_framework_simplejwt.token_blacklist.models.BlacklistedToken'>.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-35": [
+  {
+   "assert": "response.status_code == 400 and response.data[\"isSuccess\"] is False",
+   "values": "(400 == 400 and False is False)\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.count() == 0  # CheckDB: nothing blacklisted",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C645540>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C645540> = <class 'rest_framework_simplejwt.token_blacklist.models.BlacklistedToken'>.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-36": [
+  {
+   "assert": "first.status_code == 200 and second.status_code == 400",
+   "values": "(200 == 200 and 400 == 400)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code\n +  and   400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "BlacklistedToken.objects.count() == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C645540>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C645540> = <class 'rest_framework_simplejwt.token_blacklist.models.BlacklistedToken'>.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-37": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "response.data[\"meta\"][\"totalItems\"] == User.objects.count()  # CheckDB",
+   "values": "2 == 2\n +  where 2 = count()\n +    where count = <django.contrib.auth.models.UserManager object at 0x00000246097A2230>.count\n +      where <django.contrib.auth.models.UserManager object at 0x00000246097A2230> = User.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-38": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "names == [\"customer_ut\"]",
+   "values": "['customer_ut'] == ['customer_ut']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-39": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "names == sorted(User.objects.values_list(\"username\", flat=True))  # CheckDB",
+   "values": "['admin_ut', 'customer_ut'] == ['admin_ut', 'customer_ut']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-40": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-41": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-42": [
+  {
+   "assert": "client().get(\"/api/accounts/users/\").status_code == 401",
+   "values": "401 == 401\n +  where 401 = <Response status_code=401, \"application/json\">.status_code\n +    where <Response status_code=401, \"application/json\"> = get('/api/accounts/users/')\n +      where get = <rest_framework.test.APIClient object at 0x000002460C7DB4C0>.get\n +        where <rest_framework.test.APIClient object at 0x000002460C7DB4C0> = client()"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-43": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "response.data[\"data\"][\"email\"] == User.objects.get(pk=pk).email  # CheckDB",
+   "values": "'customer@ut.local' == 'customer@ut.local'\n  \n    customer@ut.local"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-44": [
+  {
+   "assert": "response.status_code == status",
+   "values": "404 == 404\n +  where 404 = <Response status_code=404, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-45": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "rows.exists() == (status == 200)",
+   "values": "True == (200 == 200)\n +  where True = exists()\n +    where exists = <QuerySet [<CustomUser: staff_ut>]>.exists"
+  },
+  {
+   "assert": "rows.get().check_password(\"Pass@123\")",
+   "values": "True\n +  where True = check_password('Pass@123')\n +    where check_password = <CustomUser: staff_ut>.check_password\n +      where <CustomUser: staff_ut> = get()\n +        where get = <QuerySet [<CustomUser: staff_ut>]>.get"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-46": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-47": [
+  {
+   "assert": "response.status_code == 200 and target.check_password(\"New@456\")",
+   "values": "(200 == 200 and True)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code\n +  and   True = check_password('New@456')\n +    where check_password = <CustomUser: customer_ut>.check_password"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-48": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-49": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "target.is_active is (status != 200)",
+   "values": "False is (200 != 200)\n +  where False = <CustomUser: customer_ut>.is_active"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-AUT-50": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_01_booking_code_generated_and_unique": [
+  {
+   "assert": "all(re.fullmatch(r\"AGD[0-9A-F]{6}\", code) for code in codes)",
+   "values": "True\n +  where True = all(<generator object test_ut_bkg_01_booking_code_generated_and_unique.<locals>.<genexpr> at 0x000002460E497CA0>)"
+  },
+  {
+   "assert": "first.booking_code != second.booking_code",
+   "values": "'AGDB72C8E' != 'AGDFAED29'\n +  where 'AGDB72C8E' = <Booking: Booking AGDB72C8E - 1>.booking_code\n +  and   'AGDFAED29' = <Booking: Booking AGDFAED29 - 1>.booking_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_02_create_hotel_booking_via_api": [
+  {
+   "assert": "response.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.final_price == 2_000_000",
+   "values": "2000000.0 == 2000000\n +  where 2000000.0 = <Booking: Booking AGD96F580 - 1>.final_price"
+  },
+  {
+   "assert": "booking.guest_info.email == \"a@ut.local\"",
+   "values": "'a@ut.local' == 'a@ut.local'\n  \n    a@ut.local"
+  },
+  {
+   "assert": "booking.service_ref_ids == [booking.hotel_detail.id]",
+   "values": "[1] == [1]\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "Room.objects.get(pk=room.pk).available_rooms == 4",
+   "values": "4 == 4\n +  where 4 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_03_rejected_booking_leaves_no_orphan_row": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates": [
+  {
+   "assert": "first.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_05_refund_without_policy_is_full_amount": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(booking) == 1_500_000",
+   "values": "1500000 == 1500000\n +  where 1500000 = calculate_refund_amount(<Booking: Booking AGD66E726 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460C89E740>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460C89E740> = BookingViewSet()"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_06_partial_refund_percentage": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(booking) == 600_000",
+   "values": "600000.0 == 600000\n +  where 600000.0 = calculate_refund_amount(<Booking: Booking AGD529FF4 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460C90A6B0>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460C90A6B0> = BookingViewSet()"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_07_cancel_paid_booking_full_refund": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == BookingStatus.CANCELLED",
+   "values": "3 == BookingStatus.CANCELLED\n +  where 3 = <Booking: Booking AGD664590 - 1>.status\n +  and   BookingStatus.CANCELLED = BookingStatus.CANCELLED"
+  },
+  {
+   "assert": "booking.payment_status == PaymentStatus.REFUNDED",
+   "values": "7 == PaymentStatus.REFUNDED\n +  where 7 = <Booking: Booking AGD664590 - 1>.payment_status\n +  and   PaymentStatus.REFUNDED = PaymentStatus.REFUNDED"
+  },
+  {
+   "assert": "booking.refund_amount == 1_000_000",
+   "values": "1000000.0 == 1000000\n +  where 1000000.0 = <Booking: Booking AGD664590 - 1>.refund_amount"
+  },
+  {
+   "assert": "int(payment.status) == PaymentStatus.REFUNDED",
+   "values": "7 == PaymentStatus.REFUNDED\n +  where 7 = int('7')\n +    where '7' = <Payment: Payment object (1)>.status\n +  and   PaymentStatus.REFUNDED = PaymentStatus.REFUNDED"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_08_cancel_twice_rejected": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == BookingStatus.CANCELLED and booking.refund_amount == 0",
+   "values": "(3 == BookingStatus.CANCELLED and 0.0 == 0)\n +  where 3 = <Booking: Booking AGDE4B5E1 - 1>.status\n +  and   BookingStatus.CANCELLED = BookingStatus.CANCELLED\n +  and   0.0 = <Booking: Booking AGDE4B5E1 - 1>.refund_amount"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_09_cancel_with_no_refund_policy": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_10_cancel_restores_room_inventory": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available_rooms == 3",
+   "values": "3 == 3\n +  where 3 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_51_model_str_methods": [
+  {
+   "assert": "str(guest) == \"Tran Van B\"",
+   "values": "'Tran Van B' == 'Tran Van B'\n  \n    Tran Van B"
+  },
+  {
+   "assert": "\"Chinh sach 100%\" in str(policy)",
+   "values": "'Chinh sach 100%' in 'Chinh sach 100% - Hotel'\n +  where 'Chinh sach 100% - Hotel' = str(<RefundPolicy: Chinh sach 100% - Hotel>)"
+  },
+  {
+   "assert": "GuestInfo.objects.filter(pk=guest.pk).exists()  # CheckDB",
+   "values": "True\n +  where True = exists()\n +    where exists = <QuerySet [<GuestInfo: Tran Van B>]>.exists\n +      where <QuerySet [<GuestInfo: Tran Van B>]> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460E09EA40>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460E09EA40> = GuestInfo.objects\n +        and   1 = <GuestInfo: Tran Van B>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_52_hotel_booking_serializer_and_update": [
+  {
+   "assert": "\"room_details\" in d_hotel and len(d_hotel[\"room_details\"]) == 1",
+   "values": "('room_details' in {'id': 1, 'user': {'id': 2, 'username': 'customer_ut', 'email': 'customer@ut.local', 'first_name': '', 'last_name': ''...', 'driver_area': None, 'chat_id': None}, 'total_price': 2000000.0, 'discount_amount': 0.0, 'final_price': 2000000.0}]} and 1 == 1)\n +  where 1 = len([{'id': 1, 'room': {'id': 1, 'hotel': {'id': 1, 'name': 'Khách sạn Biển Xanh', 'thumbnail': None, 'min_price': 1000000...e', 'driver_area': None, 'chat_id': None}, 'total_price': 2000000.0, 'discount_amount': 0.0, 'final_price': 2000000.0}])"
+  },
+  {
+   "assert": "\"car_detail\" not in d_hotel",
+   "values": "'car_detail' not in {'id': 1, 'user': {'id': 2, 'username': 'customer_ut', 'email': 'customer@ut.local', 'first_name': '', 'last_name': ''...', 'driver_area': None, 'chat_id': None}, 'total_price': 2000000.0, 'discount_amount': 0.0, 'final_price': 2000000.0}]}"
+  },
+  {
+   "assert": "res_create.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "res_patch.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Booking.objects.get(pk=bid).total_price == 999_000  # CheckDB",
+   "values": "999000.0 == 999000\n +  where 999000.0 = <Booking: Booking AGDFEA13D - 1>.total_price\n +    where <Booking: Booking AGDFEA13D - 1> = get(pk=2)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609F0E440>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609F0E440> = Booking.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_53_hotel_refund_helpers_and_edge_branches": [
+  {
+   "assert": "vs.ensure_datetime(None) is None",
+   "values": "None is None\n +  where None = ensure_datetime(None)\n +    where ensure_datetime = <bookings.views.BookingViewSet object at 0x000002460CC20730>.ensure_datetime"
+  },
+  {
+   "assert": "isinstance(vs.ensure_datetime(date(2026, 12, 1)), datetime)",
+   "values": "True\n +  where True = isinstance(datetime.datetime(2026, 12, 1, 0, 0), datetime)\n +    where datetime.datetime(2026, 12, 1, 0, 0) = ensure_datetime(datetime.date(2026, 12, 1))\n +      where ensure_datetime = <bookings.views.BookingViewSet object at 0x000002460CC20730>.ensure_datetime\n +      and   datetime.date(2026, 12, 1) = date(2026, 12, 1)"
+  },
+  {
+   "assert": "vs.ensure_datetime(\"raw\") == \"raw\"",
+   "values": "'raw' == 'raw'\n  \n    raw"
+  },
+  {
+   "assert": "vs.process_payment_refund(booking, 500_000) is None",
+   "values": "None is None\n +  where None = process_payment_refund(<Booking: Booking AGD96B5E0 - 1>, 500000)\n +    where process_payment_refund = <bookings.views.BookingViewSet object at 0x000002460CC20730>.process_payment_refund"
+  },
+  {
+   "assert": "vs.calculate_refund_amount(booking) == 1_000_000",
+   "values": "1000000 == 1000000\n +  where 1000000 = calculate_refund_amount(<Booking: Booking AGD96B5E0 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460CC20730>.calculate_refund_amount"
+  },
+  {
+   "assert": "vs.calculate_refund_amount(booking) == 1_000_000",
+   "values": "1000000 == 1000000\n +  where 1000000 = calculate_refund_amount(<Booking: Booking AGD96B5E0 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460CC20730>.calculate_refund_amount"
+  },
+  {
+   "assert": "vs.calculate_refund_amount(booking) == 0.0",
+   "values": "0.0 == 0.0\n +  where 0.0 = calculate_refund_amount(<Booking: Booking AGD96B5E0 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460CC20730>.calculate_refund_amount"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_54_hotel_rebook_and_guard": [
+  {
+   "assert": "auth_api.post(f\"/api/bookings/{b_pend.id}/rebook/\").status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +    where <Response status_code=400, \"application/json\"> = post('/api/bookings/1/rebook/')\n +      where post = <rest_framework.test.APIClient object at 0x000002460CEAD0C0>.post"
+  },
+  {
+   "assert": "r_htl.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "b_htl.status == BookingStatus.REBOOKED  # CheckDB",
+   "values": "5 == BookingStatus.REBOOKED\n +  where 5 = <Booking: Booking AGDB0BDE2 - 1>.status\n +  and   BookingStatus.REBOOKED = BookingStatus.REBOOKED"
+  },
+  {
+   "assert": "Booking.objects.filter(pk=r_htl.data[\"new_booking_id\"]).exists()  # CheckDB",
+   "values": "True\n +  where True = exists()\n +    where exists = <QuerySet [<Booking: Booking AGD0801AB - 1>]>.exists\n +      where <QuerySet [<Booking: Booking AGD0801AB - 1>]> = filter(pk=3)\n +        where filter = <django.db.models.manager.Manager object at 0x0000024609F0E440>.filter\n +          where <django.db.models.manager.Manager object at 0x0000024609F0E440> = Booking.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_55_hotel_refund_policy_crud_and_list": [
+  {
+   "assert": "auth_api.get(\"/api/bookings/refund-policies/?service_type=1&is_active=true\").status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code\n +    where <Response status_code=200, \"application/json\"> = get('/api/bookings/refund-policies/?service_type=1&is_active=true')\n +      where get = <rest_framework.test.APIClient object at 0x000002460CC21E40>.get"
+  },
+  {
+   "assert": "r_upd.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RefundPolicy.objects.get(pk=p.id).name == \"Flexible Updated\"  # CheckDB",
+   "values": "'Flexible Updated' == 'Flexible Updated'\n  \n    Flexible Updated"
+  },
+  {
+   "assert": "auth_api.get(\"/api/bookings/\").status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code\n +    where <Response status_code=200, \"application/json\"> = get('/api/bookings/')\n +      where get = <rest_framework.test.APIClient object at 0x000002460CC21E40>.get"
+  },
+  {
+   "assert": "auth_api.get(\"/api/bookings/refund-policies/\").status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code\n +    where <Response status_code=200, \"application/json\"> = get('/api/bookings/refund-policies/')\n +      where get = <rest_framework.test.APIClient object at 0x000002460CC21E40>.get"
+  },
+  {
+   "assert": "auth_api.delete(f\"/api/bookings/refund-policies/{p.id}/\").status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code\n +    where <Response status_code=200, \"application/json\"> = delete('/api/bookings/refund-policies/1/')\n +      where delete = <rest_framework.test.APIClient object at 0x000002460CC21E40>.delete"
+  },
+  {
+   "assert": "not RefundPolicy.objects.filter(pk=p.id).exists()  # CheckDB",
+   "values": "not False\n +  where False = exists()\n +    where exists = <QuerySet []>.exists\n +      where <QuerySet []> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460C462C20>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460C462C20> = RefundPolicy.objects\n +        and   1 = <RefundPolicy: Flexible - Hotel>.id"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_56_hotel_create_with_room_details_list": [
+  {
+   "assert": "res.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.filter(booking=booking).count() == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <QuerySet [<RoomBookingDetail: HotelBooking for AGD191EC1 | Deluxe x 1>]>.count\n +      where <QuerySet [<RoomBookingDetail: HotelBooking for AGD191EC1 | Deluxe x 1>]> = filter(booking=<Booking: Booking AGD191EC1 - 1>)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "len(booking.service_ref_ids) == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = len([1])\n +    where [1] = <Booking: Booking AGD191EC1 - 1>.service_ref_ids"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_bkg_57_hotel_cancel_without_refund_cancels_payment": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-11": [
+  {
+   "assert": "len(set(Booking.objects.values_list(\"booking_code\", flat=True))) == n  # CheckDB",
+   "values": "20 == 20\n +  where 20 = len({'AGD0C55E0', 'AGD19CE55', 'AGD39B9FB', 'AGD3CEEDC', 'AGD3F83EF', 'AGD4D3C0A', ...})\n +    where {'AGD0C55E0', 'AGD19CE55', 'AGD39B9FB', 'AGD3CEEDC', 'AGD3F83EF', 'AGD4D3C0A', ...} = set(<QuerySet ['AGD0C55E0', 'AGD19CE55', 'AGD39B9FB', 'AGD3CEEDC', 'AGD3F83EF', 'AGD4D3C0A', 'AGD5057D3', 'AGD51AF56', 'AG..., 'AGD86182A', 'AGD9997A7', 'AGDA3E7C5', 'AGDBC496A', 'AGDBDB957', 'AGDDB639D', 'AGDE2BA4E', 'AGDE4CD19', 'AGDEC05BC']>)\n +      where <QuerySet ['AGD0C55E0', 'AGD19CE55', 'AGD39B9FB', 'AGD3CEEDC', 'AGD3F83EF', 'AGD4D3C0A', 'AGD5057D3', 'AGD51AF56', 'AG..., 'AGD86182A', 'AGD9997A7', 'AGDA3E7C5', 'AGDBC496A', 'AGDBDB957', 'AGDDB639D', 'AGDE2BA4E', 'AGDE4CD19', 'AGDEC05BC']> = values_list('booking_code', flat=True)\n +        where values_list = <django.db.models.manager.Manager object at 0x0000024609F0E440>.values_list\n +          where <django.db.models.manager.Manager object at 0x0000024609F0E440> = Booking.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-12": [
+  {
+   "assert": "getattr(Booking.objects.get(pk=make_booking().pk), field) == expected  # CheckDB",
+   "values": "1 == BookingStatus.PENDING\n +  where 1 = getattr(<Booking: Booking AGDBEC967 - 1>, 'status')\n +    where <Booking: Booking AGDBEC967 - 1> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609F0E440>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609F0E440> = Booking.objects\n +      and   1 = <Booking: Booking AGDBEC967 - 1>.pk\n +        where <Booking: Booking AGDBEC967 - 1> = <function make_booking.<locals>._make at 0x000002460E4F5D80>()"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-13": [
+  {
+   "assert": "getattr(Booking.objects.get(pk=make_booking().pk), field) == expected  # CheckDB",
+   "values": "1 == PaymentStatus.PENDING\n +  where 1 = getattr(<Booking: Booking AGD60E481 - 1>, 'payment_status')\n +    where <Booking: Booking AGD60E481 - 1> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609F0E440>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609F0E440> = Booking.objects\n +      and   1 = <Booking: Booking AGD60E481 - 1>.pk\n +        where <Booking: Booking AGD60E481 - 1> = <function make_booking.<locals>._make at 0x000002460E4F49D0>()"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-14": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-15": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-16": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-17": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-18": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-19": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-20": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-21": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomBookingDetail.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C6CC4C0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C6CC4C0> = RoomBookingDetail.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-22": [
+  {
+   "assert": "Booking.objects.get(pk=response.data[\"booking_id\"]).final_price == 2_000_000  # CheckDB",
+   "values": "2000000.0 == 2000000\n +  where 2000000.0 = <Booking: Booking AGD8603D8 - 1>.final_price\n +    where <Booking: Booking AGD8603D8 - 1> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609F0E440>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609F0E440> = Booking.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-23": [
+  {
+   "assert": "ids == sorted(three_bookings[i].id for i in expected_idx)",
+   "values": "[1, 2] == [1, 2]\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-24": [
+  {
+   "assert": "ids == sorted(three_bookings[i].id for i in expected_idx)",
+   "values": "[2] == [2]\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-25": [
+  {
+   "assert": "ids == sorted(three_bookings[i].id for i in expected_idx)",
+   "values": "[3] == [3]\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-26": [
+  {
+   "assert": "GuestInfo.objects.get(booking=booking).full_name == \"Nguyễn Văn A\"",
+   "values": "'Nguy\\u1ec5n V\\u0103n A' == 'Nguy\\u1ec5n V\\u0103n A'\n  \n    Nguyễn Văn A"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-27": [
+  {
+   "assert": "booking.status == BookingStatus.PENDING",
+   "values": "1 == BookingStatus.PENDING\n +  where 1 = <Booking: Booking AGD2136A5 - 1>.status\n +  and   BookingStatus.PENDING = BookingStatus.PENDING"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-28": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "2000000 == 2000000\n +  where 2000000 = calculate_refund_amount(<Booking: Booking AGD14A5E0 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460F1B8340>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460F1B8340> = BookingViewSet()\n +    and   <Booking: Booking AGD14A5E0 - 1> = <function make_booking.<locals>._make at 0x000002460E4BD120>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-29": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "1000000.0 == 1000000\n +  where 1000000.0 = calculate_refund_amount(<Booking: Booking AGD32CE04 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460CA99120>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460CA99120> = BookingViewSet()\n +    and   <Booking: Booking AGD32CE04 - 1> = <function make_booking.<locals>._make at 0x000002460E4BE050>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-30": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "300000.0 == 300000\n +  where 300000.0 = calculate_refund_amount(<Booking: Booking AGD777BD0 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460CA9B970>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460CA9B970> = BookingViewSet()\n +    and   <Booking: Booking AGD777BD0 - 1> = <function make_booking.<locals>._make at 0x000002460E58E4D0>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-31": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "2000000 == 2000000\n +  where 2000000 = calculate_refund_amount(<Booking: Booking AGD898570 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460E164C40>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460E164C40> = BookingViewSet()\n +    and   <Booking: Booking AGD898570 - 1> = <function make_booking.<locals>._make at 0x000002460E4F67A0>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-32": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "1000000.0 == 1000000\n +  where 1000000.0 = calculate_refund_amount(<Booking: Booking AGDF41342 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460E167FA0>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460E167FA0> = BookingViewSet()\n +    and   <Booking: Booking AGDF41342 - 1> = <function make_booking.<locals>._make at 0x000002460E4BCA60>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-33": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "0.0 == 0\n +  where 0.0 = calculate_refund_amount(<Booking: Booking AGD1DF8BA - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460F13E1D0>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460F13E1D0> = BookingViewSet()\n +    and   <Booking: Booking AGD1DF8BA - 1> = <function make_booking.<locals>._make at 0x000002460E4F67A0>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-34": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "2000000 == 2000000\n +  where 2000000 = calculate_refund_amount(<Booking: Booking AGDEA1A57 - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460F13D8A0>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460F13D8A0> = BookingViewSet()\n +    and   <Booking: Booking AGDEA1A57 - 1> = <function make_booking.<locals>._make at 0x000002460E4F5A20>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-35": [
+  {
+   "assert": "BookingViewSet().calculate_refund_amount(make_booking(final_price=2_000_000)) == expected",
+   "values": "2000000 == 2000000\n +  where 2000000 = calculate_refund_amount(<Booking: Booking AGDCA449C - 1>)\n +    where calculate_refund_amount = <bookings.views.BookingViewSet object at 0x000002460CCBB9D0>.calculate_refund_amount\n +      where <bookings.views.BookingViewSet object at 0x000002460CCBB9D0> = BookingViewSet()\n +    and   <Booking: Booking AGDCA449C - 1> = <function make_booking.<locals>._make at 0x000002460E4F5E10>(final_price=2000000)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-36": [
+  {
+   "assert": "response.status_code == http",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == (BookingStatus.CANCELLED if http == 200 else status)",
+   "values": "3 == BookingStatus.CANCELLED\n +  where 3 = <Booking: Booking AGD5C043E - 1>.status"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-37": [
+  {
+   "assert": "response.status_code == http",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == (BookingStatus.CANCELLED if http == 200 else status)",
+   "values": "3 == BookingStatus.CANCELLED\n +  where 3 = <Booking: Booking AGDB4C4AF - 1>.status"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-38": [
+  {
+   "assert": "response.status_code == http",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == (BookingStatus.CANCELLED if http == 200 else status)",
+   "values": "4 == BookingStatus.COMPLETED\n +  where 4 = <Booking: Booking AGD77930E - 1>.status"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-39": [
+  {
+   "assert": "response.status_code == http",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == (BookingStatus.CANCELLED if http == 200 else status)",
+   "values": "5 == BookingStatus.REBOOKED\n +  where 5 = <Booking: Booking AGDEF6246 - 1>.status"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-40": [
+  {
+   "assert": "response.status_code == http",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == (BookingStatus.CANCELLED if http == 200 else status)",
+   "values": "3 == BookingStatus.CANCELLED\n +  where 3 = <Booking: Booking AGDEB3AB7 - 1>.status"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-41": [
+  {
+   "assert": "api.post(f\"/api/bookings/{booking_id}/cancel/\").status_code == 404",
+   "values": "404 == 404\n +  where 404 = <Response status_code=404, \"application/json\">.status_code\n +    where <Response status_code=404, \"application/json\"> = post('/api/bookings/999999/cancel/')\n +      where post = <rest_framework.test.APIClient object at 0x000002460C9D8850>.post"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-42": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-43": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-44": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "booking.status == BookingStatus.CANCELLED",
+   "values": "3 == BookingStatus.CANCELLED\n +  where 3 = <Booking: Booking AGD9213EE - 1>.status\n +  and   BookingStatus.CANCELLED = BookingStatus.CANCELLED"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-45": [
+  {
+   "assert": "date.participants_available == 10",
+   "values": "10 == 10\n +  where 10 = <ActivityDate: 2026-12-04 14:20:09.857333+00:00, Std>.participants_available"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-46": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-47": [
+  {
+   "assert": "response.status_code == status",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RefundPolicy.objects.count() == (1 if status == 201 else 0)  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C462C20>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C462C20> = RefundPolicy.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-48": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-49": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-BKG-50": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_01_weighted_score_formula_persisted": [
+  {
+   "assert": "stored == pytest.approx(expected, rel=1e-9)",
+   "values": "3.130775527898214 == 3.130775527898214 ± 3.1e-09\n  \n  comparison failed\n  Obtained: 3.130775527898214\n  Expected: 3.130775527898214 ± 3.1e-09"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_02_sentiment_score_without_reviews_is_zero": [
+  {
+   "assert": "hotel.sentiment_score == 0",
+   "values": "0.0 == 0\n +  where 0.0 = <Hotel: Khách sạn Biển Xanh>.sentiment_score"
+  },
+  {
+   "assert": "hotel.click_score == 0",
+   "values": "0.0 == 0\n +  where 0.0 = <Hotel: Khách sạn Biển Xanh>.click_score"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_03_min_price_is_cheapest_available_room": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_04_min_price_reset_to_zero_when_last_room_deleted": [
+  {
+   "assert": "hotel.min_price == 0",
+   "values": "0.0 == 0\n +  where 0.0 = <Hotel: Khách sạn Biển Xanh>.min_price"
+  },
+  {
+   "assert": "not Room.objects.filter(hotel=hotel).exists()",
+   "values": "not False\n +  where False = exists()\n +    where exists = <QuerySet []>.exists\n +      where <QuerySet []> = filter(hotel=<Hotel: Khách sạn Biển Xanh>)\n +        where filter = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.filter\n +          where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_05_create_hotel_with_images_persists_rows": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "created.city_id == city.id and created.owner_id == owner.id",
+   "values": "(1 == 1 and 1 == 1)\n +  where 1 = <Hotel: Mường Thanh UT>.city_id\n +  and   1 = <City: Đà Nẵng, Việt Nam UT>.id\n +  and   1 = <Hotel: Mường Thanh UT>.owner_id\n +  and   1 = <CustomUser: owner_ut>.id"
+  },
+  {
+   "assert": "list(created.images.values_list(\"image\", flat=True)) == payload[\"images\"]",
+   "values": "['/media/hote...ages/1-2.jpg'] == ['/media/hote...ages/1-2.jpg']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_06_create_hotel_without_name_rejected": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "\"name\" in response.data[\"data\"]",
+   "values": "'name' in {'name': [ErrorDetail(string='This field is required.', code='required')]}"
+  },
+  {
+   "assert": "Hotel.objects.count() == before  # CheckDB: nothing written",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_07_create_hotel_requires_authentication": [
+  {
+   "assert": "response.status_code == 401",
+   "values": "401 == 401\n +  where 401 = <Response status_code=401, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not Hotel.objects.filter(name=\"X\").exists()  # CheckDB",
+   "values": "not False\n +  where False = exists()\n +    where exists = <QuerySet []>.exists\n +      where <QuerySet []> = filter(name='X')\n +        where filter = <django.db.models.manager.Manager object at 0x0000024609E2D960>.filter\n +          where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_08_search_hotel_by_name": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_09_interaction_upsert_updates_hotel_totals": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "(interaction.click_count, interaction.positive_count) == (4, 2)",
+   "values": "(4, 2) == (4, 2)\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "(hotel.total_click, hotel.total_positive, hotel.total_negative) == (4, 2, 1)",
+   "values": "(4, 2, 1) == (4, 2, 1)\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_htl_10_upsert_rejects_nonexistent_hotel": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-11": [
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).total_weighted_score == pytest.approx(expected_score(star, clicks, pos, neg, neu))",
+   "values": "0.0 == 0.0 ± 1.0e-12\n  \n  comparison failed\n  Obtained: 0.0\n  Expected: 0.0 ± 1.0e-12"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-12": [
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).total_weighted_score == pytest.approx(expected_score(star, clicks, pos, neg, neu))",
+   "values": "3.0 == 3.0 ± 3.0e-06\n  \n  comparison failed\n  Obtained: 3.0\n  Expected: 3.0 ± 3.0e-06"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-13": [
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).total_weighted_score == pytest.approx(expected_score(star, clicks, pos, neg, neu))",
+   "values": "1.3815510557964275 == 1.3815510557964275 ± 1.4e-06\n  \n  comparison failed\n  Obtained: 1.3815510557964275\n  Expected: 1.3815510557964275 ± 1.4e-06"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-14": [
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).total_weighted_score == pytest.approx(expected_score(star, clicks, pos, neg, neu))",
+   "values": "1.7199999999999998 == 1.7199999999999998 ± 1.7e-06\n  \n  comparison failed\n  Obtained: 1.7199999999999998\n  Expected: 1.7199999999999998 ± 1.7e-06"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-15": [
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).total_weighted_score == pytest.approx(expected_score(star, clicks, pos, neg, neu))",
+   "values": "3.6497203676806627 == 3.6497203676806627 ± 3.6e-06\n  \n  comparison failed\n  Obtained: 3.6497203676806627\n  Expected: 3.6497203676806627 ± 3.6e-06"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-16": [
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).total_weighted_score == pytest.approx(expected_score(star, clicks, pos, neg, neu))",
+   "values": "6.635562558298223 == 6.635562558298223 ± 6.6e-06\n  \n  comparison failed\n  Obtained: 6.635562558298223\n  Expected: 6.635562558298223 ± 6.6e-06"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-17": [
+  {
+   "assert": "hotel.sentiment_score == pytest.approx(expected)",
+   "values": "0.75 == 0.75 ± 7.5e-07\n  \n  comparison failed\n  Obtained: 0.75\n  Expected: 0.75 ± 7.5e-07"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-18": [
+  {
+   "assert": "hotel.sentiment_score == pytest.approx(expected)",
+   "values": "-0.75 == -0.75 ± 7.5e-07\n  \n  comparison failed\n  Obtained: -0.75\n  Expected: -0.75 ± 7.5e-07"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-19": [
+  {
+   "assert": "hotel.sentiment_score == pytest.approx(expected)",
+   "values": "0.0 == 0.0 ± 1.0e-12\n  \n  comparison failed\n  Obtained: 0.0\n  Expected: 0.0 ± 1.0e-12"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-20": [
+  {
+   "assert": "hotel.sentiment_score == pytest.approx(expected)",
+   "values": "0.0 == 0.0 ± 1.0e-12\n  \n  comparison failed\n  Obtained: 0.0\n  Expected: 0.0 ± 1.0e-12"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-21": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-22": [
+  {
+   "assert": "hotel.min_price == expected",
+   "values": "1200000.0 == 1200000\n +  where 1200000.0 = <Hotel: Khách sạn Biển Xanh>.min_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-23": [
+  {
+   "assert": "hotel.min_price == expected",
+   "values": "900000.0 == 900000\n +  where 900000.0 = <Hotel: Khách sạn Biển Xanh>.min_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-24": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-25": [
+  {
+   "assert": "hotel.min_price == expected",
+   "values": "0.0 == 0\n +  where 0.0 = <Hotel: Khách sạn Biển Xanh>.min_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-26": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == before + (1 if status == 200 else 0)  # CheckDB",
+   "values": "1 == (0 + 1)\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-27": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == before + (1 if status == 200 else 0)  # CheckDB",
+   "values": "0 == (0 + 0)\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-28": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == before + (1 if status == 200 else 0)  # CheckDB",
+   "values": "0 == (0 + 0)\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-29": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-30": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-31": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-32": [
+  {
+   "assert": "response.status_code == 401",
+   "values": "401 == 401\n +  where 401 = <Response status_code=401, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-33": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "names == expected_names",
+   "values": "['Lotus Đà Nẵng'] == ['Lotus Đà Nẵng']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-34": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "names == expected_names",
+   "values": "[] == []\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-35": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "len(names) == 1 and names != first",
+   "values": "(1 == 1 and ['Harbor Hà Nội'] != ['Lotus Đà Nẵng'])\n +  where 1 = len(['Harbor Hà Nội'])"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-36": [
+  {
+   "assert": "names == [two_cities[which].name]",
+   "values": "['Lotus Đà Nẵng'] == ['Lotus Đà Nẵng']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-37": [
+  {
+   "assert": "names == [two_cities[which].name]",
+   "values": "['Harbor Hà Nội'] == ['Harbor Hà Nội']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-38": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).name == expected_name  # CheckDB",
+   "values": "'M\\u1edbi' == 'M\\u1edbi'\n  \n    Mới"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-39": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).name == expected_name  # CheckDB",
+   "values": "'Kh\\xe1ch s\\u...i\\u1ec3n Xanh' == 'Kh\\xe1ch s\\u...i\\u1ec3n Xanh'\n  \n    Khách sạn Biển Xanh"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-40": [
+  {
+   "assert": "response.status_code == status",
+   "values": "401 == 401\n +  where 401 = <Response status_code=401, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.get(pk=hotel.pk).name == expected_name  # CheckDB",
+   "values": "'Kh\\xe1ch s\\u...i\\u1ec3n Xanh' == 'Kh\\xe1ch s\\u...i\\u1ec3n Xanh'\n  \n    Khách sạn Biển Xanh"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-41": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "list(hotel.images.values_list(\"image\", flat=True)) == images  # CheckDB",
+   "values": "['/media/new.jpg'] == ['/media/new.jpg']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-42": [
+  {
+   "assert": "response.status_code == status",
+   "values": "204 == 204\n +  where 204 = <Response status_code=204>.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == remaining  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "Room.objects.count() == remaining",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-43": [
+  {
+   "assert": "response.status_code == status",
+   "values": "401 == 401\n +  where 401 = <Response status_code=401, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == remaining  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "Room.objects.count() == remaining",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-44": [
+  {
+   "assert": "response.status_code == status",
+   "values": "404 == 404\n +  where 404 = <Response status_code=404, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Hotel.objects.count() == remaining  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2D960>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects"
+  },
+  {
+   "assert": "Room.objects.count() == remaining",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-45": [
+  {
+   "assert": "response.status_code == 204",
+   "values": "204 == 204\n +  where 204 = <Response status_code=204>.status_code"
+  },
+  {
+   "assert": "not HotelImage.objects.filter(pk=image.pk).exists() and Hotel.objects.filter(pk=hotel.pk).exists()  # CheckDB",
+   "values": "(not False and True)\n +  where False = exists()\n +    where exists = <QuerySet []>.exists\n +      where <QuerySet []> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460CA89AB0>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460CA89AB0> = HotelImage.objects\n +        and   1 = <HotelImage: Image for Khách sạn Biển Xanh>.pk\n +  and   True = exists()\n +    where exists = <QuerySet [<Hotel: Khách sạn Biển Xanh>]>.exists\n +      where <QuerySet [<Hotel: Khách sạn Biển Xanh>]> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x0000024609E2D960>.filter\n +          where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects\n +        and   1 = <Hotel: Khách sạn Biển Xanh>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-46": [
+  {
+   "assert": "response.status_code == 204",
+   "values": "204 == 204\n +  where 204 = <Response status_code=204>.status_code"
+  },
+  {
+   "assert": "not HotelImage.objects.filter(pk=image.pk).exists() and Hotel.objects.filter(pk=hotel.pk).exists()  # CheckDB",
+   "values": "(not False and True)\n +  where False = exists()\n +    where exists = <QuerySet []>.exists\n +      where <QuerySet []> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460CA89AB0>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460CA89AB0> = HotelImage.objects\n +        and   1 = <HotelImage: Image for Khách sạn Biển Xanh>.pk\n +  and   True = exists()\n +    where exists = <QuerySet [<Hotel: Khách sạn Biển Xanh>]>.exists\n +      where <QuerySet [<Hotel: Khách sạn Biển Xanh>]> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x0000024609E2D960>.filter\n +          where <django.db.models.manager.Manager object at 0x0000024609E2D960> = Hotel.objects\n +        and   1 = <Hotel: Khách sạn Biển Xanh>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-47": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "[h[\"name\"] for h in response.json()[\"data\"]] == expected",
+   "values": "['Lotus Đà Nẵng'] == ['Lotus Đà Nẵng']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-48": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "[h[\"name\"] for h in response.json()[\"data\"]] == expected",
+   "values": "[] == []\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-49": [
+  {
+   "assert": "rows.count() == 1 and rows.first().click_count == calls[-1]  # CheckDB",
+   "values": "(1 == 1 and 7 == 7)\n +  where 1 = count()\n +    where count = <QuerySet [<UserHotelInteraction: customer_ut ↔ Khách sạn Biển Xanh>]>.count\n +  and   7 = <UserHotelInteraction: customer_ut ↔ Khách sạn Biển Xanh>.click_count\n +    where <UserHotelInteraction: customer_ut ↔ Khách sạn Biển Xanh> = first()\n +      where first = <QuerySet [<UserHotelInteraction: customer_ut ↔ Khách sạn Biển Xanh>]>.first"
+  },
+  {
+   "assert": "hotel.total_click == calls[-1]",
+   "values": "7 == 7\n +  where 7 = <Hotel: Khách sạn Biển Xanh>.total_click"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-HTL-50": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_01_create_hotel_promotion_with_rooms": [
+  {
+   "assert": "response.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "promotion.promotion_type == PromotionType.HOTEL",
+   "values": "1 == PromotionType.HOTEL\n +  where 1 = <Promotion: Giảm giá mùa đông (Chỗ ở)>.promotion_type\n +  and   PromotionType.HOTEL = PromotionType.HOTEL"
+  },
+  {
+   "assert": "set(RoomPromotion.objects.filter(promotion=promotion)\n               .values_list(\"room_id\", flat=True)) == {room_a.id, room_b.id}",
+   "values": "{1, 2} == {1, 2}\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_02_percent_only_promotion_accepted": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_03_hotel_promotion_without_rooms_rejected": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "\"rooms is required\" in str(response.data)",
+   "values": "'rooms is required' in \"{'non_field_errors': [ErrorDetail(string='rooms is required for hotel promotion', code='invalid')]}\"\n +  where \"{'non_field_errors': [ErrorDetail(string='rooms is required for hotel promotion', code='invalid')]}\" = str({'non_field_errors': [ErrorDetail(string='rooms is required for hotel promotion', code='invalid')]})\n +    where {'non_field_errors': [ErrorDetail(string='rooms is required for hotel promotion', code='invalid')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_04_end_date_before_start_date_rejected": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_05_discount_percent_above_100_rejected": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_06_unknown_promotion_type_rejected": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "\"type\" in response.data",
+   "values": "'type' in {'type': [ErrorDetail(string='\"boat\" is not a valid choice.', code='invalid_choice')]}\n +  where {'type': [ErrorDetail(string='\"boat\" is not a valid choice.', code='invalid_choice')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_07_unknown_room_leaves_no_orphan_promotion": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_08_best_active_promotion_selected": [
+  {
+   "assert": "best[\"title\"] == \"25%\" and best[\"discount_percent\"] == 25",
+   "values": "('25%' == '25%'\n  \n    25% and 25.0 == 25)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_09_inactive_promotion_ignored": [
+  {
+   "assert": "room.get_active_promotion() is None",
+   "values": "None is None\n +  where None = get_active_promotion()\n +    where get_active_promotion = <Room: Khách sạn Biển Xanh - Deluxe>.get_active_promotion"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_10_percent_discount_capped_by_amount": [
+  {
+   "assert": "booking.discount_amount == 300_000",
+   "values": "300000.0 == 300000\n +  where 300000.0 = <Booking: Booking AGDC6D3C9 - 1>.discount_amount"
+  },
+  {
+   "assert": "booking.final_price == 1_700_000",
+   "values": "1700000.0 == 1700000\n +  where 1700000.0 = <Booking: Booking AGDC6D3C9 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-51": [
+  {
+   "assert": "float(result[field])==expected",
+   "values": "10.0 == 10\n +  where 10.0 = float(10)"
+  },
+  {
+   "assert": "saved.discount_percent==room_percent and saved.discount_amount==room_amount",
+   "values": "(0.0 == 0 and 0.0 == 0)\n +  where 0.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_percent\n +  and   0.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_amount"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-52": [
+  {
+   "assert": "float(result[field])==expected",
+   "values": "25.0 == 25\n +  where 25.0 = float(25)"
+  },
+  {
+   "assert": "saved.discount_percent==room_percent and saved.discount_amount==room_amount",
+   "values": "(25.0 == 25 and 0.0 == 0)\n +  where 25.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_percent\n +  and   0.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_amount"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-53": [
+  {
+   "assert": "float(result[field])==expected",
+   "values": "100000.0 == 100000\n +  where 100000.0 = float(100000)"
+  },
+  {
+   "assert": "saved.discount_percent==room_percent and saved.discount_amount==room_amount",
+   "values": "(0.0 == 0 and 0.0 == 0)\n +  where 0.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_percent\n +  and   0.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_amount"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-54": [
+  {
+   "assert": "float(result[field])==expected",
+   "values": "50000.0 == 50000\n +  where 50000.0 = float(50000)"
+  },
+  {
+   "assert": "saved.discount_percent==room_percent and saved.discount_amount==room_amount",
+   "values": "(0.0 == 0 and 50000.0 == 50000)\n +  where 0.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_percent\n +  and   50000.0 = <RoomPromotion: Khuyến mãi UT -> Room: Deluxe>.discount_amount"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_55_expired_promotion_ignored": [
+  {
+   "assert": "room.get_active_promotion() is None",
+   "values": "None is None\n +  where None = get_active_promotion()\n +    where get_active_promotion = <Room: Khách sạn Biển Xanh - Deluxe>.get_active_promotion"
+  },
+  {
+   "assert": "RoomPromotion.objects.filter(room=room).count()==1  # CheckDB: filtering does not delete historical links.",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <QuerySet [<RoomPromotion: Khuyến mãi UT -> Room: Deluxe>]>.count\n +      where <QuerySet [<RoomPromotion: Khuyến mãi UT -> Room: Deluxe>]> = filter(room=<Room: Khách sạn Biển Xanh - Deluxe>)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460E011180>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460E011180> = RoomPromotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_56_promotion_at_exact_end": [
+  {
+   "assert": "result and result[\"discount_percent\"]==10",
+   "values": "({'id': 1, 'title': 'Khuyến mãi UT', 'discount_percent': 10.0, 'discount_amount': 0.0, ...} and 10.0 == 10)"
+  },
+  {
+   "assert": "promotion.end_date==instant  # CheckDB",
+   "values": "datetime.datetime(2026, 11, 29, 14, 20, 24, 918358, tzinfo=datetime.timezone.utc) == datetime.datetime(2026, 11, 29, 14, 20, 24, 918358, tzinfo=datetime.timezone.utc)\n +  where datetime.datetime(2026, 11, 29, 14, 20, 24, 918358, tzinfo=datetime.timezone.utc) = <Promotion: Khuyến mãi UT (Chỗ ở)>.end_date"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-57": [
+  {
+   "assert": "response.status_code==404",
+   "values": "404 == 404\n +  where 404 = <Response status_code=404, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Promotion.objects.count()==0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-58": [
+  {
+   "assert": "response.status_code==404",
+   "values": "404 == 404\n +  where 404 = <Response status_code=404, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Promotion.objects.count()==0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_prm_59_anonymous_creation_is_rejected": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-11": [
+  {
+   "assert": "response.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "model.objects.count() == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E010D00>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E010D00> = <class 'promotions.models.FlightPromotion'>.objects"
+  },
+  {
+   "assert": "Promotion.objects.get().promotion_type == getattr(PromotionType, ptype.upper())",
+   "values": "2 == PromotionType.FLIGHT\n +  where 2 = <Promotion: KM UT (Chuyến bay)>.promotion_type\n +    where <Promotion: KM UT (Chuyến bay)> = get()\n +      where get = <django.db.models.manager.Manager object at 0x000002460C542EC0>.get\n +        where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects\n +  and   PromotionType.FLIGHT = getattr(PromotionType, 'FLIGHT')\n +    where 'FLIGHT' = <built-in method upper of str object at 0x000002460981A530>()\n +      where <built-in method upper of str object at 0x000002460981A530> = 'flight'.upper"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-12": [
+  {
+   "assert": "response.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "model.objects.count() == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E010D30>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E010D30> = <class 'promotions.models.ActivityPromotion'>.objects"
+  },
+  {
+   "assert": "Promotion.objects.get().promotion_type == getattr(PromotionType, ptype.upper())",
+   "values": "3 == PromotionType.ACTIVITY\n +  where 3 = <Promotion: KM UT (Hoạt động)>.promotion_type\n +    where <Promotion: KM UT (Hoạt động)> = get()\n +      where get = <django.db.models.manager.Manager object at 0x000002460C542EC0>.get\n +        where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects\n +  and   PromotionType.ACTIVITY = getattr(PromotionType, 'ACTIVITY')\n +    where 'ACTIVITY' = <built-in method upper of str object at 0x0000024607F788F0>()\n +      where <built-in method upper of str object at 0x0000024607F788F0> = 'activity'.upper"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-13": [
+  {
+   "assert": "response.status_code == 201",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "model.objects.count() == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E011750>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E011750> = <class 'promotions.models.CarPromotion'>.objects"
+  },
+  {
+   "assert": "Promotion.objects.get().promotion_type == getattr(PromotionType, ptype.upper())",
+   "values": "4 == PromotionType.CAR\n +  where 4 = <Promotion: KM UT (Xe)>.promotion_type\n +    where <Promotion: KM UT (Xe)> = get()\n +      where get = <django.db.models.manager.Manager object at 0x000002460C542EC0>.get\n +        where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects\n +  and   PromotionType.CAR = getattr(PromotionType, 'CAR')\n +    where 'CAR' = <built-in method upper of str object at 0x0000024609803EF0>()\n +      where <built-in method upper of str object at 0x0000024609803EF0> = 'car'.upper"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-14": [
+  {
+   "assert": "response.status_code == 400 and message in str(response.data)",
+   "values": "(400 == 400 and 'flights is required' in \"{'non_field_errors': [ErrorDetail(string='flights is required for flight promotion', code='invalid')]}\")\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +  and   \"{'non_field_errors': [ErrorDetail(string='flights is required for flight promotion', code='invalid')]}\" = str({'non_field_errors': [ErrorDetail(string='flights is required for flight promotion', code='invalid')]})\n +    where {'non_field_errors': [ErrorDetail(string='flights is required for flight promotion', code='invalid')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-15": [
+  {
+   "assert": "response.status_code == 400 and message in str(response.data)",
+   "values": "(400 == 400 and 'actDates is required' in \"{'non_field_errors': [ErrorDetail(string='actDates is required for activity promotion', code='invalid')]}\")\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +  and   \"{'non_field_errors': [ErrorDetail(string='actDates is required for activity promotion', code='invalid')]}\" = str({'non_field_errors': [ErrorDetail(string='actDates is required for activity promotion', code='invalid')]})\n +    where {'non_field_errors': [ErrorDetail(string='actDates is required for activity promotion', code='invalid')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-16": [
+  {
+   "assert": "response.status_code == 400 and message in str(response.data)",
+   "values": "(400 == 400 and 'cars is required' in \"{'non_field_errors': [ErrorDetail(string='cars is required for car promotion', code='invalid')]}\")\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +  and   \"{'non_field_errors': [ErrorDetail(string='cars is required for car promotion', code='invalid')]}\" = str({'non_field_errors': [ErrorDetail(string='cars is required for car promotion', code='invalid')]})\n +    where {'non_field_errors': [ErrorDetail(string='cars is required for car promotion', code='invalid')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-17": [
+  {
+   "assert": "response.status_code == 400 and message in str(response.data)",
+   "values": "(400 == 400 and 'title' in \"{'title': [ErrorDetail(string='This field is required.', code='required')]}\")\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +  and   \"{'title': [ErrorDetail(string='This field is required.', code='required')]}\" = str({'title': [ErrorDetail(string='This field is required.', code='required')]})\n +    where {'title': [ErrorDetail(string='This field is required.', code='required')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-18": [
+  {
+   "assert": "response.status_code == 400 and message in str(response.data)",
+   "values": "(400 == 400 and 'start_date' in \"{'start_date': [ErrorDetail(string='This field is required.', code='required')]}\")\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +  and   \"{'start_date': [ErrorDetail(string='This field is required.', code='required')]}\" = str({'start_date': [ErrorDetail(string='This field is required.', code='required')]})\n +    where {'start_date': [ErrorDetail(string='This field is required.', code='required')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-19": [
+  {
+   "assert": "response.status_code == 400 and message in str(response.data)",
+   "values": "(400 == 400 and 'start_date' in \"{'start_date': [ErrorDetail(string='Datetime has wrong format. Use one of these formats instead: YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z].', code='invalid')]}\")\n +  where 400 = <Response status_code=400, \"application/json\">.status_code\n +  and   \"{'start_date': [ErrorDetail(string='Datetime has wrong format. Use one of these formats instead: YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z].', code='invalid')]}\" = str({'start_date': [ErrorDetail(string='Datetime has wrong format. Use one of these formats instead: YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z].', code='invalid')]})\n +    where {'start_date': [ErrorDetail(string='Datetime has wrong format. Use one of these formats instead: YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z].', code='invalid')]} = <Response status_code=400, \"application/json\">.data"
+  },
+  {
+   "assert": "Promotion.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-20": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-21": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-22": [
+  {
+   "assert": "response.status_code == status",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Promotion.objects.count() == (1 if status == 201 else 0)  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-23": [
+  {
+   "assert": "response.status_code == status",
+   "values": "201 == 201\n +  where 201 = <Response status_code=201, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Promotion.objects.count() == (1 if status == 201 else 0)  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460C542EC0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-24": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-25": [
+  {
+   "assert": "RoomPromotion.objects.get(room=room).discount_percent == room_percent  # CheckDB",
+   "values": "35.0 == 35\n +  where 35.0 = <RoomPromotion: KM UT -> Room: Deluxe>.discount_percent\n +    where <RoomPromotion: KM UT -> Room: Deluxe> = get(room=<Room: Khách sạn Biển Xanh - Deluxe>)\n +      where get = <django.db.models.manager.Manager object at 0x000002460E011180>.get\n +        where <django.db.models.manager.Manager object at 0x000002460E011180> = RoomPromotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-26": [
+  {
+   "assert": "response.status_code == 201 and \"999999\" in str(response.data[\"data\"][\"errors\"])",
+   "values": "(201 == 201 and '999999' in \"['Lỗi khi tạo promotion cho room 999999: Room matching query does not exist.']\")\n +  where 201 = <Response status_code=201, \"application/json\">.status_code\n +  and   \"['Lỗi khi tạo promotion cho room 999999: Room matching query does not exist.']\" = str(['Lỗi khi tạo promotion cho room 999999: Room matching query does not exist.'])"
+  },
+  {
+   "assert": "RoomPromotion.objects.count() == 1  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E011180>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E011180> = RoomPromotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-27": [
+  {
+   "assert": "response.status_code == 400",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-28": [
+  {
+   "assert": "best is None",
+   "values": "None is None"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-29": [
+  {
+   "assert": "best[\"discount_amount\"] == expected",
+   "values": "200000.0 == 200000"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-30": [
+  {
+   "assert": "best[\"discount_percent\"] == expected",
+   "values": "40.0 == 40"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-31": [
+  {
+   "assert": "make_room().get_active_promotion() is None",
+   "values": "None is None\n +  where None = get_active_promotion()\n +    where get_active_promotion = <Room: Khách sạn Biển Xanh - Deluxe>.get_active_promotion\n +      where <Room: Khách sạn Biển Xanh - Deluxe> = <function make_room.<locals>._make at 0x000002460EA78160>()"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-32": [
+  {
+   "assert": "services[\"activity\"].get_active_promotion()[\"discount_percent\"] == expected",
+   "values": "30.0 == 30"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-33": [
+  {
+   "assert": "(titles if \"sort\" in query else sorted(titles)) == expected",
+   "values": "['B flight'] == ['B flight']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-34": [
+  {
+   "assert": "(titles if \"sort\" in query else sorted(titles)) == expected",
+   "values": "['A hotel', 'B flight'] == ['A hotel', 'B flight']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-35": [
+  {
+   "assert": "(titles if \"sort\" in query else sorted(titles)) == expected",
+   "values": "['C expired',...t', 'A hotel'] == ['C expired',...t', 'A hotel']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-36": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-37": [
+  {
+   "assert": "api.get(f\"/api/promotions/{pid}/\").status_code == 404",
+   "values": "404 == 404\n +  where 404 = <Response status_code=404, \"application/json\">.status_code\n +    where <Response status_code=404, \"application/json\"> = get('/api/promotions/999999/')\n +      where get = <rest_framework.test.APIClient object at 0x000002460EA75BD0>.get"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-38": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Promotion.objects.filter(pk=promo.pk).exists() is exists_after  # CheckDB",
+   "values": "True is True\n +  where True = exists()\n +    where exists = <QuerySet [<Promotion: Mới (Chỗ ở)>]>.exists\n +      where <QuerySet [<Promotion: Mới (Chỗ ở)>]> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460C542EC0>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects\n +        and   1 = <Promotion: Khuyến mãi UT (Chỗ ở)>.pk"
+  },
+  {
+   "assert": "Promotion.objects.get(pk=promo.pk).title == title_after",
+   "values": "'M\\u1edbi' == 'M\\u1edbi'\n  \n    Mới"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-39": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-40": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-41": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-42": [
+  {
+   "assert": "response.status_code == status",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Promotion.objects.filter(pk=promo.pk).exists() is exists_after  # CheckDB",
+   "values": "False is False\n +  where False = exists()\n +    where exists = <QuerySet []>.exists\n +      where <QuerySet []> = filter(pk=1)\n +        where filter = <django.db.models.manager.Manager object at 0x000002460C542EC0>.filter\n +          where <django.db.models.manager.Manager object at 0x000002460C542EC0> = Promotion.objects\n +        and   1 = <Promotion: Khuyến mãi UT (Chỗ ở)>.pk"
+  },
+  {
+   "assert": "RoomPromotion.objects.count() == 0",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E011180>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E011180> = RoomPromotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-43": [
+  {
+   "assert": "response.status_code in status",
+   "values": "200 in (200, 201)\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "RoomPromotion.objects.count() == expected_rows  # CheckDB",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E011180>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E011180> = RoomPromotion.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-44": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-45": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-46": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "1750000.0 == 1750000\n +  where 1750000.0 = <Booking: Booking AGD9264A7 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-47": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "2000000.0 == 2000000\n +  where 2000000.0 = <Booking: Booking AGD6A5C4A - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-48": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "1500000.0 == 1500000\n +  where 1500000.0 = <Booking: Booking AGD35B4CB - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-49": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "2000000.0 == 2000000\n +  where 2000000.0 = <Booking: Booking AGD4A48F3 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-PRM-50": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "1400000.0 == 1400000\n +  where 1400000.0 = <Booking: Booking AGDAF8AD5 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_01_model_resolves_hotel": [
+  {
+   "assert": "review.get_service_instance().pk == hotel.pk",
+   "values": "1 == 1\n +  where 1 = <Hotel: Khách sạn Biển Xanh>.pk\n +    where <Hotel: Khách sạn Biển Xanh> = get_service_instance()\n +      where get_service_instance = <Review: Review(customer_ut) - Hotel #1>.get_service_instance\n +  and   1 = <Hotel: Khách sạn Biển Xanh>.pk"
+  },
+  {
+   "assert": "Review.objects.get(pk=review.pk).comment == \"Model probe\"  # CheckDB",
+   "values": "'Model probe' == 'Model probe'\n  \n    Model probe"
+  },
+  {
+   "assert": "Review.objects.count() == 1",
+   "values": "1 == 1\n +  where 1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E09CBB0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E09CBB0> = Review.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_02_serializer_representation": [
+  {
+   "assert": "data[\"hotel_detail\"][\"id\"] == hotel.id and data[\"rating\"] == 4",
+   "values": "(1 == 1 and 4 == 4)\n +  where 1 = <Hotel: Khách sạn Biển Xanh>.id"
+  },
+  {
+   "assert": "\"activity_detail\" not in data and \"handbook_detail\" not in data",
+   "values": "('activity_detail' not in {'id': 1, 'user': {'id': 1, 'username': 'customer_ut', 'email': 'customer@ut.local', 'first_name': '', 'last_name': ''...026-11-29T14:20:33.476229Z', 'updated_at': '2026-11-29T14:20:33.476229Z'}, 'created_at': '2026-11-29T14:20:33.476229Z'} and 'handbook_detail' not in {'id': 1, 'user': {'id': 1, 'username': 'customer_ut', 'email': 'customer@ut.local', 'first_name': '', 'last_name': ''...026-11-29T14:20:33.476229Z', 'updated_at': '2026-11-29T14:20:33.476229Z'}, 'created_at': '2026-11-29T14:20:33.476229Z'})"
+  },
+  {
+   "assert": "Review.objects.get(pk=own_review.pk).service_ref_id == hotel.id  # CheckDB",
+   "values": "1 == 1\n +  where 1 = <Review: Review(customer_ut) - Hotel #1>.service_ref_id\n +    where <Review: Review(customer_ut) - Hotel #1> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x000002460E09CBB0>.get\n +        where <django.db.models.manager.Manager object at 0x000002460E09CBB0> = Review.objects\n +      and   1 = <Review: Review(customer_ut) - Hotel #1>.pk\n +  and   1 = <Hotel: Khách sạn Biển Xanh>.id"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_03_customer_creates_review": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "(review.user_id,review.service_ref_id,review.rating,review.comment)==(customer.id,hotel.id,5,\"Clean room\")",
+   "values": "(1, 1, 5, 'Clean room') == (1, 1, 5, 'Clean room')\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "hotel.review_count==1 and hotel.avg_star==5  # CheckDB",
+   "values": "(1 == 1 and 5.0 == 5)\n +  where 1 = <Hotel: Khách sạn Biển Xanh>.review_count\n +  and   5.0 = <Hotel: Khách sạn Biển Xanh>.avg_star"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_04_guest_cannot_create": [
+  {
+   "assert": "response.status_code==401",
+   "values": "401 == 401\n +  where 401 = <Response status_code=401, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Review.objects.count()==0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E09CBB0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E09CBB0> = Review.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-REV-05": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-REV-06": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-REV-07": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-REV-08": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_09_author_edits_same_row": [
+  {
+   "assert": "response.status_code==200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "own_review.comment==\"Edited\" and own_review.rating==5 and Review.objects.count()==1",
+   "values": "('Edited' == 'Edited'\n  \n    Edited and 5 == 5 and 1 == 1)\n +  where 5 = <Review: Review(customer_ut) - Hotel #1>.rating\n +  and   1 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E09CBB0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E09CBB0> = Review.objects"
+  },
+  {
+   "assert": "hotel.review_count==1 and hotel.avg_star==5  # CheckDB",
+   "values": "(1 == 1 and 5.0 == 5)\n +  where 1 = <Hotel: Khách sạn Biển Xanh>.review_count\n +  and   5.0 = <Hotel: Khách sạn Biển Xanh>.avg_star"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_10_other_user_cannot_edit": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_11_author_deletes_last_review": [
+  {
+   "assert": "response.status_code==200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Review.objects.count()==0 and hotel.review_count==0 and hotel.avg_star==0  # CheckDB",
+   "values": "(0 == 0 and 0 == 0 and 0.0 == 0)\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x000002460E09CBB0>.count\n +      where <django.db.models.manager.Manager object at 0x000002460E09CBB0> = Review.objects\n +  and   0 = <Hotel: Khách sạn Biển Xanh>.review_count\n +  and   0.0 = <Hotel: Khách sạn Biển Xanh>.avg_star"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rev_12_other_user_cannot_delete": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-REV-13": [
+  {
+   "assert": "response.status_code==200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Review.objects.get().comment==comment  # CheckDB; does not alone establish XSS protection.",
+   "values": "'Ph\\xf2ng \\u0...9p \\U0001f30a' == 'Ph\\xf2ng \\u0...9p \\U0001f30a'\n  \n    Phòng đẹp 🌊"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-REV-14": [
+  {
+   "assert": "response.status_code==200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Review.objects.get().comment==comment  # CheckDB; does not alone establish XSS protection.",
+   "values": "\"<script>alert('x')</script>\" == \"<script>alert('x')</script>\"\n  \n    <script>alert('x')</script>"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_01_zero_inventory_marks_room_unavailable": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available is False  # CheckDB",
+   "values": "False is False\n +  where False = <Room: Khách sạn Biển Xanh - Deluxe>.available\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_02_expired_room_marks_room_unavailable": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available is False  # CheckDB",
+   "values": "False is False\n +  where False = <Room: Khách sạn Biển Xanh - Deluxe>.available\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_03_decrease_inventory_never_negative": [
+  {
+   "assert": "stored.available_rooms == 0",
+   "values": "0 == 0\n +  where 0 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms"
+  },
+  {
+   "assert": "stored.available is False",
+   "values": "False is False\n +  where False = <Room: Khách sạn Biển Xanh - Deluxe>.available"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_04_booking_price_is_nights_x_price_x_rooms": [
+  {
+   "assert": "(booking.total_price, booking.final_price) == (4_000_000, 4_000_000)",
+   "values": "(4000000.0, 4000000.0) == (4000000, 4000000)\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "room.available_rooms == 3",
+   "values": "3 == 3\n +  where 3 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_05_active_percent_promotion_applied": [
+  {
+   "assert": "booking.discount_amount == pytest.approx(200_000)",
+   "values": "200000.0 == 200000 ± 0.2\n  \n  comparison failed\n  Obtained: 200000.0\n  Expected: 200000 ± 0.2"
+  },
+  {
+   "assert": "booking.final_price == pytest.approx(1_800_000)",
+   "values": "1800000.0 == 1800000 ± 1.8\n  \n  comparison failed\n  Obtained: 1800000.0\n  Expected: 1800000 ± 1.8"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_06_expired_promotion_not_applied": [
+  {
+   "assert": "booking.discount_amount == 0",
+   "values": "0.0 == 0\n +  where 0.0 = <Booking: Booking AGDBDFFED - 1>.discount_amount"
+  },
+  {
+   "assert": "booking.final_price == 1_000_000",
+   "values": "1000000.0 == 1000000\n +  where 1000000.0 = <Booking: Booking AGDBDFFED - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_07_checkout_before_checkin_rejected": [
+  {
+   "assert": "serializer.is_valid() is False",
+   "values": "False is False\n +  where False = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 39, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid"
+  },
+  {
+   "assert": "\"Check-out must be after check-in\" in str(serializer.errors)",
+   "values": "'Check-out must be after check-in' in \"{'non_field_errors': [ErrorDetail(string='Check-out must be after check-in', code='invalid')]}\"\n +  where \"{'non_field_errors': [ErrorDetail(string='Check-out must be after check-in', code='invalid')]}\" = str({'non_field_errors': [ErrorDetail(string='Check-out must be after check-in', code='invalid')]})\n +    where {'non_field_errors': [ErrorDetail(string='Check-out must be after check-in', code='invalid')]} = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 39, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).errors"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_08_zero_guests_rejected": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_09_negative_price_room_rejected": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "test_ut_rom_10_anonymous_cannot_delete_room": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-11": [
+  {
+   "assert": "make_room(adults=adults, children=children).capacity == expected",
+   "values": "3 == 3\n +  where 3 = <Room: Khách sạn Biển Xanh - Deluxe>.capacity\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = <function make_room.<locals>._make at 0x000002460F1C5120>(adults=2, children=1)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-12": [
+  {
+   "assert": "make_room(adults=adults, children=children).capacity == expected",
+   "values": "1 == 1\n +  where 1 = <Room: Khách sạn Biển Xanh - Deluxe>.capacity\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = <function make_room.<locals>._make at 0x000002460F1C41F0>(adults=1, children=0)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-13": [
+  {
+   "assert": "make_room(adults=adults, children=children).capacity == expected",
+   "values": "6 == 6\n +  where 6 = <Room: Khách sạn Biển Xanh - Deluxe>.capacity\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = <function make_room.<locals>._make at 0x000002460F1C40D0>(adults=4, children=2)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-14": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available is expected  # CheckDB",
+   "values": "True is True\n +  where True = <Room: Khách sạn Biển Xanh - Deluxe>.available\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-15": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available is expected  # CheckDB",
+   "values": "False is False\n +  where False = <Room: Khách sạn Biển Xanh - Deluxe>.available\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-16": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available is expected  # CheckDB",
+   "values": "False is False\n +  where False = <Room: Khách sạn Biển Xanh - Deluxe>.available\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-17": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available is expected  # CheckDB",
+   "values": "True is True\n +  where True = <Room: Khách sạn Biển Xanh - Deluxe>.available\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-18": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available_rooms == expected  # CheckDB",
+   "values": "4 == 4\n +  where 4 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-19": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available_rooms == expected  # CheckDB",
+   "values": "0 == 0\n +  where 0 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-20": [
+  {
+   "assert": "Room.objects.get(pk=room.pk).available_rooms == expected  # CheckDB",
+   "values": "1 == 1\n +  where 1 = <Room: Khách sạn Biển Xanh - Deluxe>.available_rooms\n +    where <Room: Khách sạn Biển Xanh - Deluxe> = get(pk=1)\n +      where get = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.get\n +        where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects\n +      and   1 = <Room: Khách sạn Biển Xanh - Deluxe>.pk"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-21": [
+  {
+   "assert": "booking.total_price == expected and booking.final_price == expected",
+   "values": "(1000000.0 == 1000000 and 1000000.0 == 1000000)\n +  where 1000000.0 = <Booking: Booking AGDE69B72 - 1>.total_price\n +  and   1000000.0 = <Booking: Booking AGDE69B72 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-22": [
+  {
+   "assert": "booking.total_price == expected and booking.final_price == expected",
+   "values": "(3000000.0 == 3000000 and 3000000.0 == 3000000)\n +  where 3000000.0 = <Booking: Booking AGD5B990F - 1>.total_price\n +  and   3000000.0 = <Booking: Booking AGD5B990F - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-23": [
+  {
+   "assert": "booking.total_price == expected and booking.final_price == expected",
+   "values": "(7000000.0 == 7000000 and 7000000.0 == 7000000)\n +  where 7000000.0 = <Booking: Booking AGD10F5A9 - 1>.total_price\n +  and   7000000.0 = <Booking: Booking AGD10F5A9 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-24": [
+  {
+   "assert": "booking.total_price == expected and booking.final_price == expected",
+   "values": "(6000000.0 == 6000000 and 6000000.0 == 6000000)\n +  where 6000000.0 = <Booking: Booking AGDEF269F - 1>.total_price\n +  and   6000000.0 = <Booking: Booking AGDEF269F - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-25": [
+  {
+   "assert": "booking.total_price == expected and booking.final_price == expected",
+   "values": "(800000.0 == 800000 and 800000.0 == 800000)\n +  where 800000.0 = <Booking: Booking AGD54EF2E - 1>.total_price\n +  and   800000.0 = <Booking: Booking AGD54EF2E - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-26": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "900000.0 == 900000\n +  where 900000.0 = <Booking: Booking AGD74F071 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-27": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "0.0 == 0\n +  where 0.0 = <Booking: Booking AGDF2A520 - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-28": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "0.0 == 0\n +  where 0.0 = <Booking: Booking AGD9CC32D - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-29": [
+  {
+   "assert": "booking.final_price == expected_final",
+   "values": "1000000.0 == 1000000\n +  where 1000000.0 = <Booking: Booking AGD36275E - 1>.final_price"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-30": [
+  {
+   "assert": "RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid",
+   "values": "False is False\n +  where False = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 11, 28, 14, 20, 46, 108660, tzi...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid\n +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 11, 28, 14, 20, 46, 108660, tzi...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 11, 28, 14, 20, 46, 108660, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...})\n +        where {'room': 1, 'check_in': datetime.datetime(2026, 11, 28, 14, 20, 46, 108660, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...} = detail_data(<Room: Khách sạn Biển Xanh - Deluxe>, **{'check_in': datetime.datetime(2026, 11, 28, 14, 20, 46, 108660, tzinfo=datetime.timezone.utc)})"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-31": [
+  {
+   "assert": "RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid",
+   "values": "True is True\n +  where True = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid\n +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 3, ...})\n +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 3, ...} = detail_data(<Room: Khách sạn Biển Xanh - Deluxe>, **{'num_guests': 3})"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-32": [
+  {
+   "assert": "RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid",
+   "values": "False is False\n +  where False = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid\n +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 4, ...})\n +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 4, ...} = detail_data(<Room: Khách sạn Biển Xanh - Deluxe>, **{'num_guests': 4})"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-33": [
+  {
+   "assert": "RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid",
+   "values": "True is True\n +  where True = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid\n +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...})\n +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...} = detail_data(<Room: Khách sạn Biển Xanh - Deluxe>, **{'room_count': 5})"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-34": [
+  {
+   "assert": "RoomBookingDetailCreateSerializer(data=detail_data(room, **override)).is_valid() is valid",
+   "values": "False is False\n +  where False = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid\n +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...})\n +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 46, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 46, tzinfo=datetime.timezone.utc), 'num_guests': 2, ...} = detail_data(<Room: Khách sạn Biển Xanh - Deluxe>, **{'room_count': 6})"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-35": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-36": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-37": [
+  {
+   "assert": "RoomBookingDetailCreateSerializer(data=detail_data(room, num_guests=1)).is_valid() is valid",
+   "values": "False is False\n +  where False = is_valid()\n +    where is_valid = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 47, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False).is_valid\n +      where RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 47, tzinfo=datet...ừ Room)', max_length=100, required=False)\\n    room_count = IntegerField(help_text='Số lượng phòng đặt', required=False) = RoomBookingDetailCreateSerializer(data={'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 47, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 47, tzinfo=datetime.timezone.utc), 'num_guests': 1, ...})\n +        where {'room': 1, 'check_in': datetime.datetime(2026, 12, 9, 14, 20, 47, tzinfo=datetime.timezone.utc), 'check_out': datetime.datetime(2026, 12, 11, 14, 20, 47, tzinfo=datetime.timezone.utc), 'num_guests': 1, ...} = detail_data(<Room: Khách sạn Biển Xanh - Deluxe>, num_guests=1)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-38": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-39": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Room.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-40": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Room.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-41": [
+  {
+   "assert": "response.status_code == status",
+   "values": "400 == 400\n +  where 400 = <Response status_code=400, \"application/json\">.status_code"
+  },
+  {
+   "assert": "Room.objects.count() == 0  # CheckDB",
+   "values": "0 == 0\n +  where 0 = count()\n +    where count = <django.db.models.manager.Manager object at 0x0000024609E2FFD0>.count\n +      where <django.db.models.manager.Manager object at 0x0000024609E2FFD0> = Room.objects"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-42": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-43": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-44": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "sorted(RoomAmenity.objects.filter(room=room).values_list(\"name\", flat=True)) == [\"Minibar\", \"WiFi\"]",
+   "values": "['Minibar', 'WiFi'] == ['Minibar', 'WiFi']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "room.start_date == today and room.end_date == today + timedelta(days=365)",
+   "values": "(datetime.date(2026, 11, 29) == datetime.date(2026, 11, 29) and datetime.date(2027, 11, 29) == (datetime.date(2026, 11, 29) + datetime.timedelta(days=365)))\n +  where datetime.date(2026, 11, 29) = <Room: Khách sạn Biển Xanh - UT Room>.start_date\n +  and   datetime.date(2027, 11, 29) = <Room: Khách sạn Biển Xanh - UT Room>.end_date\n +  and   datetime.timedelta(days=365) = timedelta(days=365)"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-45": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "list(RoomImage.objects.filter(room=room).values_list(\"image\", flat=True)) == expected_images  # CheckDB",
+   "values": "['/media/n.jpg'] == ['/media/n.jpg']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-46": [
+  {
+   "assert": "response.status_code == 200",
+   "values": "200 == 200\n +  where 200 = <Response status_code=200, \"application/json\">.status_code"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-47": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-48": [
+  {
+   "assert": "sorted(r[\"room_type\"] for r in data) == expected_types",
+   "values": "['Open'] == ['Open']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-49": [
+  {
+   "assert": "sorted(r[\"room_type\"] for r in data) == expected_types",
+   "values": "['Open', 'Sold out'] == ['Open', 'Sold out']\n  \n  Use -v to get more diff"
+  },
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ],
+ "UT-ROM-50": [
+  {
+   "assert": "not changed",
+   "values": "not []"
+  }
+ ]
+}

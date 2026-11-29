@@ -32,3 +32,4 @@ Thumbs.db
 *.bak
 api-tests/reports/newman.json
 api-tests/reports/newman.html
+api-tests/reports/api.coverage

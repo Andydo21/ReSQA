@@ -56,6 +56,16 @@ def pytest_sessionfinish(session):
     (REPORT_DIR / "rollback_audit.json").write_text(
         json.dumps(_state["audit"], indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    (REPORT_DIR / "asserts.json").write_text(json.dumps(_asserts, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+_asserts = {}
+
+
+def pytest_assertion_pass(item, lineno, orig, expl):
+    """Actual values of every PASSED assert (needs enable_assertion_pass_hook) -> reports/unit/asserts.json."""
+    callspec = getattr(item, "callspec", None)
+    _asserts.setdefault(callspec.id if callspec else item.name, []).append({"assert": orig, "values": expl})
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -213,4 +223,21 @@ def auth_api(owner):
     client = APIClient()
     token = RefreshToken.for_user(owner).access_token
     client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+    return client
+
+
+@pytest.fixture
+def admin_api(django_user_model):
+    """Real administrator JWT; use this fixture for cases whose actor is Admin."""
+    administrator = django_user_model.objects.create_user(username="administrator_ut", password="Pass@123", role="admin")
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {RefreshToken.for_user(administrator).access_token}")
+    return client
+
+
+@pytest.fixture
+def customer_api(customer):
+    """Real customer JWT; review author is the customer fixture."""
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {RefreshToken.for_user(customer).access_token}")
     return client
